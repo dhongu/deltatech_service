@@ -51,13 +51,18 @@ Fluxul (contract → pregătire facturare → consumuri → facturare) este desc
 
 ### Pasul 1 — Verificarea instalării
 
-Pentru consultant, singurul pas este verificarea instalării:
+*Aplicații* → căutați modulul și deschideți-l. Pentru consultant, singurul pas este verificarea instalării:
 1. în *Aplicații*, scoateți filtrul *Aplicații* și căutați `deltatech_service`: modulul apare ca
    „Services Agreement Obsolete”;
 2. după instalare, verificați că `deltatech_service_agreement` și `deltatech_service_base` sunt și ele
    instalate și că meniul *Serviciu → Contract → Contracte* există.
 
-Fișa nu are capturi de ecran: modulul nu are niciun ecran.
+Pe fișa modulului din *Aplicații*, butoanele **Actualizează** și **Dezinstalează** arată că modulul e
+instalat; descrierea de dedesubt spune că el aduce doar `deltatech_service_agreement`.
+
+![Fișa modulului Services Agreement Obsolete în Aplicații, de Terrabit, Dorin Hongu: butonul Actualizează evidențiat lângă Dezinstalează, apoi pagina modulului Services Agreement (Obsolete) cu descrierea modulului de compatibilitate](../static/description/01_modul_instalat.png)
+
+Aceasta e singura captură: în rest, modulul nu are ecrane proprii.
 
 ### Note de monografie și raportare
 
@@ -92,8 +97,20 @@ declarații ANAF.
 
 ## 10. Capturi de ecran
 
-Modulul nu are ecrane proprii, deci fișa nu are capturi și nici `tests/test_screenshots.py`. Capturile
-fluxului de contracte sunt în `deltatech_service_agreement/static/description/`.
+Modulul nu are ecrane proprii; singura captură, a fișei lui din *Aplicații*, se generează automat din
+`tests/test_screenshots.py`, cu mixinul `ScreenshotCase` din `deltatech_doc_screenshots` (import defensiv),
+în limba română. Capturile fluxului de contracte sunt în `deltatech_service_agreement/static/description/`.
+
+| # | Fișier | Conținut |
+|---|---|---|
+| 1 | `01_modul_instalat.png` | Fișa modulului în *Aplicații*, instalat |
+
+Regenerare:
+
+```bash
+./odoo/odoo-bin -c odoo.conf -d <db> -i deltatech_service,l10n_ro,deltatech_doc_screenshots \
+    --test-tags=/deltatech_service:TestServiceScreenshots --stop-after-init
+```
 
 ## 11. Observații pentru manual
 
