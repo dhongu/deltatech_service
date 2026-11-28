@@ -49,7 +49,9 @@ Modulul nu are flux propriu și nici ecrane: tot ce vede utilizatorul vine din `
 Fluxul (contract → pregătire facturare → consumuri → facturare) este descris, cu capturi, în fișa
 `deltatech_service_agreement` (`deltatech_service_agreement/readme/FISA_CONSULTANT.md`).
 
-Pentru consultant, singurul „flux” este verificarea instalării:
+### Pasul 1 — Verificarea instalării
+
+Pentru consultant, singurul pas este verificarea instalării:
 1. în *Aplicații*, scoateți filtrul *Aplicații* și căutați `deltatech_service`: modulul apare ca
    „Services Agreement Obsolete”;
 2. după instalare, verificați că `deltatech_service_agreement` și `deltatech_service_base` sunt și ele
