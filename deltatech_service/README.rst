@@ -40,6 +40,12 @@ directly.
 Changelog
 =========
 
+19.0.2.0.8 (2026-11-28)
+-----------------------
+
+- Consultant sheet (readme/FISA_CONSULTANT.md) with the installation
+  check screenshot; description rewritten after the code.
+
 19.0.2.0.7 (2026-11-10)
 -----------------------
 
