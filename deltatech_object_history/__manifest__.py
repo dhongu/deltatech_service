@@ -3,7 +3,7 @@
 {
     "name": "Object History",
     "summary": "Object history - a parallel history of Odoo documents, separated from standard Odoo messages",
-    "version": "19.0.0.0.4",
+    "version": "19.0.0.0.5",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "category": "Other",
