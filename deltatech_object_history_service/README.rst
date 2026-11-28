@@ -115,6 +115,12 @@ filters are highlighted below Partners, Moves and Transfers|
 Changelog
 =========
 
+19.0.0.0.5 (2026-11-28)
+-----------------------
+
+- Consultant sheet, USAGE.md, RO + EN screenshots and the Apps demo GIF
+  (tests/test_screenshots.py); Romanian translation completed.
+
 19.0.0.0.4 (2026-11-11)
 -----------------------
 

@@ -147,6 +147,13 @@ delete a row; **Object history admin** can archive rows from the list
 Changelog
 =========
 
+19.0.0.0.5 (2026-11-28)
+-----------------------
+
+- Consultant sheet, USAGE.md, RO + EN screenshots and the Apps demo GIF
+  (tests/test_screenshots.py); description corrected after the code;
+  Romanian translation completed.
+
 19.0.0.0.4 (2026-10-03)
 -----------------------
 

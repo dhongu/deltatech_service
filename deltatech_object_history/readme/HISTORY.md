@@ -1,3 +1,7 @@
+## 19.0.0.0.5 (2026-11-28)
+
+- Consultant sheet, USAGE.md, RO + EN screenshots and the Apps demo GIF (tests/test_screenshots.py); description corrected after the code; Romanian translation completed.
+
 ## 19.0.0.0.4 (2026-10-03)
 
 - Every internal user could search and read all history rows, including those of
