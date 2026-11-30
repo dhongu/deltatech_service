@@ -26,7 +26,7 @@
       "tests": 0
     },
     "deltatech_service": {
-      "tests": 0
+      "tests": 1
     },
     "deltatech_service_agreement": {
       "coverage": 83.9,
@@ -70,7 +70,7 @@
     }
   },
   "branch": "19.0",
-  "commit": "750485eb81b5dd4c67c150fb4cabfe6db6cd9b4b",
-  "generated": "2026-11-28",
+  "commit": "7b673469f245c677ffcd4c9c7231739b6a21e917",
+  "generated": "2026-11-30",
   "source": "codecov:dhongu/deltatech_service"
 }

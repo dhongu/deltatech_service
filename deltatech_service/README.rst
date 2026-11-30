@@ -19,8 +19,11 @@ Services Agreement Obsolete
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_service/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test-2ea44f.png
+    :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_service/tests
+    :alt: 1 automated test
 
-|badge1| |badge2| |badge_fisa|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Obsolete compatibility module, hidden on Odoo Apps. It has no code, data
 or views of its own: installing it only installs *Services Agreement*
