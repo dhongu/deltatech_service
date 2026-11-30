@@ -16,8 +16,11 @@ Services Maintenance
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_service_maintenance
     :alt: dhongu/deltatech_service
+.. |badge_tests| image:: https://img.shields.io/badge/-33%20automated%20tests%20%C2%B7%2071%25%20code%20coverage-2ea44f.png
+    :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/20.0/deltatech_service_maintenance
+    :alt: 33 automated tests · 71% code coverage
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_tests|
 
 - Features:
 
@@ -35,6 +38,15 @@ ToDo: de utilizat si modulul de maintenance
 
 Changelog
 =========
+
+20.0.1.2.9 (2026-10-16)
+-----------------------
+
+- Tests for the internal transfer from a notification (SERVICE-005), the
+  notification from a transfer (SERVICE-010), the technician grouping
+  helper (SERVICE-011) and the linked order of a notification being
+  created (SERVICE-014); SERVICE-013 and SERVICE-014 recorded in
+  ``readme/bugs.md`` with the same numbering as on 19.0.
 
 20.0.1.2.8
 ----------
