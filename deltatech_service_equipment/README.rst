@@ -19,9 +19,9 @@ Services Equipment
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech_service/blob/20.0/deltatech_service_equipment/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-15%20automated%20tests%20%C2%B7%2076%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-23%20automated%20tests%20%C2%B7%2079%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/20.0/deltatech_service_equipment
-    :alt: 15 automated tests · 76% code coverage
+    :alt: 23 automated tests · 79% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
