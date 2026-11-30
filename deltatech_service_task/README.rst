@@ -128,13 +128,16 @@ Authors
 Maintainers
 -----------
 
+.. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
+    :target: https://github.com/VoicuStefan2001
+    :alt: VoicuStefan2001
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-VoicuStefan2001| |maintainer-dhongu| 
 
 This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_service_task>`_ project on GitHub.
 
