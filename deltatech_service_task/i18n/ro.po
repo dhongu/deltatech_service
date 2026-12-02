@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-07-30 07:52+0000\n"
+"POT-Creation-Date: 2026-12-02 13:38+0000\n"
 "PO-Revision-Date: 2026-07-30 07:52+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -18,8 +18,8 @@ msgstr ""
 
 #. module: deltatech_service_task
 #: model:ir.actions.report,print_report_name:deltatech_service_task.action_report_project_task_service
-msgid "'Service Equipament Report - %s' % (object.name)"
-msgstr ""
+msgid "'Equipment Service Report - %s' % (object.name)"
+msgstr "'Raport service echipament - %s' % (object.name)"
 
 #. module: deltatech_service_task
 #: model_terms:ir.ui.view,arch_db:deltatech_service_task.report_project_task_service_contents
@@ -37,9 +37,9 @@ msgid "<strong>Location:</strong>"
 msgstr "<strong>Locație:</strong>"
 
 #. module: deltatech_service_task
-#: model_terms:ir.ui.view,arch_db:deltatech_service_task.view_task_form2_inherited
-msgid "Cantitate:"
-msgstr "Cantitate:"
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__active
+msgid "Active"
+msgstr "Activ"
 
 #. module: deltatech_service_task
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_check__check_id
@@ -68,12 +68,18 @@ msgstr "Element verificat"
 #: model_terms:ir.ui.view,arch_db:deltatech_service_task.view_service_equipment_form_inherited
 #: model_terms:ir.ui.view,arch_db:deltatech_service_task.view_task_form2_inherited
 msgid "Checks"
-msgstr "Controale"
+msgstr "Verificări"
+
+#. module: deltatech_service_task
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__color
+msgid "Color"
+msgstr "Culoare"
 
 #. module: deltatech_service_task
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_check__create_uid
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_measurement__create_uid
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_part__create_uid
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__create_uid
 msgid "Created by"
 msgstr "Creat de"
 
@@ -81,22 +87,32 @@ msgstr "Creat de"
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_check__create_date
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_measurement__create_date
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_part__create_date
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__create_date
 msgid "Created on"
 msgstr "Creat pe"
 
 #. module: deltatech_service_task
-#: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_measurement__date_measurement
-msgid "Data Măsurătorii"
-msgstr "Data Măsurătorii"
-
-#. module: deltatech_service_task
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task__display_name
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_check__display_name
+#: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_line_access_mixin__display_name
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_measurement__display_name
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_part__display_name
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_check_template__display_name
 #: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment__display_name
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment_check__display_name
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment_measurement__display_name
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment_part__display_name
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__display_name
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_types_mixin__display_name
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_measurement_template__display_name
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_part_template__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
+
+#. module: deltatech_service_task
+#: model:ir.actions.report,name:deltatech_service_task.action_report_project_task_service
+msgid "Equipment Service Report"
+msgstr "Raport service echipament"
 
 #. module: deltatech_service_task
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task__equipment_type_summary
@@ -112,9 +128,18 @@ msgstr "Loc Funcțional"
 #. module: deltatech_service_task
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task__id
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_check__id
+#: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_line_access_mixin__id
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_measurement__id
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_part__id
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_check_template__id
 #: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment__id
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment_check__id
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment_measurement__id
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment_part__id
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__id
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_types_mixin__id
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_measurement_template__id
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_part_template__id
 msgid "ID"
 msgstr "ID"
 
@@ -128,6 +153,7 @@ msgstr "Este OK"
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_check__write_uid
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_measurement__write_uid
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_part__write_uid
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__write_uid
 msgid "Last Updated by"
 msgstr "Ultima actualizare de"
 
@@ -135,14 +161,59 @@ msgstr "Ultima actualizare de"
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_check__write_date
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_measurement__write_date
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_part__write_date
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__write_date
 msgid "Last Updated on"
 msgstr "Ultima actualizare pe"
+
+#. module: deltatech_service_task
+#: model:ir.model,name:deltatech_service_task.model_service_maintenance_type
+#: model:ir.model.fields,field_description:deltatech_service_task.field_project_task__maintenance_type_id
+msgid "Maintenance Type"
+msgstr "Tip mentenanță"
+
+#. module: deltatech_service_task
+#: model:ir.actions.act_window,name:deltatech_service_task.action_service_maintenance_type
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_check_template__maintenance_type_ids
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment_check__maintenance_type_ids
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment_measurement__maintenance_type_ids
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment_part__maintenance_type_ids
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_types_mixin__maintenance_type_ids
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_measurement_template__maintenance_type_ids
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_part_template__maintenance_type_ids
+#: model:ir.ui.menu,name:deltatech_service_task.menu_service_maintenance_type
+msgid "Maintenance Types"
+msgstr "Tipuri mentenanță"
+
+#. module: deltatech_service_task
+#: model:ir.model,name:deltatech_service_task.model_service_maintenance_types_mixin
+msgid "Maintenance Types Applicability"
+msgstr "Aplicabilitate tipuri mentenanță"
+
+#. module: deltatech_service_task
+#: model:ir.model.fields,help:deltatech_service_task.field_service_check_template__maintenance_type_ids
+#: model:ir.model.fields,help:deltatech_service_task.field_service_equipment_check__maintenance_type_ids
+#: model:ir.model.fields,help:deltatech_service_task.field_service_equipment_measurement__maintenance_type_ids
+#: model:ir.model.fields,help:deltatech_service_task.field_service_equipment_part__maintenance_type_ids
+#: model:ir.model.fields,help:deltatech_service_task.field_service_maintenance_types_mixin__maintenance_type_ids
+#: model:ir.model.fields,help:deltatech_service_task.field_service_measurement_template__maintenance_type_ids
+#: model:ir.model.fields,help:deltatech_service_task.field_service_part_template__maintenance_type_ids
+msgid ""
+"Maintenance types in which this operation is performed. Leave empty if it is"
+" performed in all of them."
+msgstr ""
+"Tipurile de mentenanță la care se execută operațiunea. Lăsați gol dacă se "
+"execută la toate."
 
 #. module: deltatech_service_task
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_measurement__measurement_id
 #: model_terms:ir.ui.view,arch_db:deltatech_service_task.report_project_task_service_contents
 msgid "Measurement"
 msgstr "Măsurătoare"
+
+#. module: deltatech_service_task
+#: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_measurement__date_measurement
+msgid "Measurement Date"
+msgstr "Data măsurătorii"
 
 #. module: deltatech_service_task
 #. odoo-python
@@ -165,8 +236,30 @@ msgstr "Măsurători"
 
 #. module: deltatech_service_task
 #: model_terms:ir.ui.view,arch_db:deltatech_service_task.report_project_task_service_contents
+msgid "N/A"
+msgstr "N/A"
+
+#. module: deltatech_service_task
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__name
+msgid "Name"
+msgstr "Nume"
+
+#. module: deltatech_service_task
+#: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_check__is_not_applicable
+#: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_measurement__is_not_applicable
+#: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_part__is_not_applicable
+msgid "Not Applicable"
+msgstr "Nu se aplică"
+
+#. module: deltatech_service_task
+#: model_terms:ir.ui.view,arch_db:deltatech_service_task.report_project_task_service_contents
 msgid "Not OK"
 msgstr "Nu este OK"
+
+#. module: deltatech_service_task
+#: model_terms:ir.ui.view,arch_db:deltatech_service_task.view_task_form2_inherited
+msgid "Not applicable"
+msgstr "Nu se aplică"
 
 #. module: deltatech_service_task
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_check__note
@@ -178,6 +271,7 @@ msgstr "Notă"
 
 #. module: deltatech_service_task
 #: model_terms:ir.ui.view,arch_db:deltatech_service_task.report_project_task_service_contents
+#: model_terms:ir.ui.view,arch_db:deltatech_service_task.view_task_form2_inherited
 msgid "OK"
 msgstr "OK"
 
@@ -204,7 +298,7 @@ msgstr "Număr piese în istoric"
 #: model_terms:ir.ui.view,arch_db:deltatech_service_task.view_service_equipment_form_inherited
 #: model_terms:ir.ui.view,arch_db:deltatech_service_task.view_task_form2_inherited
 msgid "Parts"
-msgstr "Părți"
+msgstr "Piese"
 
 #. module: deltatech_service_task
 #: model:ir.model,name:deltatech_service_task.model_project_task_check
@@ -228,16 +322,22 @@ msgid "Quantity"
 msgstr "Cantitate"
 
 #. module: deltatech_service_task
+#: model_terms:ir.ui.view,arch_db:deltatech_service_task.view_task_form2_inherited
+msgid "Quantity:"
+msgstr "Cantitate:"
+
+#. module: deltatech_service_task
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_check__sequence
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_measurement__sequence
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_part__sequence
+#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__sequence
 msgid "Sequence"
 msgstr "Secvență"
 
 #. module: deltatech_service_task
-#: model:ir.actions.report,name:deltatech_service_task.action_report_project_task_service
-msgid "Service Equipament Report"
-msgstr "Raport echipament service"
+#: model:ir.model,name:deltatech_service_task.model_service_check_template
+msgid "Service Check Template"
+msgstr "Șablon verificare service"
 
 #. module: deltatech_service_task
 #: model:ir.model,name:deltatech_service_task.model_service_equipment
@@ -248,6 +348,31 @@ msgstr "Raport echipament service"
 #: model_terms:ir.ui.view,arch_db:deltatech_service_task.view_task_search_form_inherited
 msgid "Service Equipment"
 msgstr "Echipament"
+
+#. module: deltatech_service_task
+#: model:ir.model,name:deltatech_service_task.model_service_equipment_check
+msgid "Service Equipment Check"
+msgstr "Verificare echipament service"
+
+#. module: deltatech_service_task
+#: model:ir.model,name:deltatech_service_task.model_service_equipment_measurement
+msgid "Service Equipment Measurement"
+msgstr "Măsurătoare echipament service"
+
+#. module: deltatech_service_task
+#: model:ir.model,name:deltatech_service_task.model_service_equipment_part
+msgid "Service Equipment Part"
+msgstr "Piesă echipament service"
+
+#. module: deltatech_service_task
+#: model:ir.model,name:deltatech_service_task.model_service_measurement_template
+msgid "Service Measurement Template"
+msgstr "Șablon măsurătoare service"
+
+#. module: deltatech_service_task
+#: model:ir.model,name:deltatech_service_task.model_service_part_template
+msgid "Service Part Template"
+msgstr "Șablon piesă service"
 
 #. module: deltatech_service_task
 #: model_terms:ir.ui.view,arch_db:deltatech_service_task.report_project_task_service_template
@@ -273,6 +398,11 @@ msgid "Task Count"
 msgstr "Număr sarcini"
 
 #. module: deltatech_service_task
+#: model:ir.model,name:deltatech_service_task.model_project_task_line_access_mixin
+msgid "Task operation line access (follows the parent task)"
+msgstr "Acces la liniile de operații ale sarcinii (urmează sarcina)"
+
+#. module: deltatech_service_task
 #: model_terms:ir.ui.view,arch_db:deltatech_service_task.view_service_equipment_form_inherited
 msgid "Tasks"
 msgstr "Sarcini"
@@ -281,6 +411,39 @@ msgstr "Sarcini"
 #: model:ir.model.fields,field_description:deltatech_service_task.field_project_task__employee_ids
 msgid "Team"
 msgstr "Echipă"
+
+#. module: deltatech_service_task
+#: model:ir.model.fields,help:deltatech_service_task.field_project_task_check__is_not_applicable
+msgid ""
+"The check does not apply to this equipment or configuration. It is excluded "
+"from the follow-up flow: no deviation is reported for it, regardless of the "
+"note."
+msgstr ""
+"Verificarea nu se aplică acestui echipament sau acestei configurații. E "
+"exclusă din fluxul de urmărire: nu se raportează nicio abatere pentru ea, "
+"indiferent de notă."
+
+#. module: deltatech_service_task
+#: model:ir.model.fields,help:deltatech_service_task.field_project_task_measurement__is_not_applicable
+msgid ""
+"The measurement could not be taken or does not apply to this equipment. It "
+"is excluded from the follow-up flow: no deviation is reported for it, "
+"regardless of the note."
+msgstr ""
+"Măsurătoarea nu a putut fi făcută sau nu se aplică acestui echipament. E "
+"exclusă din fluxul de urmărire: nu se raportează nicio abatere pentru ea, "
+"indiferent de notă."
+
+#. module: deltatech_service_task
+#: model:ir.model.fields,help:deltatech_service_task.field_project_task_part__is_not_applicable
+msgid ""
+"The operation does not apply to this equipment or configuration. It is "
+"excluded from the follow-up flow: no deviation is reported for it, "
+"regardless of the note."
+msgstr ""
+"Operațiunea nu se aplică acestui echipament sau acestei configurații. E "
+"exclusă din fluxul de urmărire: nu se raportează nicio abatere pentru ea, "
+"indiferent de notă."
 
 #. module: deltatech_service_task
 #: model_terms:ir.ui.view,arch_db:deltatech_service_task.report_project_task_service_contents
@@ -323,72 +486,16 @@ msgstr "Valoare"
 
 #. module: deltatech_service_task
 #. odoo-python
+#: code:addons/deltatech_service_task/models/project_task.py:0
+msgid ""
+"You cannot %(operation)s the operation lines of a task you are not allowed "
+"to %(task_operation)s."
+msgstr ""
+"Nu puteți efectua operația %(operation)s pe liniile de operații ale unei "
+"sarcini pe care nu aveți dreptul să o %(task_operation)s."
+
+#. module: deltatech_service_task
+#. odoo-python
 #: code:addons/deltatech_service_task/models/service_equipment.py:0
 msgid "equipment_id"
-msgstr ""
-
-#. module: deltatech_service_task
-#: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_check__is_not_applicable
-#: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_measurement__is_not_applicable
-#: model:ir.model.fields,field_description:deltatech_service_task.field_project_task_part__is_not_applicable
-msgid "Not Applicable"
-msgstr "Nu se aplică"
-
-#. module: deltatech_service_task
-#: model_terms:ir.ui.view,arch_db:deltatech_service_task.view_task_form2_inherited
-msgid "Not applicable"
-msgstr "Nu se aplică"
-
-#. module: deltatech_service_task
-#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__active
-msgid "Active"
-msgstr "Activ"
-
-#. module: deltatech_service_task
-#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__color
-msgid "Color"
-msgstr "Culoare"
-
-#. module: deltatech_service_task
-#: model:ir.model,name:deltatech_service_task.model_service_maintenance_type
-#: model:ir.model.fields,field_description:deltatech_service_task.field_project_task__maintenance_type_id
-msgid "Maintenance Type"
-msgstr "Tip mentenanță"
-
-#. module: deltatech_service_task
-#: model:ir.actions.act_window,name:deltatech_service_task.action_service_maintenance_type
-#: model:ir.model.fields,field_description:deltatech_service_task.field_service_check_template__maintenance_type_ids
-#: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment_check__maintenance_type_ids
-#: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment_measurement__maintenance_type_ids
-#: model:ir.model.fields,field_description:deltatech_service_task.field_service_equipment_part__maintenance_type_ids
-#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_types_mixin__maintenance_type_ids
-#: model:ir.model.fields,field_description:deltatech_service_task.field_service_measurement_template__maintenance_type_ids
-#: model:ir.model.fields,field_description:deltatech_service_task.field_service_part_template__maintenance_type_ids
-#: model:ir.ui.menu,name:deltatech_service_task.menu_service_maintenance_type
-msgid "Maintenance Types"
-msgstr "Tipuri mentenanță"
-
-#. module: deltatech_service_task
-#: model:ir.model,name:deltatech_service_task.model_service_maintenance_types_mixin
-msgid "Maintenance Types Applicability"
-msgstr "Aplicabilitate tipuri mentenanță"
-
-#. module: deltatech_service_task
-#: model:ir.model.fields,help:deltatech_service_task.field_service_check_template__maintenance_type_ids
-#: model:ir.model.fields,help:deltatech_service_task.field_service_equipment_check__maintenance_type_ids
-#: model:ir.model.fields,help:deltatech_service_task.field_service_equipment_measurement__maintenance_type_ids
-#: model:ir.model.fields,help:deltatech_service_task.field_service_equipment_part__maintenance_type_ids
-#: model:ir.model.fields,help:deltatech_service_task.field_service_maintenance_types_mixin__maintenance_type_ids
-#: model:ir.model.fields,help:deltatech_service_task.field_service_measurement_template__maintenance_type_ids
-#: model:ir.model.fields,help:deltatech_service_task.field_service_part_template__maintenance_type_ids
-msgid ""
-"Maintenance types in which this operation is performed. Leave empty if it is"
-" performed in all of them."
-msgstr ""
-"Tipurile de mentenanță la care se execută operațiunea. Lăsați gol dacă se "
-"execută la toate."
-
-#. module: deltatech_service_task
-#: model:ir.model.fields,field_description:deltatech_service_task.field_service_maintenance_type__name
-msgid "Name"
-msgstr "Nume"
+msgstr "equipment_id"
