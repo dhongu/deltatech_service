@@ -5,7 +5,7 @@
 {
     "name": "Services Maintenance",
     "summary": "Service notifications, corrective and preventive service orders, warranties and reconditioning",
-    "version": "19.0.1.2.10",
+    "version": "19.0.1.3.0",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Services/Maintenance",
