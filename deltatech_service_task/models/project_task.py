@@ -280,4 +280,4 @@ class ProjectTaskMeasurement(models.Model):
         help="The measurement could not be taken or does not apply to this equipment. It is "
         "excluded from the follow-up flow: no deviation is reported for it, regardless of the note.",
     )
-    date_measurement = fields.Datetime(related="task_id.create_date", store=True, string="Data Măsurătorii")
+    date_measurement = fields.Datetime(related="task_id.create_date", store=True, string="Measurement Date")
