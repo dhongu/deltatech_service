@@ -17,11 +17,6 @@ msgstr ""
 "Plural-Forms: \n"
 
 #. module: deltatech_service_maintenance
-#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
-msgid "/&gt;"
-msgstr ""
-
-#. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_equipment_form
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_location_form
 msgid "<span class=\"o_stat_text\">Notifications</span>"
@@ -808,7 +803,6 @@ msgstr "Nouă"
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_form
-#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
 msgid "New transfer"
 msgstr "Creează transfer intern"
 
@@ -1741,11 +1735,6 @@ msgid "amount"
 msgstr "valoare"
 
 #. module: deltatech_service_maintenance
-#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_form
-msgid "s"
-msgstr ""
-
-#. module: deltatech_service_maintenance
 #: model:service.operating.parameter,name:deltatech_service_maintenance.equi_work_again
 msgid "the defect was fixed equipment works"
 msgstr "defectul a fost înlăturat echipamentul funcționează"
@@ -1769,6 +1758,11 @@ msgstr "echipamentul funcționează"
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_tree
 msgid "total_amount"
 msgstr "valoare totală"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
+msgid "New delivery"
+msgstr "Livrare piese"
 
 #~ msgid "Last Modified on"
 #~ msgstr "Ultima modificare la"
