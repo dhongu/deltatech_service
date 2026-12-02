@@ -47,6 +47,18 @@ class TestMaintenanceType(TransactionCase):
         # the spring-only check is not loaded on an autumn task
         self.assertEqual(task.check_ids.check_id, self.check_all)
 
+    def test_note_kept_when_type_changes(self):
+        form = Form(self.env["project.task"].with_context(default_project_id=self.project.id))
+        form.name = "HP-01"
+        form.service_equipment_id = self.equipment
+        with form.measurement_ids.edit(0) as line:
+            line.note = "Pressure checked by the technician"
+        form.maintenance_type_id = self.spring
+        task = form.save()
+        self.assertEqual(task.measurement_ids.note, "Pressure checked by the technician")
+        # the list was not rebuilt: the spring check was not added either
+        self.assertEqual(task.check_ids.check_id, self.check_all | self.check_spring)
+
     def test_untouched_list_follows_type(self):
         form = Form(self.env["project.task"].with_context(default_project_id=self.project.id))
         form.name = "HP-01"
