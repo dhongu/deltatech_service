@@ -8,6 +8,11 @@ from odoo import fields, models
 class ResConfigSettings(models.TransientModel):
     _inherit = "res.config.settings"
 
+    picking_type_for_service = fields.Many2one(
+        "stock.picking.type",
+        string="Service picking type",
+        config_parameter="service.picking_type_for_service",
+    )
     picking_type_for_warranty = fields.Many2one(
         "stock.picking.type", string="Warranty picking type", config_parameter="service.picking_type_for_warranty"
     )
