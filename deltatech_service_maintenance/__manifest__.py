@@ -5,7 +5,7 @@
 {
     "name": "Services Maintenance",
     "summary": "Service notifications, corrective and preventive service orders, warranties and reconditioning",
-    "version": "19.0.1.2.10",
+    "version": "19.0.1.3.0",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Services/Maintenance",
@@ -31,10 +31,11 @@
         "views/report_order.xml",
         "views/service_work_center_view.xml",
         "views/service_warranty_view.xml",
-        # "views/res_config_view.xml",
+        "views/res_config_view.xml",
         "security/ir.model.access.csv",
     ],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Production/Stable",
+    "consultant_sheet": "full",
     "maintainers": ["dhongu", "danila12"],
 }

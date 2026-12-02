@@ -3,6 +3,7 @@
         <record id="sequence_notification" model="ir.sequence">
             <field name="name">Service Notification</field>
             <field name="code">service.notification</field>
+            <field name="company_id" eval="False" />
             <field name="prefix">NO/</field>
             <field name="padding">5</field>
             <field name="number_next">1</field>
@@ -11,6 +12,7 @@
         <record id="sequence_warranty" model="ir.sequence">
             <field name="name">Warranty</field>
             <field name="code">service.warranty</field>
+            <field name="company_id" eval="False" />
             <field name="prefix">W/%(year)s/</field>
             <field name="padding">5</field>
             <field name="number_next">1</field>
@@ -19,6 +21,7 @@
         <record id="sequence_order" model="ir.sequence">
             <field name="name">Service Order</field>
             <field name="code">service.order</field>
+            <field name="company_id" eval="False" />
             <field name="prefix">ORD/</field>
             <field name="padding">5</field>
             <field name="number_next">1</field>
