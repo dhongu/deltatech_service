@@ -5,7 +5,7 @@
 {
     "name": "Services Task",
     "summary": "Services Task Maintenance",
-    "version": "20.0.0.0.25",
+    "version": "20.0.0.0.26",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Services/Maintenance",
@@ -20,5 +20,6 @@
     ],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Production/Stable",
-    "maintainers": ["dhongu"],
+    "consultant_sheet": "full",
+    "maintainers": ["VoicuStefan2001", "dhongu"],
 }

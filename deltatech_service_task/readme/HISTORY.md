@@ -1,3 +1,17 @@
+## 20.0.0.0.26 (2026-12-02)
+
+- A sub-task created with *New* from its parent shows the maintenance type of the parent
+  before saving, so choosing the equipment loads the checklist of that type. Until now the
+  type was applied only at saving, after the full checklist had been loaded.
+- Changing the maintenance type no longer rebuilds a checklist where the technician wrote
+  a note, even when no line is ticked and the measured values are zero (TASK-002).
+- Romanian translation aligned with the equipment: the task tabs and the history buttons
+  are *Piese* and *Verificări*, as on the equipment form. The *Measurement Date* label and
+  the quantity on the mobile cards are translated in both languages; the report is called
+  *Equipment Service Report*.
+- Consultant sheet (Romanian) with screenshots, usage guide in English with screenshots
+  and the demo animation of the Apps Store page.
+
 ## 20.0.0.0.25 (2026-11-11)
 
 - Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.
