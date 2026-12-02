@@ -1,3 +1,8 @@
+## 20.0.2.0.19 (2026-12-02)
+
+- The 19.0 release notes describe the access correctly: read rights for all internal
+  users, no portal access.
+
 ## 20.0.2.0.18 (2026-11-20)
 
 - **Added**: consultant sheet (`readme/FISA_CONSULTANT.md`) with screenshots, the usage guide
