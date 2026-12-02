@@ -27,6 +27,22 @@ class ProjectTask(models.Model):
     # cele nemarcate. Fara tip, se copiaza toate, ca pana acum.
     maintenance_type_id = fields.Many2one("service.maintenance.type", string="Maintenance Type")
 
+    @api.model
+    def default_get(self, fields):
+        res = super().default_get(fields)
+        # Subsarcina noua (Nou, cu parinte) arata tipul de mentenanta al lucrarii-parinte inainte de
+        # salvare, ca alegerea echipamentului sa incarce lista filtrata
+        if "maintenance_type_id" in fields and not res.get("maintenance_type_id"):
+            parent_id = res.get("parent_id") or self.env.context.get("default_parent_id")
+            if parent_id:
+                res["maintenance_type_id"] = self.browse(parent_id).maintenance_type_id.id
+        return res
+
+    @api.onchange("parent_id")
+    def _onchange_parent_id_maintenance_type(self):
+        if self.parent_id and not self.maintenance_type_id:
+            self.maintenance_type_id = self.parent_id.maintenance_type_id
+
     @api.depends("service_equipment_id.type_id", "child_ids.service_equipment_id.type_id")
     def _compute_equipment_type_summary(self):
         for task in self:
