@@ -110,13 +110,24 @@ class ProjectTask(models.Model):
         """
         if not self.service_equipment_id:
             return
+        equipment = self.service_equipment_id
         lucrat = (
             any(line.is_ok or line.is_not_applicable for line in self.part_ids)
             or any(line.is_ok or line.is_not_applicable for line in self.check_ids)
             or any(line.is_not_applicable or line.value for line in self.measurement_ids)
+            # o observatie scrisa de tehnician e tot lucru efectuat, chiar daca valoarea e zero
+            or self._notes_changed(self.part_ids, "part_id", equipment.part_ids)
+            or self._notes_changed(self.check_ids, "check_id", equipment.check_ids)
+            or self._notes_changed(self.measurement_ids, "measurement_id", equipment.measurement_ids)
         )
         if not lucrat:
             self._onchange_service_equipment_id()
+
+    @staticmethod
+    def _notes_changed(lines, key, equipment_lines):
+        """Nota unei linii difera de cea preluata de pe echipament: a fost scrisa pe sarcina."""
+        source = {line[key].id: line.note or "" for line in equipment_lines}
+        return any((line.note or "") != source.get(line[key].id, "") for line in lines)
 
     @api.onchange("service_equipment_id")
     def _onchange_service_equipment_id(self):
