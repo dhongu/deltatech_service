@@ -1,3 +1,34 @@
+## 20.0.1.3.0 (2026-12-02)
+
+- The warranty *Total amount* follows the edits of the quantity and the unit price of
+  its lines, not only the added or removed lines (SERVICE-007).
+- The delivery and the transfer prepared from a notification, a service order or a
+  warranty convert the line quantity into the product unit: one dozen is delivered as
+  12 units, no longer as one unit. The service order created from a notification keeps
+  the unit of the notification line (SERVICE-009).
+- "New notification" from a transfer keeps the unit of measure of the moves and no longer
+  passes the transfer as a sale order in the context; the commented-out button was
+  removed from the transfer form (SERVICE-010).
+- The technician grouping helper of notifications lists the users of the current
+  company instead of the user's default company (SERVICE-011).
+- The Inventory settings have a Service block with the operation types of the service,
+  warranty and recondition deliveries. The warranty delivery error points to it; until
+  now these types could only be set as system parameters.
+- The notification, service order and warranty numbering works in every company: the
+  sequences belonged to the company that installed the module, so in the other companies
+  the documents kept the name "New" (warranties had no name). The upgrade makes the
+  existing sequences shared by all companies.
+- The Notification field of a transfer is shown next to the source document, with its
+  label, instead of inside the transfer title.
+- The warranty delivery button has its own label, *New delivery* (*Livrare piese*): it
+  shared the label of the internal transfer button of the notification.
+- Romanian translation completed: warranties and reconditions, settings, messages and
+  several labels of the service order were in English; typos corrected.
+- Consultant sheet (Romanian) with screenshots, usage guide in English with screenshots
+  and the demo animation of the Apps Store page. The description no longer promises a
+  delivery button on notifications, the customer signature on the order or the cost per
+  hour of the work center, which the interface does not have.
+
 ## 20.0.1.2.9 (2026-10-16)
 
 - Tests for the internal transfer from a notification (SERVICE-005), the notification from

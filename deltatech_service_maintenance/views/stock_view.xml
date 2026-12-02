@@ -5,14 +5,9 @@
         <field name="model">stock.picking</field>
         <field name="inherit_id" ref="stock.view_picking_form" />
         <field name="arch" type="xml">
-            <button name="action_cancel" position="after">
-                   <!--
-                    <button name="new_notification" type="object" string="New Notification"
-                            attrs="{'invisible': [('notification_id','!=',False )]}"/>
-                      -->
-                </button>
-            <field name="priority" position="after">
-                <field name="notification_id" />
+            <!-- next to the source document, inside a group, so the field keeps its label -->
+            <field name="origin" position="after">
+                <field name="notification_id" invisible="not notification_id" />
             </field>
         </field>
     </record>
