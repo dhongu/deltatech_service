@@ -168,7 +168,12 @@ class ServiceWarranty(models.Model):
         if picking_type_id:
             picking_type = self.env["stock.picking.type"].browse(picking_type_id)
         else:
-            raise UserError(self.env._("Please set a warranty picking type in settings"))
+            raise UserError(
+                self.env._(
+                    "Please set the operation type of the warranty and recondition deliveries in "
+                    "Inventory > Configuration > Settings > Service."
+                )
+            )
 
         # context = self.get_context_default()
         context = dict(self.env.context)

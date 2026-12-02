@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="res_config_settings_view_form_service_maintenance" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.service.maintenance</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="stock.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='shipping_setting_container']" position="after">
+                <block title="Service" name="service_maintenance_setting_container">
+                    <setting
+                        id="service_picking_type"
+                        string="Service delivery"
+                        help="Operation type of the deliveries prepared from a notification or a service order"
+                    >
+                        <field name="picking_type_for_service" />
+                    </setting>
+                    <setting
+                        id="warranty_picking_type"
+                        string="Warranty delivery"
+                        help="Operation type of the deliveries prepared from a warranty"
+                    >
+                        <field name="picking_type_for_warranty" />
+                    </setting>
+                    <setting
+                        id="recondition_picking_type"
+                        string="Recondition delivery"
+                        help="Operation type of the deliveries prepared from a recondition"
+                    >
+                        <field name="picking_type_for_recondition" />
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
