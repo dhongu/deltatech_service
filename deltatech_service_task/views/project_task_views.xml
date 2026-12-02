@@ -65,7 +65,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-12 text-muted">
-                                            Cantitate: <field name="quantity" />
+                                            Quantity: <field name="quantity" />
                                         </div>
                                     </div>
                                     <div class="row" t-if="record.note.raw_value">

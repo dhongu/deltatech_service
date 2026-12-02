@@ -25,6 +25,22 @@ class ProjectTask(models.Model):
     # cele nemarcate. Fara tip, se copiaza toate, ca pana acum.
     maintenance_type_id = fields.Many2one("service.maintenance.type", string="Maintenance Type")
 
+    @api.model
+    def default_get(self, fields):
+        res = super().default_get(fields)
+        # Subsarcina noua (Nou, cu parinte) arata tipul de mentenanta al lucrarii-parinte inainte de
+        # salvare, ca alegerea echipamentului sa incarce lista filtrata
+        if "maintenance_type_id" in fields and not res.get("maintenance_type_id"):
+            parent_id = res.get("parent_id") or self.env.context.get("default_parent_id")
+            if parent_id:
+                res["maintenance_type_id"] = self.browse(parent_id).maintenance_type_id.id
+        return res
+
+    @api.onchange("parent_id")
+    def _onchange_parent_id_maintenance_type(self):
+        if self.parent_id and not self.maintenance_type_id:
+            self.maintenance_type_id = self.parent_id.maintenance_type_id
+
     @api.depends("service_equipment_id.type_id", "child_ids.service_equipment_id.type_id")
     def _compute_equipment_type_summary(self):
         for task in self:
@@ -94,13 +110,24 @@ class ProjectTask(models.Model):
         """
         if not self.service_equipment_id:
             return
+        equipment = self.service_equipment_id
         lucrat = (
             any(line.is_ok or line.is_not_applicable for line in self.part_ids)
             or any(line.is_ok or line.is_not_applicable for line in self.check_ids)
             or any(line.is_not_applicable or line.value for line in self.measurement_ids)
+            # o observatie scrisa de tehnician e tot lucru efectuat, chiar daca valoarea e zero
+            or self._notes_changed(self.part_ids, "part_id", equipment.part_ids)
+            or self._notes_changed(self.check_ids, "check_id", equipment.check_ids)
+            or self._notes_changed(self.measurement_ids, "measurement_id", equipment.measurement_ids)
         )
         if not lucrat:
             self._onchange_service_equipment_id()
+
+    @staticmethod
+    def _notes_changed(lines, key, equipment_lines):
+        """Nota unei linii difera de cea preluata de pe echipament: a fost scrisa pe sarcina."""
+        source = {line[key].id: line.note or "" for line in equipment_lines}
+        return any((line.note or "") != source.get(line[key].id, "") for line in lines)
 
     @api.onchange("service_equipment_id")
     def _onchange_service_equipment_id(self):
@@ -242,4 +269,4 @@ class ProjectTaskMeasurement(models.Model):
         help="The measurement could not be taken or does not apply to this equipment. It is "
         "excluded from the follow-up flow: no deviation is reported for it, regardless of the note.",
     )
-    date_measurement = fields.Datetime(related="task_id.create_date", store=True, string="Data Măsurătorii")
+    date_measurement = fields.Datetime(related="task_id.create_date", store=True, string="Measurement Date")
