@@ -4,7 +4,7 @@
 
 {
     "name": "Services Maintenance",
-    "summary": "Service requests, service orders and maintenance plans that generate orders",
+    "summary": "Service notifications, corrective and preventive service orders, warranties and reconditioning",
     "version": "20.0.1.3.0",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
@@ -35,5 +35,6 @@
     ],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Production/Stable",
-    "maintainers": ["dhongu"],
+    "consultant_sheet": "full",
+    "maintainers": ["dhongu", "danila12"],
 }
