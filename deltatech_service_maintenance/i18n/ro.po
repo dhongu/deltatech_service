@@ -6,14 +6,20 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 15.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2022-12-06 06:27+0000\n"
+"POT-Creation-Date: 2026-12-02 13:24+0000\n"
 "PO-Revision-Date: 2022-12-06 06:27+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
+"Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
+msgid "/&gt;"
+msgstr ""
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_equipment_form
@@ -82,7 +88,7 @@ msgid ""
 "                                characteristics.\n"
 "                            </strong>"
 msgstr ""
-"<strong>La probele efectuate utilajul/echipamentul functioneaza corespunzator respectand caracteristiciletehnice.\n"
+"<strong>La probele efectuate utilajul/echipamentul funcționează corespunzător respectând caracteristicile tehnice.\n"
 "                            </strong>"
 
 #. module: deltatech_service_maintenance
@@ -111,7 +117,7 @@ msgstr "<strong>Am predat:</strong>"
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.report_service_notification
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.report_service_order_document
 msgid "<strong>Model:</strong>"
-msgstr ""
+msgstr "<strong>Model:</strong>"
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.report_service_order_document
@@ -164,35 +170,41 @@ msgstr "Preluată"
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_needaction
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_needaction
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__message_needaction
 msgid "Action Needed"
-msgstr ""
+msgstr "Acțiune necesară"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__activity_ids
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__activity_ids
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__activity_ids
 msgid "Activities"
-msgstr ""
+msgstr "Activități"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__activity_exception_decoration
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__activity_exception_decoration
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__activity_exception_decoration
 msgid "Activity Exception Decoration"
-msgstr ""
+msgstr "Decor excepție activitate"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__activity_state
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__activity_state
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__activity_state
 msgid "Activity State"
-msgstr ""
+msgstr "Stare activitate"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__activity_type_icon
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__activity_type_icon
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__activity_type_icon
 msgid "Activity Type Icon"
-msgstr ""
+msgstr "Pictograma tipului de activitate"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__address_id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__address_id
 msgid "Address"
 msgstr "Adresă"
 
@@ -201,8 +213,29 @@ msgstr "Adresă"
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_product_template__alternative_code
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item__alternative_code
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_component__alternative_code
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__alternative_code
 msgid "Alternative Code"
 msgstr "Cod alternativ"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__amount
+msgid "Amount"
+msgstr "Valoare"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__state__approval_requested
+msgid "Approval requested"
+msgstr "Aprobare solicitată"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
+msgid "Approve"
+msgstr "Aprobă"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__state__approved
+msgid "Approved"
+msgstr "Aprobată"
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_form
@@ -216,7 +249,9 @@ msgstr "Anulare alocare"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_notification__state__assigned
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__state__assigned
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
 msgid "Assigned"
 msgstr "Alocat"
 
@@ -228,8 +263,9 @@ msgstr "Dată alocare"
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_attachment_count
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_attachment_count
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__message_attachment_count
 msgid "Attachment Count"
-msgstr ""
+msgstr "Număr atașamente"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_order__available_state__available
@@ -239,7 +275,7 @@ msgstr "Disponibil"
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__available_state
 msgid "Available State"
-msgstr "Stare disonibilitate"
+msgstr "Stare disponibilitate"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__can_delivered
@@ -251,18 +287,18 @@ msgstr "Se poate livra"
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__can_ordered
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_type__can_ordered
 msgid "Can Ordered"
-msgstr "Se pot face comenzi de vanzare"
+msgstr "Se pot face comenzi de vânzare"
 
 #. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_order.py:0
-#, python-format
 msgid "Can not delete order in status %s"
 msgstr "Nu puteți șterge o comandă în starea %s"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_order__state__cancel
 msgid "Cancel"
-msgstr ""
+msgstr "Anulată"
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_order_form
@@ -278,12 +314,33 @@ msgstr "Categorie"
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_order_form
 msgid "Check Available"
-msgstr "Verifica disponibilitate"
+msgstr "Verifică disponibilitatea"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__city
 msgid "City"
 msgstr "Localitate"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__clarifications_state
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
+msgid "Clarifications"
+msgstr "Clarificări"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
+msgid "Clarifications required"
+msgstr "Clarificări necesare"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
+msgid "Clarifications sent"
+msgstr "Clarificări trimise"
+
+#. module: deltatech_service_maintenance
+#: model:ir.actions.server,name:deltatech_service_maintenance.action_clear_clarifications
+msgid "Clear clarifications status"
+msgstr "Șterge starea clarificărilor"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_operation__code
@@ -299,7 +356,7 @@ msgstr "Culoare"
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__color
 msgid "Color Index"
-msgstr ""
+msgstr "Index culoare"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_order__state__done
@@ -309,11 +366,18 @@ msgstr "Finalizată"
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_form
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_order_form
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
 msgid "Components"
 msgstr "Componente"
 
 #. module: deltatech_service_maintenance
+#: model:ir.model,name:deltatech_service_maintenance.model_res_config_settings
+msgid "Config Settings"
+msgstr "Setări de configurare"
+
+#. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__piking_id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__picking_id
 msgid "Consumables"
 msgstr "Consumabile"
 
@@ -333,6 +397,11 @@ msgid "Cost per hour"
 msgstr "Cost pe oră"
 
 #. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_tree
+msgid "Create date"
+msgstr "Data creării"
+
+#. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__create_uid
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item__create_uid
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_operation__create_uid
@@ -344,6 +413,8 @@ msgstr "Cost pe oră"
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_operation__create_uid
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_reason__create_uid
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_type__create_uid
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__create_uid
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__create_uid
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_work_center__create_uid
 msgid "Created by"
 msgstr "Creat de"
@@ -360,6 +431,8 @@ msgstr "Creat de"
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_operation__create_date
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_reason__create_date
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_type__create_date
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__create_date
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__create_date
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_work_center__create_date
 msgid "Created on"
 msgstr "Creat în"
@@ -367,12 +440,14 @@ msgstr "Creat în"
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__partner_id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__partner_id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__partner_id
 msgid "Customer"
 msgstr "Client"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__date
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__date
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__date
 msgid "Date"
 msgstr "Dată"
 
@@ -387,13 +462,18 @@ msgid "Delivery"
 msgstr "Aviz nefacturabil service"
 
 #. module: deltatech_service_maintenance
-#: code:addons/deltatech_service_maintenance/models/service_notification.py:0
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_notification.py:0
 #: code:addons/deltatech_service_maintenance/models/service_order.py:0
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_order_form
-#, python-format
 msgid "Delivery for service"
 msgstr "Aviz service"
+
+#. module: deltatech_service_maintenance
+#. odoo-python
+#: code:addons/deltatech_service_maintenance/models/service_warranty.py:0
+msgid "Delivery for warranty"
+msgstr "Livrare pentru garanție"
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_order_form
@@ -407,6 +487,12 @@ msgid "Description..."
 msgstr "Descriere..."
 
 #. module: deltatech_service_maintenance
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_product_template__display_name
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_sale_order__display_name
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_sale_order_line__display_name
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_equipment__display_name
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_location__display_name
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__display_name
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item__display_name
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_operation__display_name
@@ -418,15 +504,22 @@ msgstr "Descriere..."
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_operation__display_name
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_reason__display_name
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_type__display_name
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__display_name
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__display_name
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_work_center__display_name
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_stock_lot__display_name
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_stock_picking__display_name
 msgid "Display Name"
 msgstr "Nume afișat"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_notification__state__done
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__rec_state__done
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__state__done
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_filter
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_form
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_order_form
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
 msgid "Done"
 msgstr "Efectuat"
 
@@ -452,7 +545,9 @@ msgstr "Durată"
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__equipment_id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__equipment_id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__equipment_id
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
 msgid "Equipment"
 msgstr "Echipament"
 
@@ -465,20 +560,29 @@ msgstr "Externă"
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_follower_ids
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_follower_ids
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__message_follower_ids
 msgid "Followers"
-msgstr ""
+msgstr "Urmăritori"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_partner_ids
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_partner_ids
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__message_partner_ids
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Urmăritori (parteneri)"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__activity_type_icon
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_order__activity_type_icon
+#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_warranty__activity_type_icon
 msgid "Font awesome icon e.g. fa-tasks"
-msgstr ""
+msgstr "Pictogramă Font Awesome, ex. fa-tasks"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_form
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_order_form
+msgid "Forecast"
+msgstr "Prognoză"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__service_location_id
@@ -487,20 +591,21 @@ msgid "Functional Location"
 msgstr "Loc Funcțional"
 
 #. module: deltatech_service_maintenance
-#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_filter
-msgid "Group By"
-msgstr ""
-
-#. module: deltatech_service_maintenance
 #: model:ir.actions.report,name:deltatech_service_maintenance.action_report_handover_report
 msgid "Handover report"
-msgstr "Proces verbal predare primitre"
+msgstr "Proces-verbal de predare"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__has_message
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__has_message
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__has_message
 msgid "Has Message"
-msgstr ""
+msgstr "Are mesaj"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__has_agreement
+msgid "Has service agreement"
+msgstr "Are contract de service"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_notification__priority__3
@@ -508,6 +613,12 @@ msgid "High"
 msgstr "Ridicată"
 
 #. module: deltatech_service_maintenance
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_product_template__id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_res_config_settings__id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_sale_order__id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_sale_order_line__id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_equipment__id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_location__id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item__id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_operation__id
@@ -519,42 +630,52 @@ msgstr "Ridicată"
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_operation__id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_reason__id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_type__id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_work_center__id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_stock_lot__id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_stock_picking__id
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__activity_exception_icon
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__activity_exception_icon
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__activity_exception_icon
 msgid "Icon"
-msgstr ""
+msgstr "Pictogramă"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__activity_exception_icon
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_order__activity_exception_icon
+#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_warranty__activity_exception_icon
 msgid "Icon to indicate an exception activity."
-msgstr ""
+msgstr "Pictogramă care indică o activitate de excepție."
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__message_needaction
-#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__message_unread
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_order__message_needaction
-#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_order__message_unread
+#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_warranty__message_needaction
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Dacă este bifat, mesajele noi necesită atenția dvs."
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__message_has_error
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__message_has_sms_error
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_order__message_has_error
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_order__message_has_sms_error
+#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_warranty__message_has_error
+#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_warranty__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Dacă este bifat, unele mesaje au o eroare de livrare."
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_notification__state__progress
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_order__state__progress
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__rec_state__progress
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__state__progress
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
 msgid "In Progress"
 msgstr "În progres"
 
@@ -575,26 +696,16 @@ msgid "Internal"
 msgstr "Internă"
 
 #. module: deltatech_service_maintenance
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_is_follower
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_is_follower
-msgid "Is Follower"
-msgstr ""
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__invoice_id
+msgid "Invoice"
+msgstr "Factură"
 
 #. module: deltatech_service_maintenance
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification____last_update
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item____last_update
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_operation____last_update
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_type____last_update
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_operating_parameter____last_update
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_operation____last_update
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order____last_update
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_component____last_update
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_operation____last_update
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_reason____last_update
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_type____last_update
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_work_center____last_update
-msgid "Last Modified on"
-msgstr "Ultima modificare la"
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_is_follower
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_is_follower
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__message_is_follower
+msgid "Is Follower"
+msgstr "Este urmăritor"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__write_uid
@@ -608,9 +719,11 @@ msgstr "Ultima modificare la"
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_operation__write_uid
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_reason__write_uid
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_type__write_uid
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__write_uid
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__write_uid
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_work_center__write_uid
 msgid "Last Updated by"
-msgstr ""
+msgstr "Ultima actualizare făcută de"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__write_date
@@ -624,9 +737,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_operation__write_date
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_reason__write_date
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_type__write_date
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__write_date
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__write_date
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_work_center__write_date
 msgid "Last Updated on"
-msgstr ""
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model,name:deltatech_service_maintenance.model_stock_lot
+msgid "Lot/Serial"
+msgstr "Lot/Serie"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_notification__priority__1
@@ -634,20 +754,16 @@ msgid "Low"
 msgstr "Scăzută"
 
 #. module: deltatech_service_maintenance
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_main_attachment_id
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_main_attachment_id
-msgid "Main Attachment"
-msgstr ""
-
-#. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_has_error
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_has_error
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__message_has_error
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Eroare livrare mesaj"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_ids
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_ids
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__message_ids
 msgid "Messages"
 msgstr "Mesaje"
 
@@ -658,59 +774,79 @@ msgstr "Proces verbal de recepție"
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
 msgid "My"
 msgstr "Personal"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__my_activity_date_deadline
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__my_activity_date_deadline
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__my_activity_date_deadline
 msgid "My Activity Deadline"
-msgstr ""
+msgstr "Termenul activității mele"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item__name
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_component__name
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__name
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_work_center__name
 msgid "Name"
 msgstr "Nume"
 
 #. module: deltatech_service_maintenance
-#: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#: code:addons/deltatech_service_maintenance/models/service_notification.py:0
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_notification.py:0
 #: code:addons/deltatech_service_maintenance/models/service_order.py:0
-#: code:addons/deltatech_service_maintenance/models/service_order.py:0
-#: code:addons/deltatech_service_maintenance/models/service_order.py:0
-#: code:addons/deltatech_service_maintenance/models/service_order.py:0
+#: code:addons/deltatech_service_maintenance/tests/test_p1_fixes.py:0
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_notification__state__new
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__rec_state__new
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__state__new
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_filter
-#, python-format
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
 msgid "New"
 msgstr "Nouă"
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_form
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
 msgid "New transfer"
 msgstr "Creează transfer intern"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__activity_date_deadline
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__activity_date_deadline
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__activity_date_deadline
 msgid "Next Activity Deadline"
-msgstr ""
+msgstr "Termenul următoarei activități"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__activity_summary
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__activity_summary
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__activity_summary
 msgid "Next Activity Summary"
-msgstr ""
+msgstr "Rezumatul următoarei activități"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__activity_type_id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__activity_type_id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__activity_type_id
 msgid "Next Activity Type"
+msgstr "Tipul următoarei activități"
+
+#. module: deltatech_service_maintenance
+#. odoo-python
+#: code:addons/deltatech_service_maintenance/models/stock.py:0
+msgid "No lines or multiple lines in linked warranty found"
 msgstr ""
+"Garanția legată nu are nicio linie sau are mai multe linii pentru acest "
+"produs"
+
+#. module: deltatech_service_maintenance
+#. odoo-python
+#: code:addons/deltatech_service_maintenance/models/service_equipment.py:0
+#: code:addons/deltatech_service_maintenance/models/stock.py:0
+msgid "No warranties for this serial!"
+msgstr "Nu există garanții pentru această serie!"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_notification__priority__2
@@ -720,16 +856,19 @@ msgstr "Normală"
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item__note
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_component__note
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__note
 msgid "Note"
 msgstr "Notă"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__description
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__description
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__description
 msgid "Notes"
 msgstr "Note"
 
 #. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/sale.py:0
 #: code:addons/deltatech_service_maintenance/models/stock.py:0
 #: model:ir.actions.report,name:deltatech_service_maintenance.action_report_service_notification
@@ -741,15 +880,14 @@ msgstr "Note"
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_stock_picking__notification_id
 #: model:ir.ui.menu,name:deltatech_service_maintenance.menu_service_notification
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_filter
-#, python-format
 msgid "Notification"
 msgstr "Notificare"
 
 #. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#, python-format
-msgid "Notification %s for %s was done"
-msgstr ""
+msgid "Notification %(description)s for %(partner_name)s was done"
+msgstr "Notificarea %(description)s pentru %(partner_name)s a fost efectuată"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model,name:deltatech_service_maintenance.model_service_notification_item
@@ -764,7 +902,7 @@ msgstr "Linii notificare"
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__operation_ids
 msgid "Notification Operations"
-msgstr ""
+msgstr "Operațiile notificării"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_type__name
@@ -773,70 +911,68 @@ msgid "Notification Type"
 msgstr "Tip notificare"
 
 #. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#, python-format
 msgid "Notification is already assigned."
-msgstr "Notificarea este daja alocată"
+msgstr "Notificarea este deja alocată."
 
 #. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#, python-format
 msgid "Notification is assigned."
 msgstr "Notificarea este alocată."
 
 #. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#, python-format
 msgid "Notification is not assigned."
 msgstr "Notificarea nu este alocată."
 
 #. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_equipment.py:0
 #: code:addons/deltatech_service_maintenance/models/service_location.py:0
-#, python-format
 msgid "Notifications"
 msgstr "Notificări"
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
 msgid "Notifications that are assigned to me"
 msgstr "Notificări care mi-au fost atribuite"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_needaction_counter
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_needaction_counter
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__message_needaction_counter
 msgid "Number of Actions"
 msgstr "Numărul de Acțiuni"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_has_error_counter
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_has_error_counter
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__message_has_error_counter
 msgid "Number of errors"
 msgstr "Numărul de erori"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__message_needaction_counter
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_order__message_needaction_counter
-msgid "Number of messages which requires an action"
-msgstr "NUmărul de mesaje care necesită o acțiune"
+#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_warranty__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Numărul de mesaje care necesită o acțiune"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__message_has_error_counter
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_order__message_has_error_counter
+#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_warranty__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "Numărul de mesaje cu eroare de livrare"
 
 #. module: deltatech_service_maintenance
-#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__message_unread_counter
-#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_order__message_unread_counter
-msgid "Number of unread messages"
-msgstr "Numărul de mesaje necitite"
-
-#. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_order__state__on_way
 msgid "On the way"
-msgstr "În curs"
+msgstr "În deplasare"
 
 #. module: deltatech_service_maintenance
 #. odoo-python
@@ -863,6 +999,25 @@ msgstr "Parametri de Operare"
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.report_service_order_document
 msgid "Operation"
 msgstr "Operație"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.res_config_settings_view_form_service_maintenance
+msgid ""
+"Operation type of the deliveries prepared from a notification or a service "
+"order"
+msgstr ""
+"Tipul de operație al livrărilor pregătite dintr-o notificare sau dintr-o "
+"comandă de service"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.res_config_settings_view_form_service_maintenance
+msgid "Operation type of the deliveries prepared from a recondition"
+msgstr "Tipul de operație al livrărilor pregătite dintr-o recondiționare"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.res_config_settings_view_form_service_maintenance
+msgid "Operation type of the deliveries prepared from a warranty"
+msgstr "Tipul de operație al livrărilor pregătite dintr-o garanție"
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_form
@@ -895,9 +1050,9 @@ msgid "Order Type"
 msgstr "Tip comandă"
 
 #. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_equipment.py:0
 #: code:addons/deltatech_service_maintenance/models/service_location.py:0
-#, python-format
 msgid "Orders"
 msgstr "Comenzi"
 
@@ -921,35 +1076,40 @@ msgstr "Parametri"
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_order__available_state__partially
 msgid "Partially available"
-msgstr "Disponibil partial"
+msgstr "Disponibil parțial"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_work_center__picking_type_id
 msgid "Picking Type"
-msgstr "Tip ridicare"
+msgstr "Tip operație"
 
 #. module: deltatech_service_maintenance
-#: code:addons/deltatech_service_maintenance/models/service_order.py:0
-#, python-format
-msgid "Please select a parameter."
-msgstr "Vă rugăm selectați un parametru"
-
-#. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#, python-format
 msgid "Please select a responsible."
-msgstr "Vă rog să selectați un responsabil."
+msgstr "Selectați un responsabil."
 
 #. module: deltatech_service_maintenance
+#. odoo-python
+#: code:addons/deltatech_service_maintenance/models/service_warranty.py:0
+msgid ""
+"Please set the operation type of the warranty and recondition deliveries in "
+"Inventory > Configuration > Settings > Service."
+msgstr ""
+"Setați tipul de operație al livrărilor pentru garanții și recondiționări în "
+"Inventar > Configurare > Setări > Service."
+
+#. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#, python-format
-msgid "Please solve notification for %s: %s"
-msgstr "Vă rog să rezolvați notificarea pentru %s: %s"
+msgid "Please solve notification for %(partner_name)s: %(description)s"
+msgstr ""
+"Vă rugăm să rezolvați notificarea pentru %(partner_name)s: %(description)s"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_order_type__category__pre
 msgid "Preventive"
-msgstr "Preventiv"
+msgstr "Preventivă"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__priority
@@ -957,22 +1117,25 @@ msgid "Priority"
 msgstr "Prioritate"
 
 #. module: deltatech_service_maintenance
+#: model:ir.model,name:deltatech_service_maintenance.model_product_template
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item__product_id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_operation__product_id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_component__product_id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__product_id
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.report_service_notification
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.report_service_order_document
 msgid "Product"
 msgstr "Produs"
 
 #. module: deltatech_service_maintenance
-#: model:ir.model,name:deltatech_service_maintenance.model_product_template
-msgid "Product Template"
-msgstr "Șablon produs"
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__rec_state
+msgid "Progress Status"
+msgstr "Stadiu lucrare"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item__quantity
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_component__quantity
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__quantity
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.report_service_notification
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.report_service_order_document
 msgid "Quantity"
@@ -980,6 +1143,7 @@ msgstr "Cantitate"
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_form
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
 msgid "Quantity:"
 msgstr "Cantitate:"
 
@@ -1001,20 +1165,42 @@ msgid "Reasons"
 msgstr "Motive"
 
 #. module: deltatech_service_maintenance
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__type__recondition
+msgid "Recondition"
+msgstr "Recondiționare"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.res_config_settings_view_form_service_maintenance
+msgid "Recondition delivery"
+msgstr "Livrare recondiționare"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_res_config_settings__picking_type_for_recondition
+msgid "Recondition picking type"
+msgstr "Tip operație recondiționare"
+
+#. module: deltatech_service_maintenance
+#: model:ir.actions.act_window,name:deltatech_service_maintenance.action_service_recondition
+#: model:ir.ui.menu,name:deltatech_service_maintenance.menu_service_recondition
+msgid "Reconditions"
+msgstr "Recondiționări"
+
+#. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__name
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__name
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__name
 msgid "Reference"
 msgstr "Referință"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_order__state__rejected
 msgid "Rejected"
-msgstr "Respins"
+msgstr "Respinsă"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__related_doc
 msgid "Related Doc"
-msgstr ""
+msgstr "Document legat"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__contact_id
@@ -1022,25 +1208,44 @@ msgid "Reported by"
 msgstr "Raportat de"
 
 #. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
+msgid "Request approval"
+msgstr "Solicită aprobare"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__clarifications_state__required
+msgid "Required"
+msgstr "Necesare"
+
+#. module: deltatech_service_maintenance
+#: model:ir.actions.server,name:deltatech_service_maintenance.action_notification_set_draft
+msgid "Reset status"
+msgstr "Resetează starea"
+
+#. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__user_id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__user_id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__user_id
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_filter
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_form
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_order_form
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
 msgid "Responsible"
 msgstr "Responsabil"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__activity_user_id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__activity_user_id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__activity_user_id
 msgid "Responsible User"
 msgstr "Responsabil"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_has_sms_error
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_has_sms_error
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__message_has_sms_error
 msgid "SMS Delivery error"
-msgstr ""
+msgstr "Eroare livrare SMS"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_notification__category__sale
@@ -1050,20 +1255,20 @@ msgstr "Vânzare"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__sale_order_id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__sale_order_id
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_order_form
 msgid "Sale Order"
 msgstr "Comandă vânzare"
 
 #. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#, python-format
 msgid "Sale Order for Notification"
 msgstr "Comandă de vânzare pentru Notificare"
 
 #. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_order.py:0
-#, python-format
 msgid "Sale Order for Service Order"
 msgstr "Comandă de vânzare pentru comandă de serviciu"
 
@@ -1078,17 +1283,38 @@ msgid "Sales Order"
 msgstr "Comandă de vânzare"
 
 #. module: deltatech_service_maintenance
+#: model:ir.model,name:deltatech_service_maintenance.model_sale_order_line
+msgid "Sales Order Line"
+msgstr "Linie comandă de vânzare"
+
+#. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__access_token
 msgid "Security Token"
-msgstr ""
+msgstr "Token de securitate"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__clarifications_state__sent
+msgid "Sent"
+msgstr "Trimise"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item__sequence
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_operation__sequence
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_component__sequence
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_operation__sequence
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__sequence
 msgid "Sequence"
-msgstr ""
+msgstr "Secvență"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
+msgid "Serial Number"
+msgstr "Număr serial"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.res_config_settings_view_form_service_maintenance
+msgid "Service"
+msgstr "Service"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model,name:deltatech_service_maintenance.model_service_equipment
@@ -1103,7 +1329,7 @@ msgstr "Loc Funcțional"
 #. module: deltatech_service_maintenance
 #: model:ir.model,name:deltatech_service_maintenance.model_service_notification_operation
 msgid "Service Notification Operation"
-msgstr ""
+msgstr "Operație notificare service"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model,name:deltatech_service_maintenance.model_service_notification_type
@@ -1133,12 +1359,12 @@ msgstr "Comandă Service"
 #. module: deltatech_service_maintenance
 #: model:ir.model,name:deltatech_service_maintenance.model_service_order_component
 msgid "Service Order Component"
-msgstr ""
+msgstr "Componentă comandă service"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model,name:deltatech_service_maintenance.model_service_order_operation
 msgid "Service Order Operation"
-msgstr ""
+msgstr "Operație comandă service"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model,name:deltatech_service_maintenance.model_service_order_reason
@@ -1153,9 +1379,18 @@ msgstr "Tip comandă servicii"
 #. module: deltatech_service_maintenance
 #: model:ir.model,name:deltatech_service_maintenance.model_service_work_center
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_work_center_form
-#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_work_center_tree
 msgid "Service Work Center"
-msgstr ""
+msgstr "Formație de lucru service"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.res_config_settings_view_form_service_maintenance
+msgid "Service delivery"
+msgstr "Livrare service"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_res_config_settings__picking_type_for_service
+msgid "Service picking type"
+msgstr "Tip operație service"
 
 #. module: deltatech_service_maintenance
 #: model:ir.actions.act_window,name:deltatech_service_maintenance.action_service_notification
@@ -1171,16 +1406,14 @@ msgstr "Tipul Notificărilor Service"
 #. module: deltatech_service_maintenance
 #: model:ir.actions.act_window,name:deltatech_service_maintenance.action_service_operation
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_operation_form
-#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_operation_tree
 msgid "Services Operation"
-msgstr ""
+msgstr "Operație service"
 
 #. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_notification.py:0
 #: model:ir.actions.act_window,name:deltatech_service_maintenance.action_service_order
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_order_form
-#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_order_tree
-#, python-format
 msgid "Services Order"
 msgstr "Comandă service"
 
@@ -1197,12 +1430,22 @@ msgstr "Tip comandă servicii"
 #. module: deltatech_service_maintenance
 #: model:ir.actions.act_window,name:deltatech_service_maintenance.action_service_work_center
 msgid "Services Work Center"
-msgstr ""
+msgstr "Formații de lucru service"
 
 #. module: deltatech_service_maintenance
-#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_tree
-msgid "Services notification"
-msgstr ""
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
+msgid "Set done"
+msgstr "Finalizează"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
+msgid "Set in progress"
+msgstr "Începe lucrul"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
+msgid "Set new"
+msgstr "Readu la nou"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__signature
@@ -1217,7 +1460,7 @@ msgstr "Specificați costu pe oră o formației de lucru"
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_form
 msgid "Start"
-msgstr ""
+msgstr "Start"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__date_start
@@ -1242,30 +1485,51 @@ msgstr "Start lucru"
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
 msgid "State"
 msgstr "Stare"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__state
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__state
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__state
 msgid "Status"
 msgstr "Stare"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__activity_state
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_order__activity_state
+#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_warranty__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
 msgstr ""
+"Stare bazată pe activități\n"
+"Întârziată: termenul a trecut deja\n"
+"Astăzi: activitatea este programată azi\n"
+"Planificată: activități viitoare."
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item__stock_issue
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_component__stock_issue
+msgid "Stock Issue"
+msgstr "Lipsă stoc"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_location__location_id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__location_id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__location_id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_work_center__location_id
 msgid "Stock Location"
 msgstr "Locație de stoc"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item__stock_location_issue
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_component__stock_location_issue
+msgid "Stock Location Issue"
+msgstr "Lipsă stoc în locație"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__subject
@@ -1286,15 +1550,12 @@ msgstr "Obiectiv tehnic"
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__contact_id
 msgid "The person who reported the notification"
-msgstr ""
+msgstr "Persoana care a semnalat notificarea"
 
 #. module: deltatech_service_maintenance
-#: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#: code:addons/deltatech_service_maintenance/models/service_order.py:0
-#, python-format
-msgid "This partner is blocked"
-msgstr "Partenerul este blocat"
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__total_amount
+msgid "Total amount"
+msgstr "Valoare totală"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model,name:deltatech_service_maintenance.model_stock_picking
@@ -1309,9 +1570,8 @@ msgid "Transfer Route"
 msgstr "Rută transfer"
 
 #. module: deltatech_service_maintenance
+#. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#: code:addons/deltatech_service_maintenance/models/service_notification.py:0
-#, python-format
 msgid "Transfer for service"
 msgstr "Transfer pentru service"
 
@@ -1320,17 +1580,20 @@ msgstr "Transfer pentru service"
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_type__scope
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__type_id
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_type__name
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__type
 msgid "Type"
 msgstr "Tip"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__activity_exception_decoration
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_order__activity_exception_decoration
+#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_warranty__activity_exception_decoration
 msgid "Type of the exception activity on record."
-msgstr ""
+msgstr "Tipul activității de excepție pe înregistrare."
 
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
 msgid "Unassigned"
 msgstr "Nealocat"
 
@@ -1342,20 +1605,14 @@ msgstr "Indisponibil"
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification_item__product_uom
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order_component__product_uom
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__product_uom
 msgid "Unit of Measure "
 msgstr "Unitate de măsură "
 
 #. module: deltatech_service_maintenance
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_unread
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_unread
-msgid "Unread Messages"
-msgstr "Mesaje necitite"
-
-#. module: deltatech_service_maintenance
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__message_unread_counter
-#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__message_unread_counter
-msgid "Unread Messages Counter"
-msgstr ""
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__price_unit
+msgid "Unit price"
+msgstr "Preț unitar"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_notification__priority__4
@@ -1368,16 +1625,73 @@ msgid "Very Low"
 msgstr "Foarte scăzută"
 
 #. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_production_lot_form
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_equipment_form
+msgid "Warranties"
+msgstr "Garanții"
+
+#. module: deltatech_service_maintenance
+#. odoo-python
+#: code:addons/deltatech_service_maintenance/models/service_equipment.py:0
+msgid "Warranties for equipment %s"
+msgstr "Garanții pentru echipamentul %s"
+
+#. module: deltatech_service_maintenance
+#. odoo-python
+#: code:addons/deltatech_service_maintenance/models/stock.py:0
+msgid "Warranties for serial %s"
+msgstr "Garanții pentru seria %s"
+
+#. module: deltatech_service_maintenance
+#: model:ir.actions.act_window,name:deltatech_service_maintenance.action_service_warranty
+#: model:ir.model,name:deltatech_service_maintenance.model_service_warranty
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty_item__warranty_id
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_stock_picking__warranty_id
+#: model:ir.model.fields.selection,name:deltatech_service_maintenance.selection__service_warranty__type__warranty
+#: model:ir.ui.menu,name:deltatech_service_maintenance.menu_service_warranty
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
+msgid "Warranty"
+msgstr "Garanție"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model,name:deltatech_service_maintenance.model_service_warranty_item
+msgid "Warranty Item"
+msgstr "Linie garanție"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__item_ids
+msgid "Warranty Lines"
+msgstr "Linii garanție"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_tree
+msgid "Warranty date"
+msgstr "Data garanției"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.res_config_settings_view_form_service_maintenance
+msgid "Warranty delivery"
+msgstr "Livrare garanție"
+
+#. module: deltatech_service_maintenance
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_res_config_settings__picking_type_for_warranty
+msgid "Warranty picking type"
+msgstr "Tip operație garanție"
+
+#. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_notification__website_message_ids
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__website_message_ids
+#: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_warranty__website_message_ids
 msgid "Website Messages"
-msgstr ""
+msgstr "Mesaje website"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_notification__website_message_ids
 #: model:ir.model.fields,help:deltatech_service_maintenance.field_service_order__website_message_ids
+#: model:ir.model.fields,help:deltatech_service_maintenance.field_service_warranty__website_message_ids
 msgid "Website communication history"
-msgstr ""
+msgstr "Istoric comunicare website"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_order__with_travel
@@ -1388,7 +1702,7 @@ msgstr "Cu deplasare"
 #. module: deltatech_service_maintenance
 #: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_order_form
 msgid "Work Again"
-msgstr ""
+msgstr "Reia lucrul"
 
 #. module: deltatech_service_maintenance
 #: model:ir.model.fields,field_description:deltatech_service_maintenance.field_service_equipment__work_center_id
@@ -1407,15 +1721,29 @@ msgstr "Lucru efectuat"
 
 #. module: deltatech_service_maintenance
 #. odoo-python
-#: code:addons/deltatech_service_maintenance/models/service_warranty.py:0
-msgid "Your user cannot create a delivery order"
-msgstr "Utilizatorul nu poate creea un aviz"
+#: code:addons/deltatech_service_maintenance/models/stock.py:0
+msgid ""
+"You are not allowed to validate a delivery for a warranty. Please request "
+"approval."
+msgstr ""
+"Nu aveți dreptul să validați o livrare pentru o garanție. Solicitați "
+"aprobarea."
 
 #. module: deltatech_service_maintenance
 #. odoo-python
 #: code:addons/deltatech_service_maintenance/models/service_warranty.py:0
 msgid "Your user cannot set done"
-msgstr "Utilizatorul nu poate seta efectuat"
+msgstr "Utilizatorul dvs. nu poate finaliza garanția."
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_form
+msgid "amount"
+msgstr "valoare"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_notification_form
+msgid "s"
+msgstr ""
 
 #. module: deltatech_service_maintenance
 #: model:service.operating.parameter,name:deltatech_service_maintenance.equi_work_again
@@ -1436,3 +1764,38 @@ msgstr "echipamentul nu funcționează"
 #: model:service.operating.parameter,name:deltatech_service_maintenance.equi_work
 msgid "the equipment works"
 msgstr "echipamentul funcționează"
+
+#. module: deltatech_service_maintenance
+#: model_terms:ir.ui.view,arch_db:deltatech_service_maintenance.view_service_warranty_tree
+msgid "total_amount"
+msgstr "valoare totală"
+
+#~ msgid "Last Modified on"
+#~ msgstr "Ultima modificare la"
+
+#~ msgid "Number of messages which requires an action"
+#~ msgstr "NUmărul de mesaje care necesită o acțiune"
+
+#~ msgid "Number of unread messages"
+#~ msgstr "Numărul de mesaje necitite"
+
+#, python-format
+#~ msgid "Please select a parameter."
+#~ msgstr "Vă rugăm selectați un parametru"
+
+#, python-format
+#~ msgid "Please solve notification for %s: %s"
+#~ msgstr "Vă rog să rezolvați notificarea pentru %s: %s"
+
+#~ msgid "Product Template"
+#~ msgstr "Șablon produs"
+
+#, python-format
+#~ msgid "This partner is blocked"
+#~ msgstr "Partenerul este blocat"
+
+#~ msgid "Unread Messages"
+#~ msgstr "Mesaje necitite"
+
+#~ msgid "Your user cannot create a delivery order"
+#~ msgstr "Utilizatorul nu poate creea un aviz"
