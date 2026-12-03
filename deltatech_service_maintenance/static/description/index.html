@@ -24,11 +24,13 @@
 </div>
 
 
-<div class="d-flex align-items-start rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
+<div class="d-flex flex-wrap align-items-center rounded-4 px-4 py-3 mb-4" style="background-color:#DEF1DD;color:#212529;">
   <span class="flex-shrink-0 me-3" style="font-size:26px;line-height:1.2;color:#006F42;">&#9733;</span>
-  <div style="font-size:16px;line-height:1.55;">
+  <div class="flex-grow-1 me-md-3" style="font-size:16px;line-height:1.55;flex-basis:0;min-width:240px;">
     <span class="fw-bold" style="color:#006F42;">Did this module help you?</span> It is free, built and maintained by the Terrabit developers. If it saved you time, a rating on this page is the best way to say thanks &mdash; and it helps other Odoo users find it too. Thank you for your support!
   </div>
+  <a href="#loempia-comments" class="d-inline-block mt-2 mt-md-0 flex-shrink-0 fw-bold text-decoration-none"
+     style="color:#006F42;white-space:nowrap;">Rate this module &darr;</a>
 </div>
 
 <ul class="nav nav-pills justify-content-center mb-4 pb-3 border-bottom" style="--bs-nav-pills-link-active-bg:#006F42;">
@@ -36,6 +38,11 @@
     <a class="nav-link active fw-semibold rounded-pill border" id="tb-tab-overview"
        data-bs-toggle="pill" data-bs-target="#tb-panel-overview" href="#tb-panel-overview"
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
   </li>
   <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
@@ -46,6 +53,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Corrective and preventive service for the equipment and locations of your customers,
 from the first request to the handover report.</p>
 <p><strong>Notifications</strong> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">service.notification</code>)</p>
@@ -53,32 +64,297 @@ from the first request to the handover report.</p>
   contact, address, responsible, work center, priority, subject and notes.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div>Category of the request: defect finding, delivery, transfer or sale; external or
   internal type.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>Flow: New, Assigned, In Progress, Done, with the assignment, start and completion dates
   recorded automatically.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Lines with the requested products and the planned operations; the stock availability
-  of each product is shown on the line.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-envelope-o" style="" aria-hidden="true"></span></span><div>From a notification: create the service order, a delivery, an internal transfer or a
-  sale order, all linked back to the notification.</div></div></li></ul>
+  of each product is shown on the line.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-envelope-o" style="" aria-hidden="true"></span></span><div>From a notification: create the service order, a quotation (defect finding) or an
+  internal transfer (transfer category), all linked back to the notification.</div></div></li></ul>
 <p><strong>Service orders</strong> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">service.order</code>)</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>Order type with its category, <strong>Corrective</strong> or <strong>Preventive</strong>, and the options for
   travel, delivery and sale.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-calendar" style="" aria-hidden="true"></span></span><div>Flow: Draft, Acknowledge, On the way, In Progress, Work Done, Completed, with Rejected
   and Cancel; travel, start and completion dates.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cube" style="" aria-hidden="true"></span></span><div>Operations (with duration and the linked service product), components (the parts used,
   with stock availability), reason, operating parameters of the equipment after the
-  intervention and the customer signature.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div>Deliveries and sale orders created from the order and linked to it.</div></div></li></ul>
+  intervention and the description of the work.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-shopping-bag" style="" aria-hidden="true"></span></span><div>Quotation for the customer, with the parts and the labour of the operations, linked to
+  the order; delivery of the parts, linked to the notification of the order.</div></div></li></ul>
 <p><strong>Warranties and reconditioning</strong> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">service.warranty</code>)</p>
 <ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-paperclip" style="" aria-hidden="true"></span></span><div>Warranty or recondition files for an equipment, with the customer, the products used
-  and the total amount.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div>Flow: New, Assigned, In Progress, Approval requested, Approved, Done; the approval and
-  the validation of the warranty deliveries are reserved to the warranty approval group.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div>The delivered products update the warranty lines with their actual cost.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div>Clarifications status and links to the delivery, the sale order and the invoice.</div></div></li></ul>
+  and the total amount.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div>Flow: New, Assigned, In Progress, Approval requested, Approved, Done; the approval is
+  reserved to the warranty approvers and managers, the validation of the warranty
+  deliveries to the warranty approvers.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div>The delivered products update the warranty lines with their actual cost.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div>Clarifications status and links to the delivery, the sale order and the invoice.</div></div></li></ul>
 <p><strong>Reports</strong></p>
 <ul>
 <li>Service Order, Handover report and Minutes of receipt, printed from the service order.</li>
 <li>Notification, printed from the notification.</li>
 </ul>
 <p><strong>Configuration</strong></p>
-<ul>
-<li>Work centers with stock location, operation type, sale and transfer routes and cost
-  per hour; the stock location can also be set on the service location.</li>
-<li>Notification types, order types, order reasons, operations and operating parameters.</li>
-</ul>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div>Work centers with stock location, operation type, sale and transfer routes; the stock
+  location can also be set on the service location.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div>Operation types of the service, warranty and recondition deliveries, in the Service
+  block of the Inventory settings.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-envelope-o" style="" aria-hidden="true"></span></span><div>Notification types, order types, order reasons, operations and operating parameters.</div></div></li></ul>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<p><strong>Configuration</strong></p>
+<ol>
+<li><em>Service &#8594; Configuration &#8594; Work Center</em>: set the <strong>Stock Location</strong> (the availability of the
+   parts on the service order is computed there) and the operation type; optionally the sale
+   route used on the quotation lines. Set the work center and the responsible technician on the
+   equipment and on the functional location.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Work center Atelier Suceava with its stock location and operation type" src="en/01_centru_lucru.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Work center Atelier Suceava with its stock location and operation type</span>
+  </div>
+</div>
+<ol start="2">
+<li><em>Service &#8594; Configuration &#8594; Order &#8594; Order Type</em>: the <strong>Category</strong> (Corrective or Preventive) and
+   three options that decide the buttons of the order: <strong>With Travel</strong> (<em>Start Traveling</em>),
+   <strong>Can Delivered</strong> (<em>Delivery for service</em>), <strong>Can Ordered</strong> (<em>Quotation</em>, <em>Sale Order</em>).</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Order type Interven&#539;ie la client, corrective, with travel, delivery and sale enabled" src="en/02_tip_comanda.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Order type Interven&#539;ie la client, corrective, with travel, delivery and sale enabled</span>
+  </div>
+</div>
+<ol start="3">
+<li><em>Service &#8594; Configuration &#8594; Order &#8594; Operation</em>: code, name, standard <strong>Duration</strong> and the
+   service <strong>Product</strong> that brings the operation on the quotation. Reasons and operating
+   parameters are in the same menu.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Operations with their duration and the labour product" src="en/03_operatii.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Operations with their duration and the labour product</span>
+  </div>
+</div>
+<ol start="4">
+<li><em>Inventory &#8594; Configuration &#8594; Settings</em>, <strong>Service</strong> block: the operation types of the
+   <strong>Service delivery</strong> (from a notification or a service order), the <strong>Warranty delivery</strong> and
+   the <strong>Recondition delivery</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Service block of the Inventory settings with the three delivery operation types" src="en/04_setari_livrari.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Service block of the Inventory settings with the three delivery operation types</span>
+  </div>
+</div>
+<p><strong>Notification</strong></p>
+<ol start="5">
+<li><em>Service &#8594; Service &#8594; Notification &#8594; New</em>: choose the <strong>Equipment</strong> (or the functional location);
+   the customer, the responsible and the work center are filled in. Add the expected parts in
+   <strong>Components</strong> and the operations in <strong>Operations</strong>. <strong>Assign</strong> sends the notification to the
+   responsible, <strong>Taking</strong> assigns it to you. The icon next to each quantity shows the stock: green
+   in the stock location, orange elsewhere in the company, red out of stock.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="New notification for equipment MF-0231 with the Assign and Taking buttons" src="en/05_sesizare_noua.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">New notification for equipment MF-0231 with the Assign and Taking buttons</span>
+  </div>
+</div>
+<ol start="6">
+<li><strong>Start</strong> puts the notification <em>In Progress</em>: <strong>Service Order</strong> creates the service order from
+   it, <strong>Quotation</strong> (defect finding) prepares the quotation directly, <strong>Done</strong> closes it.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Notification in progress with the Service Order and Quotation buttons; the fuser is out of stock" src="en/06_sesizare_in_lucru.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Notification in progress with the Service Order and Quotation buttons; the fuser is out of stock</span>
+  </div>
+</div>
+<p><strong>Service order</strong></p>
+<ol start="7">
+<li>The service order takes the equipment, customer, parts and operations of the notification.
+   Choose the <strong>Type</strong>, save and <strong>Acknowledge</strong>. <strong>Available State</strong> shows whether the parts are in
+   the stock location of the work center.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Acknowledged service order with Start Traveling, Quotation and the availability state" src="en/07_comanda_confirmata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Acknowledged service order with Start Traveling, Quotation and the availability state</span>
+  </div>
+</div>
+<ol start="8">
+<li><strong>Quotation</strong> creates the quotation for the customer: one line per part and one labour line per
+   operation, with the duration as quantity. The <strong>Sale Order</strong> button of the order opens it again.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Quotation with the parts and the labour lines of the operations" src="en/08_oferta_client.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Quotation with the parts and the labour lines of the operations</span>
+  </div>
+</div>
+<ol start="9">
+<li><strong>Start Traveling</strong> and <strong>Start Work</strong> record the travel and start dates. The technician updates
+   the parts and operations, ticks the state of the equipment in <strong>Parameters</strong> and describes the
+   work, then presses <strong>Work Done</strong>.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Service order in progress with the operating parameters ticked" src="en/09_comanda_in_lucru.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">9</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Service order in progress with the operating parameters ticked</span>
+  </div>
+</div>
+<ol start="10">
+<li>
+<p><strong>Delivery for service</strong> prepares the delivery of the parts, with the service delivery operation
+    type and the order as source document, linked to the notification.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Delivery of the parts linked to the notification" src="en/10_livrare_piese.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">10</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Delivery of the parts linked to the notification</span>
+  </div>
+</div>
+<p>Deliver the parts once: either with this delivery or with the delivery of the confirmed
+sale order, not both.</p>
+</li>
+<li>
+<p><em>Print &#8594; Service Order</em> and <em>Print &#8594; Handover report</em> print the order and the handover report
+    for the customer signature; <em>Minutes of receipt</em> records the equipment received in the workshop.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Printed service order" src="en/11_raport_comanda.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">11</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Printed service order</span>
+  </div>
+</div>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Handover report with the signature fields" src="en/12_proces_verbal_predare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">12</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Handover report with the signature fields</span>
+  </div>
+</div>
+</li>
+<li>
+<p><strong>Done</strong> on the order (sales users) completes it and marks its notification as done.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Notification done, linked to its service order" src="en/13_sesizare_finalizata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">13</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Notification done, linked to its service order</span>
+  </div>
+</div>
+</li>
+</ol>
+<p><strong>Warranties and reconditions</strong></p>
+<ol start="13">
+<li>
+<p><em>Service &#8594; Service &#8594; Warranty &#8594; New</em>: choose the equipment (the sale order and the invoice of its
+    serial number are found automatically), the responsible, then <strong>Set in progress</strong>, add the parts
+    and <strong>Request approval</strong>. An approver presses <strong>Approve</strong> and can mark the <strong>Clarifications</strong>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Warranty waiting for approval with the Approve button and the clarifications status" src="en/14_garantie_aprobare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">14</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Warranty waiting for approval with the Approve button and the clarifications status</span>
+  </div>
+</div>
+</li>
+<li>
+<p><strong>New delivery</strong> prepares the delivery of the parts with the warranty delivery operation type;
+    only warranty approvers can validate it. The validation writes the actual cost of the delivered
+    parts on the warranty lines; <strong>Set done</strong> closes the warranty. <em>Reconditions</em> follow the same
+    flow.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Approved warranty with its delivery and the actual cost of the part" src="en/15_garantie_livrata.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">15</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Approved warranty with its delivery and the actual cost of the part</span>
+  </div>
+</div>
+</li>
+<li>
+<p>The equipment form opens its <strong>Notifications</strong>, <strong>Orders</strong> and <strong>Warranties</strong>; the serial number
+    has a <strong>Warranties</strong> button too.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Equipment form with the Notifications, Orders and Warranties buttons" src="en/16_echipament_istoric_service.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">16</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Equipment form with the Notifications, Orders and Warranties buttons</span>
+  </div>
+</div>
+</li>
+</ol>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.3.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-02)</span></h2>
+<ul>
+<li>The Inventory settings have a Service block with the operation types of the service,
+  warranty and recondition deliveries. The warranty delivery error points to it; until
+  now these types could only be set as system parameters.</li>
+<li>The notification, service order and warranty numbering works in every company: the
+  sequences belonged to the company that installed the module, so in the other companies
+  the documents kept the name "New" (warranties had no name). The upgrade makes the
+  existing sequences shared by all companies.</li>
+<li>The Notification field of a transfer is shown next to the source document, with its
+  label, instead of inside the transfer title.</li>
+<li>The warranty delivery button has its own label, <em>New delivery</em> (<em>Livrare piese</em>): it
+  shared the label of the internal transfer button of the notification.</li>
+<li>Romanian translation completed: warranties and reconditions, settings, messages and
+  several labels of the service order were in English; typos corrected.</li>
+<li>Consultant sheet (Romanian) with screenshots, usage guide in English with screenshots
+  and the demo animation of the Apps Store page. The description no longer promises a
+  delivery button on notifications, the customer signature on the order or the cost per
+  hour of the work center, which the interface does not have.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.2.10 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-17)</span></h2>
 <ul>
 <li>The module description is in English and follows the code: notifications, corrective
@@ -177,18 +453,19 @@ from the first request to the handover report.</p>
 </div>
 
 
-<div class="text-center rounded-4 px-4 pt-3 pb-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
-  <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
-  <p class="mx-auto mb-2" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
+<div class="d-md-flex align-items-center rounded-4 px-4 py-4 mt-4 mb-3" style="background-color:#00432a;color:#ffffff;">
+  <div class="flex-grow-1 me-md-4">
+    <h2 class="fw-bold mb-2" style="color:#ffffff;font-size:26px;letter-spacing:-0.3px;border:none;">Need help getting started?</h2>
+    <p class="mb-2" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Our 800+ apps on the Odoo Apps Store are used in Odoo implementations across Europe,
      the Americas, Asia and Africa &mdash; by companies we have never even met. That is the
      advantage of building modules that simply work.</p>
-  <p class="mx-auto mb-4" style="color:#bfe3cc;max-width:660px;line-height:1.6;font-size:16px;">
-     Questions about this module, or need it adapted to your processes?
-     Write to us &mdash; the developers who build it will answer.</p>
+    <p class="mb-3 mb-md-0" style="color:#bfe3cc;line-height:1.6;font-size:16px;">
+       Questions about this module? Write to us &mdash; the developers who build it will answer.</p>
+  </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
-     class="d-inline-block fw-bold text-decoration-none rounded-3"
-     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;">Terrabit support &rarr;</a>
+     class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
+     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 
