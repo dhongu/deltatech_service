@@ -1,3 +1,9 @@
+## 20.0.1.1.11 (2026-12-02)
+
+- Own module description and summary (consumables per equipment, delivery costs per
+  agreement, service efficiency report) instead of the text copied from the equipment
+  module.
+
 ## 20.0.1.1.10 (2026-10-10)
 
 - Service efficiency report: a global company restriction limits the rows to the user's
