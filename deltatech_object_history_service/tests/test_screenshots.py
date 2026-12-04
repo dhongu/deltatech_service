@@ -42,7 +42,7 @@ class TestObjectHistoryServiceScreenshots(ScreenshotCase or object):
         env.flush_all()
 
         cls.partner = env["res.partner"].create(
-            {"name": "Tipografia Nord SRL", "is_company": True, "city": "Suceava", "country_id": env.ref("base.ro").id}
+            {"name": "Tipografia Nord SRL", "city": "Suceava", "country_id": env.ref("base.ro").id}
         )
         journal = env["account.journal"].search([("type", "=", "sale"), ("company_id", "=", company.id)], limit=1)
         agreement_type = env["service.agreement.type"].create(

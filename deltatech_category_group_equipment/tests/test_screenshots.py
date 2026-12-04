@@ -109,9 +109,9 @@ class TestCategoryGroupEquipmentScreenshots(AccountTestInvoicingCommon, Screensh
         Partner = env["res.partner"]
         ro = env.ref("base.ro").id
         tipografia = Partner.create(
-            {"name": "Tipografia Nord SRL", "is_company": True, "city": "Suceava", "country_id": ro}
+            {"name": "Tipografia Nord SRL", "city": "Suceava", "country_id": ro}
         )
-        birouri = Partner.create({"name": "Birouri Centrale SA", "is_company": True, "city": "Iași", "country_id": ro})
+        birouri = Partner.create({"name": "Birouri Centrale SA", "city": "Iași", "country_id": ro})
         # mărfurile se țin pe 371, nu pe 301 (materii prime) implicit în planul RO
         stock_371 = env["account.account"].search([("code", "=", "371000"), ("company_ids", "in", company.id)], limit=1)
         if stock_371:

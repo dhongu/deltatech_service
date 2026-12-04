@@ -24,11 +24,12 @@ class ServiceEquipment(models.Model):
         return res
 
     def _compute_history_number(self):
-        for equipment in self:
-            histories = self.env["object.history"].search(
-                [("res_id", "=", equipment.id), ("res_model", "=", "service.equipment")]
+        counts = dict(
+            self.env["object.history"]._read_group(
+                [("res_model", "=", "service.equipment"), ("res_id", "in", self.ids)],
+                groupby=["res_id"],
+                aggregates=["__count"],
             )
-            if histories:
-                equipment.history_count = len(histories)
-            else:
-                equipment.history_count = False
+        )
+        for record in self:
+            record.history_count = counts.get(record.id, 0)

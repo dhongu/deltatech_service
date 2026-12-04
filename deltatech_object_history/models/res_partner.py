@@ -24,11 +24,12 @@ class Partner(models.Model):
         return res
 
     def _compute_history_number(self):
-        for partner in self:
-            histories = self.env["object.history"].search(
-                [("res_id", "=", partner.id), ("res_model", "=", "res.partner")]
+        counts = dict(
+            self.env["object.history"]._read_group(
+                [("res_model", "=", "res.partner"), ("res_id", "in", self.ids)],
+                groupby=["res_id"],
+                aggregates=["__count"],
             )
-            if histories:
-                partner.history_count = len(histories)
-            else:
-                partner.history_count = False
+        )
+        for record in self:
+            record.history_count = counts.get(record.id, 0)

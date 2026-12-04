@@ -24,11 +24,12 @@ class AccountMove(models.Model):
         return res
 
     def _compute_history_number(self):
-        for move in self:
-            histories = self.env["object.history"].search(
-                [("res_id", "=", move.id), ("res_model", "=", "account.move")]
+        counts = dict(
+            self.env["object.history"]._read_group(
+                [("res_model", "=", "account.move"), ("res_id", "in", self.ids)],
+                groupby=["res_id"],
+                aggregates=["__count"],
             )
-            if histories:
-                move.history_count = len(histories)
-            else:
-                move.history_count = False
+        )
+        for record in self:
+            record.history_count = counts.get(record.id, 0)

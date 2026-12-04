@@ -24,11 +24,12 @@ class StockPicking(models.Model):
         return res
 
     def _compute_history_number(self):
-        for picking in self:
-            histories = self.env["object.history"].search(
-                [("res_id", "=", picking.id), ("res_model", "=", "stock.picking")]
+        counts = dict(
+            self.env["object.history"]._read_group(
+                [("res_model", "=", "stock.picking"), ("res_id", "in", self.ids)],
+                groupby=["res_id"],
+                aggregates=["__count"],
             )
-            if histories:
-                picking.history_count = len(histories)
-            else:
-                picking.history_count = False
+        )
+        for record in self:
+            record.history_count = counts.get(record.id, 0)

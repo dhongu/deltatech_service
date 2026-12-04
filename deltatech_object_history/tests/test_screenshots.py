@@ -54,7 +54,6 @@ class TestObjectHistoryScreenshots(AccountTestInvoicingCommon, ScreenshotCase or
         cls.partner = Partner.create(
             {
                 "name": "Ferma Verde SRL",
-                "is_company": True,
                 "city": "Iași",
                 "country_id": env.ref("base.ro").id,
                 "email": "office@fermaverde.example",
