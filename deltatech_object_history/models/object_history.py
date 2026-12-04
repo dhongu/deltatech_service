@@ -5,7 +5,6 @@
 from collections import defaultdict
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError
 from odoo.fields import Domain
 from odoo.tools import SQL
 
@@ -44,6 +43,13 @@ class ObjectHistory(models.Model):
         index=True,
         change_default=True,
         default=lambda self: self.env.company,
+    )
+    # used by the ir.access restriction: the parent document must be readable
+    parent_access_read = fields.Boolean(
+        groups=fields.NO_ACCESS,
+        compute="_compute_parent_access_read",
+        search="_search_parent_access_read",
+        compute_sudo=True,
     )
 
     # ------------------------------------------------------------------
@@ -87,35 +93,26 @@ class ObjectHistory(models.Model):
 
     @api.model
     def _res_id_in_query_domain(self, query, negate=False):
-        def to_sql(model, alias, sql_query):
+        def to_sql(table):
             return SQL(
                 "%s %s %s",
-                model._field_to_sql(alias, "res_id", sql_query),
+                table.res_id,
                 SQL("NOT IN") if negate else SQL("IN"),
                 query.subselect(),
             )
 
         return Domain.custom(to_sql=to_sql)
 
-    @api.model
-    def _search(self, domain, offset=0, limit=None, order=None, *, bypass_access=False, **kwargs):
-        if self.env.su or bypass_access:
-            return super()._search(domain, offset, limit, order, bypass_access=bypass_access, **kwargs)
-        self.browse().check_access("read")
-        domain = Domain(domain) & self._get_parent_access_domain()
-        return super()._search(domain, offset, limit, order, **kwargs)
+    def _compute_parent_access_read(self):
+        allowed = self.sudo(False)._filter_parent_access()
+        allowed.parent_access_read = True
+        (self - allowed).parent_access_read = False
 
-    def _check_access(self, operation):
-        result = super()._check_access(operation)
-        if not self:
-            return result
-        candidates = self - result[0] if result else self
-        forbidden = candidates - candidates._filter_parent_access()
-        if not forbidden:
-            return result
-        if result:
-            return result[0] + forbidden, result[1]
-        return forbidden, lambda: forbidden._make_parent_access_error(operation)
+    def _search_parent_access_read(self, operator, value):
+        if operator != "in":
+            return NotImplemented
+        domain = self.sudo(False)._get_parent_access_domain()
+        return domain if True in value else ~domain
 
     def _filter_parent_access(self):
         """Return the history rows whose parent document the current user can read."""
@@ -144,15 +141,6 @@ class ObjectHistory(models.Model):
                     if is_manager:
                         allowed_ids.update(history_ids)
         return self.browse([history_id for history_id in self.ids if history_id in allowed_ids])
-
-    def _make_parent_access_error(self, operation):
-        return AccessError(
-            self.env._(
-                "You cannot access this history (%(operation)s) because you do not have access "
-                "to the document it belongs to.",
-                operation=operation,
-            )
-        )
 
     @api.model_create_multi
     def create(self, vals_list):

@@ -3,3 +3,4 @@ access_history_manager,access_history_manager,object.history,deltatech_object_hi
 access_history_user,access_history_user,object.history,base.group_user,cr,
 object_history_comp_rule,Object history multi-company,object.history,,crud,"['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]"
 access_history_wizard_user,access_history_user,history.add.wizard,base.group_user,crud,
+object_history_parent_rule,Object history follows its parent document,object.history,,crud,"[('parent_access_read', '=', True)]"
