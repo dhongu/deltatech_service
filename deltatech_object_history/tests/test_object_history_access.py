@@ -1,7 +1,7 @@
 # ©  2026 Deltatech
 # See README.rst file on addons root folder for license details
 
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import new_test_user, tagged
 from odoo.tests.common import TransactionCase
 
@@ -100,3 +100,9 @@ class TestObjectHistoryAccess(TransactionCase):
             .create({"name": "From B", "res_model": "res.partner", "res_id": self.partner_b.id})
         )
         self.assertEqual(history.company_id, self.company_b)
+
+    def test_partner_of_other_company_refused(self):
+        with self.assertRaises(UserError):
+            self.env["object.history"].create(
+                {"name": "Wrong partner", "company_id": self.company_a.id, "partner_id": self.partner_b.id}
+            )

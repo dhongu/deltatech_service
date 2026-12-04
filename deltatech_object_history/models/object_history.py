@@ -18,11 +18,12 @@ class ObjectHistory(models.Model):
     _description = "Object history"
     _inherit = ["mail.thread"]
     _order = "id desc"
+    _check_company_auto = True
 
     active = fields.Boolean(default=True)
     name = fields.Char("Name", required=True)
     object_name = fields.Char(string="Parent name")
-    partner_id = fields.Many2one("res.partner", string="Related partner")
+    partner_id = fields.Many2one("res.partner", string="Related partner", check_company=True)
     description = fields.Html("Description")
     res_model = fields.Char(
         "Resource Model",

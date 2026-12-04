@@ -1,3 +1,12 @@
+## 20.0.0.0.6 (2026-12-04)
+
+- Migration to Odoo 20. The access to a history row follows its document through
+  `ir.access`: a global restriction on the searchable field `parent_access_read`
+  replaces the `_search` / `_check_access` overrides (no longer called on 20.0), and
+  the multi-company record rule becomes a global `ir.access` row. Behaviour is unchanged.
+- The *History* counters on partners, invoices and transfers use one grouped query.
+- The related partner must belong to the company of the history row (or be shared).
+
 ## 19.0.0.0.5 (2026-11-28)
 
 - Consultant sheet, USAGE.md, RO + EN screenshots and the Apps demo GIF (tests/test_screenshots.py); description corrected after the code; Romanian translation completed.
