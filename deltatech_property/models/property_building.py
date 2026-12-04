@@ -54,7 +54,7 @@ class PropertyBuilding(models.Model):
         domain="[('parent_id','=',purpose_parent_id)]",
     )
 
-    data_pif = fields.Date(string="Data PIF")
+    data_pif = fields.Date(string="Commissioning Date")
 
     parking_space = fields.Integer(string="Parking Space", help="Parking Space Available")
     occupants = fields.Integer(string="Occupants")

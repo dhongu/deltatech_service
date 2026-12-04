@@ -71,7 +71,7 @@
                         <div class="oe_button_box" name="button_box">
 
                             <button class="oe_stat_button" name="attachment_tree_view" type="object" icon="fa-files-o">
-                                <field string="Documente" name="doc_count" widget="statinfo" />
+                                <field string="Documents" name="doc_count" widget="statinfo" />
                             </button>
                             <button
                             class="oe_stat_button"

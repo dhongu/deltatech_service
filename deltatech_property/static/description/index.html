@@ -40,6 +40,11 @@
        style="padding:10px 22px;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</a>
   </li>
   <li class="nav-item mx-1 mb-2">
+    <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-usage"
+       data-bs-toggle="pill" data-bs-target="#tb-panel-usage" href="#tb-panel-usage"
+       style="padding:10px 22px;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</a>
+  </li>
+  <li class="nav-item mx-1 mb-2">
     <a class="nav-link fw-semibold rounded-pill border" id="tb-tab-versions"
        data-bs-toggle="pill" data-bs-target="#tb-panel-versions" href="#tb-panel-versions"
        style="padding:10px 22px;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</a>
@@ -48,9 +53,162 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Organizations that own, rent or hold land and buildings on loan or concession need one register of them. This module adds a <em>Property</em> app for lands, buildings and rooms.</p>
-<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Lands</span><div>A land has a location type (<em>Intravilan</em> or <em>Extravilan</em>), cadastral references, a price per m&#178; and a <em>Total Price</em> computed from its surface.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Buildings</span><div>A building links to a land and has a category, a two-level purpose, valuation figures, countable features such as extinguishers, and a tenant history.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Rooms</span><div>A room records level, dimensions, floor type and tenant when rented, and computes its disinsection area. Saving is refused if its floor cleaning area exceeds its surface.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Building totals</span><div>Areas per <em>Room usage</em> and for cleaning and disinsection are summed from the building's rooms, but its form does not show them.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Coded lists</span><div>The lists <em>Acquisition Mode</em>, <em>Building Purpose</em> and <em>Region</em> hold codes and names under <em>Configurations</em>. Typing digits in such a field searches the code.</div></div></div></li></ul>
-<p>It depends on <em>Maintenance</em> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">maintenance</code>) and <em>Discuss</em> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">mail</code>), and each land and building is also a maintenance equipment record. The <em>Location</em> button opens Google Maps in a new tab with the coordinates. Internal users have access; rooms, features and tenant history follow the user's companies and followed buildings. It also adds <em>Land</em> and <em>Building</em> as contact types.</p>
+<ul class="list-unstyled row row-cols-1 row-cols-md-2 g-2 mt-1 mb-4"><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Lands</span><div>A land has a location type (<em>Intravilan</em> or <em>Extravilan</em>), cadastral references, a price per m&#178; and a <em>Total Price</em> computed from its surface.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Buildings</span><div>A building links to a land and has a category, a two-level purpose, valuation figures, countable features such as extinguishers, and a tenant history.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Rooms</span><div>A room records level, dimensions, floor type and tenant when rented, and computes its disinsection area. Saving is refused if its floor cleaning area exceeds its surface.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Building totals</span><div>The cleaning areas (per floor type, doors, windows) and the disinsection area of the building's rooms are summed on the building and stored for reports, but its form does not show them.</div></div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center rounded-3 d-inline-block me-2" style="background-color:#DEF1DD;color:#006F42;width:30px;height:30px;line-height:30px;font-size:15px;"><span class="fa fa-check" style="" aria-hidden="true"></span></span><div><span class="fw-bold">Coded lists</span><div>The lists <em>Acquisition Mode</em>, <em>Building Purpose</em> and <em>Region</em> hold codes and names under <em>Configurations</em>. Typing digits in such a field searches the code.</div></div></div></li></ul>
+<p>It depends on <em>Maintenance</em> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">maintenance</code>) and <em>Discuss</em> (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">mail</code>), and each land and building is also a maintenance equipment record. The <em>Location</em> button opens Google Maps in a new tab with the coordinates. Access follows maintenance equipment: Maintenance administrators see all lands and buildings of their companies, other internal users only those they follow as equipment, and rooms, features and tenant history follow their building. It also adds <em>Land</em> and <em>Building</em> as contact types.</p>
+</div>
+<div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
+<div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Configuration</span></h2>
+<p>Fill in the coded lists under <strong>Property &#8594; Configurations</strong>: <strong>Building Purpose</strong>, <strong>Acquisition Mode</strong> and
+<strong>Region</strong>. Each value has a <strong>Row Code</strong> and a <strong>Name</strong>; a sub-purpose has its main purpose as
+<strong>Parent</strong>. In the fields that use these lists, values show as "code - name", and typing digits searches the
+code.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Building Purpose list with codes 10 Birouri, 1001 Sediu administrativ, 1002 Birouri &#238;nchiriate, 20 Depozitare and 2001 Depozit logistic" src="en/01_destinatii_cladire.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Building Purpose list with codes 10 Birouri, 1001 Sediu administrativ, 1002 Birouri &#238;nchiriate, 20 Depozitare and 2001 Depozit logistic</span>
+  </div>
+</div>
+<p>Land and building categories and room usage types have no menu: create them from the field itself.</p>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">1. Register the land</h3>
+<p>Open <strong>Property &#8594; Information &#8594; Lands</strong> and create a land. Fill in the region, owner, responsible, asset
+number, address and coordinates, then in the <strong>General</strong> tab the <strong>Location Type</strong> (Intravilan or
+Extravilan), <strong>Tarla</strong>, <strong>Parcela cadastral&#259;</strong>, <strong>Sector cadastral</strong>, <strong>Nr bloc fizic</strong>, <strong>Carte funciar&#259;</strong>
+and <strong>Property Type</strong>. The <strong>Location</strong> button opens Google Maps at the coordinates, in a new tab.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Land form, General tab: location type Intravilan, tarla, cadastral parcel and land book highlighted, plus the Location button" src="en/02_teren_general.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Land form, General tab: location type Intravilan, tarla, cadastral parcel and land book highlighted, plus the Location button</span>
+  </div>
+</div>
+<p>In the <strong>Surfaces</strong> tab, enter the <strong>Surface</strong> and the <strong>Price</strong> per m&#178;: the <strong>Total Price</strong> is computed as
+surface &#215; price.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Land Surfaces tab: Surface 2,400, Price 180 per m&#178; and the computed Total Price 432,000" src="en/03_teren_suprafete.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Land Surfaces tab: Surface 2,400, Price 180 per m&#178; and the computed Total Price 432,000</span>
+  </div>
+</div>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">2. Register the building</h3>
+<p>Open <strong>Property &#8594; Information &#8594; Buildings</strong> and create a building. In the <strong>General</strong> tab pick the <strong>Land</strong>,
+then <strong>Purpose building</strong> (main purpose) and <strong>Purpose building for</strong> (sub-purpose, filtered by the main
+one). The same tab holds the commissioning date, parking spaces, occupants and the valuation figures.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Building form, General tab: the Land, Purpose building and Purpose building for fields highlighted" src="en/04_cladire_general.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Building form, General tab: the Land, Purpose building and Purpose building for fields highlighted</span>
+  </div>
+</div>
+<p>The <strong>Acquisition</strong> tab records the <strong>Acquisition Mode</strong>, <strong>Acquisition Date</strong>, <strong>Acquisition Document</strong> and
+<strong>Property Value At Purchase</strong>, with the building category and surface.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Building Acquisition tab: acquisition mode, date, document and value at purchase highlighted" src="en/05_cladire_achizitie.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Building Acquisition tab: acquisition mode, date, document and value at purchase highlighted</span>
+  </div>
+</div>
+<p>In the <strong>Structure</strong> tab, choose the <strong>Roof Structure</strong> and add the countable <strong>Features</strong> (extinguishers,
+hydrants, medical kits, air conditioning...) with their <strong>Number</strong> and an <strong>Observation</strong>.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Building Structure tab: roof structure and the features list with extinguishers, hydrants, medical kits and air conditioning units" src="en/06_cladire_dotari.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Building Structure tab: roof structure and the features list with extinguishers, hydrants, medical kits and air conditioning units</span>
+  </div>
+</div>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">3. Add the rooms</h3>
+<p>In the building's <strong>Rooms</strong> tab, add each room with its <strong>Number</strong>, <strong>Room usage type</strong> and <strong>Surface
+area</strong>; the total area shows below the list.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Building Rooms tab with five rooms and their total area" src="en/07_cladire_incaperi.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Building Rooms tab with five rooms and their total area</span>
+  </div>
+</div>
+<p>Open a room from <strong>Property &#8594; Information &#8594; Rooms</strong> to fill in its <strong>Level</strong>, <strong>Surface Area</strong>, <strong>Height</strong>,
+<strong>Perimeter</strong> and <strong>Floor Type</strong>. Tick <strong>Rented Room</strong> to show the <strong>Tenant</strong> field.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Room form: surface area, floor type, Rented Room and Tenant highlighted" src="en/08_incapere.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Room form: surface area, floor type, Rented Room and Tenant highlighted</span>
+  </div>
+</div>
+<p>In the room's <strong>Surfaces</strong> tab, enter the cleaning areas. The <strong>Area of disinsection</strong> is computed as
+2 &#215; surface + height &#215; perimeter. The floor cleaning area cannot be greater than the room surface: saving
+is refused.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Room Surfaces tab: the computed Area of disinsection and the floor cleaning area highlighted" src="en/09_incapere_suprafete.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">9</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Room Surfaces tab: the computed Area of disinsection and the floor cleaning area highlighted</span>
+  </div>
+</div>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">4. Keep the tenant history</h3>
+<p>In the building's <strong>History</strong> tab, add a line per tenant with <strong>From date</strong>, <strong>To date</strong> (empty while the
+lease runs) and a <strong>Note</strong>. The history is kept by hand.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Building History tab with two tenants, their periods and contract notes" src="en/10_cladire_istoric.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">10</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Building History tab with two tenants, their periods and contract notes</span>
+  </div>
+</div>
+<h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">5. Review the rooms</h3>
+<p>In <strong>Property &#8594; Information &#8594; Rooms</strong>, group the list by <strong>Usage</strong> to see the number of rooms and the total
+area of each usage type.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Rooms list grouped by Usage, with the room count and the total area per group" src="en/11_incaperi_grupate.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">11</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Rooms list grouped by Usage, with the room count and the total area per group</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
@@ -126,7 +284,7 @@
   </div>
   <a href="mailto:support@terrabit.ro" target="_blank" rel="noopener"
      class="d-inline-block flex-shrink-0 fw-bold text-decoration-none rounded-3"
-     style="background-color:#ffffff;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
+     style="background-color:#DEF1DD;color:#00432a;padding:14px 32px;font-size:15px;white-space:nowrap;">Terrabit support &rarr;</a>
 </div>
 
 
