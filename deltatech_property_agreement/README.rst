@@ -16,21 +16,77 @@ Property Agreement
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_property_agreement
     :alt: dhongu/deltatech_service
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_property_agreement/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 
-|badge1| |badge2|
+|badge1| |badge2| |badge_fisa|
 
 Addon for deltatech_property, deltatech_service_agreement,
-deltatech_service_equipment:
+deltatech_service_equipment, deltatech_service_equipment_base:
 
-- Added new fields Tenant, Agreement and Service Equipment to the
-  building view
-- Added the option "Building" to the "Internal type" field of the
-  service equipment
+- Added the fields Tenant and Agreement to the building form, to record
+  who uses the building and the service agreement it is billed on
+- Added a Meters button on the building form, which opens the service
+  meter list
 
 **Table of contents**
 
 .. contents::
    :local:
+
+Usage
+=====
+
+Configuration
+-------------
+
+The agreement must exist before it is set on a building. Create it in
+**Service → Agreement → Services Agreements**, with the tenant as
+**Partner**, as for any service agreement.
+
+|Service agreement CTR-2026-014 in progress, type Închiriere spații,
+monthly billing cycle; the Partner field with the tenant Clinica Medica
+Plus SRL is highlighted|
+
+Usage
+-----
+
+1. Set the tenant and the agreement
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Open the building in **Property → Information → Buildings**. In the
+**Identification** group, under *Partner Owner*, fill in **Tenant** and
+**Agreement**, then save.
+
+|Building form: Partner Owner Imobiliara Centru SA, the Tenant and
+Agreement fields highlighted, and the Meters button highlighted in the
+header|
+
+2. Pick the agreement
+~~~~~~~~~~~~~~~~~~~~~
+
+The **Agreement** field lists the company's service agreements with
+their number, partner and date. The list is not filtered by tenant:
+check the partner shown next to the number before you pick it.
+
+|Agreement drop-down on the building: CTR-2026-014 for Clinica Medica
+Plus SRL and CTR-2026-021 for Birou Notarial Ionescu|
+
+3. Open the meters
+~~~~~~~~~~~~~~~~~~
+
+The **Meters** button in the building header opens the service meter
+list. The list is not filtered by building: it shows all meters, so
+narrow it down from the search, for example by *Equipment*.
+
+|Meter list opened from the building: three meters of the Utilități
+category, each on its own equipment|
+
+.. |Service agreement CTR-2026-014 in progress, type Închiriere spații, monthly billing cycle; the Partner field with the tenant Clinica Medica Plus SRL is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/01_contract_chirias.png
+.. |Building form: Partner Owner Imobiliara Centru SA, the Tenant and Agreement fields highlighted, and the Meters button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/02_cladire_chirias_contract.png
+.. |Agreement drop-down on the building: CTR-2026-014 for Clinica Medica Plus SRL and CTR-2026-021 for Birou Notarial Ionescu| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/03_alegere_contract.png
+.. |Meter list opened from the building: three meters of the Utilități category, each on its own equipment| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/04_contoare.png
 
 Changelog
 =========

@@ -18,7 +18,7 @@ msgstr ""
 #. module: deltatech_property_agreement
 #: model_terms:ir.ui.view,arch_db:deltatech_property_agreement.view_property_building_form
 msgid "<span class=\"o_stat_text\">Meters</span>"
-msgstr "<span class=\"o_stat_text\">Metri</span>"
+msgstr "<span class=\"o_stat_text\">Contoare</span>"
 
 #. module: deltatech_property_agreement
 #: model:ir.model.fields,field_description:deltatech_property_agreement.field_property_building__agreement_id

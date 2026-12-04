@@ -16,11 +16,14 @@ Property Management
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_property
     :alt: dhongu/deltatech_service
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_property/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-16%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/19.0/deltatech_property
     :alt: 16 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Organizations that own, rent or hold land and buildings on loan or
 concession need one register of them. This module adds a *Property* app
@@ -35,9 +38,10 @@ for lands, buildings and rooms.
 - **Rooms**: A room records level, dimensions, floor type and tenant
   when rented, and computes its disinsection area. Saving is refused if
   its floor cleaning area exceeds its surface.
-- **Building totals**: Areas per *Room usage* and for cleaning and
-  disinsection are summed from the building's rooms, but its form does
-  not show them.
+- **Building totals**: The cleaning areas (per floor type, doors,
+  windows) and the disinsection area of the building's rooms are summed
+  on the building and stored for reports, but its form does not show
+  them.
 - **Coded lists**: The lists *Acquisition Mode*, *Building Purpose* and
   *Region* hold codes and names under *Configurations*. Typing digits in
   such a field searches the code.
@@ -45,14 +49,136 @@ for lands, buildings and rooms.
 It depends on *Maintenance* (``maintenance``) and *Discuss* (``mail``),
 and each land and building is also a maintenance equipment record. The
 *Location* button opens Google Maps in a new tab with the coordinates.
-Internal users have access; rooms, features and tenant history follow
-the user's companies and followed buildings. It also adds *Land* and
-*Building* as contact types.
+Access follows maintenance equipment: Maintenance administrators see all
+lands and buildings of their companies, other internal users only those
+they follow as equipment, and rooms, features and tenant history follow
+their building. It also adds *Land* and *Building* as contact types.
 
 **Table of contents**
 
 .. contents::
    :local:
+
+Usage
+=====
+
+Configuration
+-------------
+
+Fill in the coded lists under **Property → Configurations**: **Building
+Purpose**, **Acquisition Mode** and **Region**. Each value has a **Row
+Code** and a **Name**; a sub-purpose has its main purpose as **Parent**.
+In the fields that use these lists, values show as "code - name", and
+typing digits searches the code.
+
+|Building Purpose list with codes 10 Birouri, 1001 Sediu administrativ,
+1002 Birouri închiriate, 20 Depozitare and 2001 Depozit logistic|
+
+Land and building categories and room usage types have no menu: create
+them from the field itself.
+
+Usage
+-----
+
+1. Register the land
+~~~~~~~~~~~~~~~~~~~~
+
+Open **Property → Information → Lands** and create a land. Fill in the
+region, owner, responsible, asset number, address and coordinates, then
+in the **General** tab the **Location Type** (Intravilan or Extravilan),
+**Tarla**, **Parcela cadastrală**, **Sector cadastral**, **Nr bloc
+fizic**, **Carte funciară** and **Property Type**. The **Location**
+button opens Google Maps at the coordinates, in a new tab.
+
+|Land form, General tab: location type Intravilan, tarla, cadastral
+parcel and land book highlighted, plus the Location button|
+
+In the **Surfaces** tab, enter the **Surface** and the **Price** per m²:
+the **Total Price** is computed as surface × price.
+
+|Land Surfaces tab: Surface 2,400, Price 180 per m² and the computed
+Total Price 432,000|
+
+2. Register the building
+~~~~~~~~~~~~~~~~~~~~~~~~
+
+Open **Property → Information → Buildings** and create a building. In
+the **General** tab pick the **Land**, then **Purpose building** (main
+purpose) and **Purpose building for** (sub-purpose, filtered by the main
+one). The same tab holds the commissioning date, parking spaces,
+occupants and the valuation figures.
+
+|Building form, General tab: the Land, Purpose building and Purpose
+building for fields highlighted|
+
+The **Acquisition** tab records the **Acquisition Mode**, **Acquisition
+Date**, **Acquisition Document** and **Property Value At Purchase**,
+with the building category and surface.
+
+|Building Acquisition tab: acquisition mode, date, document and value at
+purchase highlighted|
+
+In the **Structure** tab, choose the **Roof Structure** and add the
+countable **Features** (extinguishers, hydrants, medical kits, air
+conditioning...) with their **Number** and an **Observation**.
+
+|Building Structure tab: roof structure and the features list with
+extinguishers, hydrants, medical kits and air conditioning units|
+
+3. Add the rooms
+~~~~~~~~~~~~~~~~
+
+In the building's **Rooms** tab, add each room with its **Number**,
+**Room usage type** and **Surface area**; the total area shows below the
+list.
+
+|Building Rooms tab with five rooms and their total area|
+
+Open a room from **Property → Information → Rooms** to fill in its
+**Level**, **Surface Area**, **Height**, **Perimeter** and **Floor
+Type**. Tick **Rented Room** to show the **Tenant** field.
+
+|Room form: surface area, floor type, Rented Room and Tenant
+highlighted|
+
+In the room's **Surfaces** tab, enter the cleaning areas. The **Area of
+disinsection** is computed as 2 × surface + height × perimeter. The
+floor cleaning area cannot be greater than the room surface: saving is
+refused.
+
+|Room Surfaces tab: the computed Area of disinsection and the floor
+cleaning area highlighted|
+
+4. Keep the tenant history
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+In the building's **History** tab, add a line per tenant with **From
+date**, **To date** (empty while the lease runs) and a **Note**. The
+history is kept by hand.
+
+|Building History tab with two tenants, their periods and contract
+notes|
+
+5. Review the rooms
+~~~~~~~~~~~~~~~~~~~
+
+In **Property → Information → Rooms**, group the list by **Usage** to
+see the number of rooms and the total area of each usage type.
+
+|Rooms list grouped by Usage, with the room count and the total area per
+group|
+
+.. |Building Purpose list with codes 10 Birouri, 1001 Sediu administrativ, 1002 Birouri închiriate, 20 Depozitare and 2001 Depozit logistic| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/01_destinatii_cladire.png
+.. |Land form, General tab: location type Intravilan, tarla, cadastral parcel and land book highlighted, plus the Location button| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/02_teren_general.png
+.. |Land Surfaces tab: Surface 2,400, Price 180 per m² and the computed Total Price 432,000| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/03_teren_suprafete.png
+.. |Building form, General tab: the Land, Purpose building and Purpose building for fields highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/04_cladire_general.png
+.. |Building Acquisition tab: acquisition mode, date, document and value at purchase highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/05_cladire_achizitie.png
+.. |Building Structure tab: roof structure and the features list with extinguishers, hydrants, medical kits and air conditioning units| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/06_cladire_dotari.png
+.. |Building Rooms tab with five rooms and their total area| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/07_cladire_incaperi.png
+.. |Room form: surface area, floor type, Rented Room and Tenant highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/08_incapere.png
+.. |Room Surfaces tab: the computed Area of disinsection and the floor cleaning area highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/09_incapere_suprafete.png
+.. |Building History tab with two tenants, their periods and contract notes| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/10_cladire_istoric.png
+.. |Rooms list grouped by Usage, with the room count and the total area per group| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/11_incaperi_grupate.png
 
 Changelog
 =========
