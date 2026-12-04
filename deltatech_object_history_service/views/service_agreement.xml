@@ -11,7 +11,7 @@
                     type="object"
                     class="oe_stat_button"
                     id="open_history"
-                    icon="fa-pencil-square-o"
+                    icon="edit_square"
                     name="open_history"
                     groups="deltatech_object_history.group_history_manager"
                 >
