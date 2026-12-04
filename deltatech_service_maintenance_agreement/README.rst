@@ -123,6 +123,13 @@ Usage
 Changelog
 =========
 
+19.0.1.0.1 (2026-12-04)
+-----------------------
+
+- Consultant sheet, RO + EN screenshots and the Apps demo GIF
+  (tests/test_screenshots.py); USAGE.md updated with the real menus and
+  screenshots.
+
 19.0.1.0.0 (2026-10-17)
 -----------------------
 
