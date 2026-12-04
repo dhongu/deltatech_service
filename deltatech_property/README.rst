@@ -183,6 +183,16 @@ group|
 Changelog
 =========
 
+19.0.1.0.7 (2026-12-04)
+-----------------------
+
+- Consultant sheet, USAGE.md, RO + EN screenshots and the Apps demo GIF
+  (tests/test_screenshots.py).
+- Romanian translation completed (diacritics, menus); the *Documents*
+  button, *Row Code* and *Commissioning Date* labels are now in English
+  in the code, translated in ro.po.
+- DESCRIPTION.md aligned with the code (area totals, access rules).
+
 19.0.1.0.6 (2026-11-11)
 -----------------------
 
