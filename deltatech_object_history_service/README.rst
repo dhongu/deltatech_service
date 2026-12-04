@@ -14,13 +14,13 @@ Object History for Service
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_object_history_service
+    :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_object_history_service
     :alt: dhongu/deltatech_service
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_object_history_service/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech_service/blob/20.0/deltatech_object_history_service/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests-2ea44f.png
-    :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_object_history_service/tests
+    :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_object_history_service/tests
     :alt: 3 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
@@ -106,11 +106,11 @@ agreements or of equipment.
 |History lines with the filter panel open: the Agreements and Equipments
 filters are highlighted below Partners, Moves and Transfers|
 
-.. |Service agreement AG/00007 In Progress for Tipografia Nord SRL; the History button with the count 2 is highlighted in the button bar| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_object_history_service/static/description/en/01_contract_buton_istoric.png
-.. |History list opened from the agreement: two rows by Andrei Popescu with Parent name AG/00007 and Related partner Tipografia Nord SRL| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_object_history_service/static/description/en/02_istoric_contract.png
-.. |Equipment MF-0231 with serial number XNJ01842; the History button with the count 1 is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_object_history_service/static/description/en/03_echipament_buton_istoric.png
-.. |History row form: Resource Model service.equipment and Parent name MF-0231 are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_object_history_service/static/description/en/04_rand_istoric_echipament.png
-.. |History lines with the filter panel open: the Agreements and Equipments filters are highlighted below Partners, Moves and Transfers| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_object_history_service/static/description/en/05_filtre_contracte_echipamente.png
+.. |Service agreement AG/00007 In Progress for Tipografia Nord SRL; the History button with the count 2 is highlighted in the button bar| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_object_history_service/static/description/en/01_contract_buton_istoric.png
+.. |History list opened from the agreement: two rows by Andrei Popescu with Parent name AG/00007 and Related partner Tipografia Nord SRL| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_object_history_service/static/description/en/02_istoric_contract.png
+.. |Equipment MF-0231 with serial number XNJ01842; the History button with the count 1 is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_object_history_service/static/description/en/03_echipament_buton_istoric.png
+.. |History row form: Resource Model service.equipment and Parent name MF-0231 are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_object_history_service/static/description/en/04_rand_istoric_echipament.png
+.. |History lines with the filter panel open: the Agreements and Equipments filters are highlighted below Partners, Moves and Transfers| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_object_history_service/static/description/en/05_filtre_contracte_echipamente.png
 
 Changelog
 =========
@@ -169,6 +169,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-danila12| 
 
-This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_object_history_service>`_ project on GitHub.
+This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_object_history_service>`_ project on GitHub.
 
 You are welcome to contribute.

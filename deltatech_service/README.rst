@@ -14,13 +14,13 @@ Services Agreement Obsolete
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_service
+    :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_service
     :alt: dhongu/deltatech_service
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_service/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech_service/blob/20.0/deltatech_service/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-1%20automated%20test-2ea44f.png
-    :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_service/tests
+    :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_service/tests
     :alt: 1 automated test
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
@@ -93,6 +93,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_service>`_ project on GitHub.
+This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_service>`_ project on GitHub.
 
 You are welcome to contribute.

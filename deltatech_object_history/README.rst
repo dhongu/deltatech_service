@@ -14,14 +14,14 @@ Object History
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_object_history
+    :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_object_history
     :alt: dhongu/deltatech_service
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_object_history/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech_service/blob/20.0/deltatech_object_history/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests%20%C2%B7%2074%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/19.0/deltatech_object_history
-    :alt: 10 automated tests · 74% code coverage
+.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_object_history/tests
+    :alt: 10 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -137,12 +137,12 @@ Rows are visible only to users who can read their document. No user can
 delete a row; **Object history admin** can archive rows from the list
 (**Actions → Archive**).
 
-.. |Partner form of Ferma Verde SRL; the History button with the count 2 is highlighted next to Sales, Invoiced and Due| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_object_history/static/description/en/01_partener_buton_istoric.png
-.. |History list opened from the partner: two rows by Andrei Popescu with the columns Created on, Created by, Parent name, Related partner, Name and Description| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_object_history/static/description/en/03_istoric_partener.png
-.. |Add history dialog over the partner form: the Name and Description fields and the Add button are highlighted; Resource Model res.partner and Resource ID Ferma Verde SRL on the right| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_object_history/static/description/en/02_adaugare_istoric.png
-.. |History row form: Related partner and Parent name Ferma Verde SRL and the Open button are highlighted; the description is below| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_object_history/static/description/en/04_rand_istoric.png
-.. |Posted customer invoice INV/2026/00001 for Ferma Verde SRL; the History button with the count 1 is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_object_history/static/description/en/05_factura_istoric.png
-.. |History lines list with three rows by Andrei Popescu: one on the invoice INV/2026/00001 and two on the partner Ferma Verde SRL| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_object_history/static/description/en/06_lista_istoric.png
+.. |Partner form of Ferma Verde SRL; the History button with the count 2 is highlighted next to Sales, Invoiced and Due| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_object_history/static/description/en/01_partener_buton_istoric.png
+.. |History list opened from the partner: two rows by Andrei Popescu with the columns Created on, Created by, Parent name, Related partner, Name and Description| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_object_history/static/description/en/03_istoric_partener.png
+.. |Add history dialog over the partner form: the Name and Description fields and the Add button are highlighted; Resource Model res.partner and Resource ID Ferma Verde SRL on the right| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_object_history/static/description/en/02_adaugare_istoric.png
+.. |History row form: Related partner and Parent name Ferma Verde SRL and the Open button are highlighted; the description is below| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_object_history/static/description/en/04_rand_istoric.png
+.. |Posted customer invoice INV/2026/00001 for Ferma Verde SRL; the History button with the count 1 is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_object_history/static/description/en/05_factura_istoric.png
+.. |History lines list with three rows by Andrei Popescu: one on the invoice INV/2026/00001 and two on the partner Ferma Verde SRL| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_object_history/static/description/en/06_lista_istoric.png
 
 Changelog
 =========
@@ -210,6 +210,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-danila12| 
 
-This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_object_history>`_ project on GitHub.
+This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_object_history>`_ project on GitHub.
 
 You are welcome to contribute.

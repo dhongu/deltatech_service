@@ -14,14 +14,14 @@ Equipment Category Group
     :target: https://odoo-community.org/page/development-status
     :alt: Beta
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_category_group_equipment
+    :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_category_group_equipment
     :alt: dhongu/deltatech_service
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_category_group_equipment/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech_service/blob/20.0/deltatech_category_group_equipment/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests%20%C2%B7%20100%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/19.0/deltatech_category_group_equipment
-    :alt: 3 automated tests · 100% code coverage
+.. |badge_tests| image:: https://img.shields.io/badge/-3%20automated%20tests-2ea44f.png
+    :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_category_group_equipment/tests
+    :alt: 3 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -94,10 +94,10 @@ In the search panel, under **Group By**, pick **Category Type** or
 |Equipment list grouped by Category Type: one group with 3 equipment and
 one with 2|
 
-.. |Category types list with three rows: Multifuncționale, Imprimante and Scanere| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_category_group_equipment/static/description/en/01_tipuri_categorie.png
-.. |Product category form; the Category type and Category class fields are highlighted at the bottom| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_category_group_equipment/static/description/en/02_categorie_produs.png
-.. |Equipment list with the Category type and Category class columns shown and highlighted; three multifunction printers and two laser printers| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_category_group_equipment/static/description/en/03_echipamente_tip_clasa.png
-.. |Equipment list grouped by Category Type: one group with 3 equipment and one with 2| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_category_group_equipment/static/description/en/04_echipamente_grupate_tip.png
+.. |Category types list with three rows: Multifuncționale, Imprimante and Scanere| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_category_group_equipment/static/description/en/01_tipuri_categorie.png
+.. |Product category form; the Category type and Category class fields are highlighted at the bottom| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_category_group_equipment/static/description/en/02_categorie_produs.png
+.. |Equipment list with the Category type and Category class columns shown and highlighted; three multifunction printers and two laser printers| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_category_group_equipment/static/description/en/03_echipamente_tip_clasa.png
+.. |Equipment list grouped by Category Type: one group with 3 equipment and one with 2| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_category_group_equipment/static/description/en/04_echipamente_grupate_tip.png
 
 Changelog
 =========
@@ -156,6 +156,6 @@ Current maintainers:
 
 |maintainer-dhongu| |maintainer-danila12| 
 
-This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_category_group_equipment>`_ project on GitHub.
+This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_category_group_equipment>`_ project on GitHub.
 
 You are welcome to contribute.
