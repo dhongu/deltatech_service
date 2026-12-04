@@ -12,7 +12,6 @@ class TestObjectHistory(TransactionCase):
         self.partner1 = self.env["res.partner"].create(
             {
                 "name": "Partner 1",
-                "company_type": "company",
             }
         )
 

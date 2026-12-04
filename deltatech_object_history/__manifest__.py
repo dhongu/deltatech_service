@@ -3,7 +3,7 @@
 {
     "name": "Object History",
     "summary": "Object history - a parallel history of Odoo documents, separated from standard Odoo messages",
-    "version": "19.0.0.0.5",
+    "version": "20.0.0.0.5",
     "author": "Terrabit, Dan Stoica",
     "website": "https://www.terrabit.ro",
     "category": "Other",
@@ -15,8 +15,7 @@
     "license": "OPL-1",
     "data": [
         "security/groups.xml",
-        "security/ir.model.access.csv",
-        "security/object_history_security.xml",
+        "security/ir.access.csv",
         "views/object_history.xml",
         "wizard/add_history_wizard.xml",
         "views/res_partner.xml",

@@ -29,7 +29,7 @@
                             string="Open Document"
                             type="object"
                             class="oe_link"
-                            icon="fa-file-text-o"
+                            icon="article"
                             invisible="res_model==False or res_id==0"
                         />
                      </div>
