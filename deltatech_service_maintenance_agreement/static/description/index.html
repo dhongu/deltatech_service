@@ -53,6 +53,10 @@
 <div class="tab-content">
 <div class="tab-pane fade show active py-2" id="tb-panel-overview" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-star" style="margin-right:6px;" aria-hidden="true"></span>Overview</span></div>
+
+<div class="rounded-4 border shadow-sm p-2 mb-4" style="background-color:#f4f8f4;">
+  <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" src="en/demo.gif" alt="Animated demo of the module" loading="lazy"/>
+</div>
 <p class="mb-4" style="font-size:16px;line-height:1.65;max-width:780px;">Connect the maintenance flow to the service agreement of the equipment: every
 notification and service order knows which agreement covers the equipment it is about,
 so the service team sees the contract while handling the request, and non-billable
@@ -68,19 +72,131 @@ deliveries are offered only when the agreement type allows them.</p>
 <div class="tab-pane fade py-2" id="tb-panel-usage" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-book" style="margin-right:6px;" aria-hidden="true"></span>Usage</span></div>
 <ol>
-<li>In <em>Services &gt; Configuration &gt; Services Agreement Type</em>, tick <em>Allows non-billable
+<li>In <em>Service &gt; Configuration &gt; Services Agreement Type</em>, tick <em>Allows non-billable
    deliveries</em> on the types whose agreements cover deliveries of consumables.</li>
-<li>Assign the service agreement on the equipment.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Agreement type form with the Allows non-billable deliveries checkbox ticked and highlighted" src="en/01_tip_contract_livrari.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">1</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Agreement type form with the Allows non-billable deliveries checkbox ticked and highlighted</span>
+  </div>
+</div>
+<ol start="2">
+<li>Assign the service agreement on the equipment (<em>Service &gt; Master data &gt; Equipment</em>, button
+   <em>Add to Agreement</em>). The <em>Contract Service</em>, <em>Address</em> and <em>Contact Person</em> of the equipment
+   are passed on to the documents opened from its <em>Notifications</em> and <em>Orders</em> buttons.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Equipment form with Contract Service, Address, Contact Person and the Notifications button highlighted" src="en/02_echipament_contract.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">2</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Equipment form with Contract Service, Address, Contact Person and the Notifications button highlighted</span>
+  </div>
+</div>
+<ol start="3">
 <li>Create a notification for the equipment: the <em>Service Agreement</em> field is filled in
-   from the equipment.</li>
+   from the equipment and cannot be changed on the notification.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Notification with the equipment, the Service Agreement taken from it and the address highlighted" src="en/03_sesizare_contract.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">3</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Notification with the equipment, the Service Agreement taken from it and the address highlighted</span>
+  </div>
+</div>
+<p>In <em>Service &gt; Service &gt; Notification</em>, the <em>Service Agreement</em> column is optional: show it
+   from the optional columns toggle of the list.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Notification list with the Service Agreement column shown" src="en/04_sesizari_coloana_contract.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">4</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Notification list with the Service Agreement column shown</span>
+  </div>
+</div>
+<ol start="4">
 <li>On a notification with the <em>Delivery</em> category, use <em>New Delivery</em> to prepare the
    delivery; the button is hidden when the agreement type does not allow deliveries.</li>
+</ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Delivery notification with the New Delivery button, the Delivery category and the agreement highlighted" src="en/05_sesizare_livrare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">5</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Delivery notification with the New Delivery button, the Delivery category and the agreement highlighted</span>
+  </div>
+</div>
+<p>The button opens a new delivery filled in from the notification: delivery address, source
+   document, notification and the products of the <em>Components</em> tab.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Delivery created from the notification, with delivery address, source document and notification highlighted" src="en/06_livrare_nefacturabila.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">6</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Delivery created from the notification, with delivery address, source document and notification highlighted</span>
+  </div>
+</div>
+<p>Once the delivery exists, it is shown in the <em>Consumables</em> field and the button disappears.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Notification after the delivery: the Consumables field shows the delivery and New Delivery is gone" src="en/07_sesizare_cu_livrare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">7</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Notification after the delivery: the Consumables field shows the delivery and New Delivery is gone</span>
+  </div>
+</div>
+<p>On an equipment whose agreement type does not allow non-billable deliveries, the button
+   is not offered.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Delivery notification on an agreement of a type without non-billable deliveries: no New Delivery button" src="en/08_sesizare_fara_livrare.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">8</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Delivery notification on an agreement of a type without non-billable deliveries: no New Delivery button</span>
+  </div>
+</div>
+<ol start="5">
 <li>Create the service order from the notification or from the equipment: it receives
    the same service agreement.</li>
 </ol>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Service order created from the notification, with the Notification and Service Agreement fields highlighted" src="en/09_comanda_contract.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">9</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Service order created from the notification, with the Notification and Service Agreement fields highlighted</span>
+  </div>
+</div>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.1 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
+<ul>
+<li>Consultant sheet, RO + EN screenshots and the Apps demo GIF (tests/test_screenshots.py);
+  USAGE.md updated with the real menus and screenshots.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.0 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-17)</span></h2>
 <ul>
 <li>Migration to 19.0. No functional change: the notification and the service order show

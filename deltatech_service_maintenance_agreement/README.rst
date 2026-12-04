@@ -16,11 +16,14 @@ Deltatech Services Maintenance Agreement
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_service_maintenance_agreement
     :alt: dhongu/deltatech_service
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_service_maintenance_agreement/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2097%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/19.0/deltatech_service_maintenance_agreement
     :alt: 4 automated tests · 97% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Connect the maintenance flow to the service agreement of the equipment:
 every notification and service order knows which agreement covers the
@@ -48,20 +51,84 @@ the agreement type allows them.
 Usage
 =====
 
-1. In *Services > Configuration > Services Agreement Type*, tick *Allows
+1. In *Service > Configuration > Services Agreement Type*, tick *Allows
    non-billable deliveries* on the types whose agreements cover
    deliveries of consumables.
-2. Assign the service agreement on the equipment.
+
+   |Agreement type form with the Allows non-billable deliveries checkbox
+   ticked and highlighted|
+
+2. Assign the service agreement on the equipment (*Service > Master data
+   > Equipment*, button *Add to Agreement*). The *Contract Service*,
+   *Address* and *Contact Person* of the equipment are passed on to the
+   documents opened from its *Notifications* and *Orders* buttons.
+
+   |Equipment form with Contract Service, Address, Contact Person and
+   the Notifications button highlighted|
+
 3. Create a notification for the equipment: the *Service Agreement*
-   field is filled in from the equipment.
+   field is filled in from the equipment and cannot be changed on the
+   notification.
+
+   |Notification with the equipment, the Service Agreement taken from it
+   and the address highlighted|
+
+   In *Service > Service > Notification*, the *Service Agreement* column
+   is optional: show it from the optional columns toggle of the list.
+
+   |Notification list with the Service Agreement column shown|
+
 4. On a notification with the *Delivery* category, use *New Delivery* to
    prepare the delivery; the button is hidden when the agreement type
    does not allow deliveries.
+
+   |Delivery notification with the New Delivery button, the Delivery
+   category and the agreement highlighted|
+
+   The button opens a new delivery filled in from the notification:
+   delivery address, source document, notification and the products of
+   the *Components* tab.
+
+   |Delivery created from the notification, with delivery address,
+   source document and notification highlighted|
+
+   Once the delivery exists, it is shown in the *Consumables* field and
+   the button disappears.
+
+   |Notification after the delivery: the Consumables field shows the
+   delivery and New Delivery is gone|
+
+   On an equipment whose agreement type does not allow non-billable
+   deliveries, the button is not offered.
+
+   |Delivery notification on an agreement of a type without non-billable
+   deliveries: no New Delivery button|
+
 5. Create the service order from the notification or from the equipment:
    it receives the same service agreement.
 
+   |Service order created from the notification, with the Notification
+   and Service Agreement fields highlighted|
+
+.. |Agreement type form with the Allows non-billable deliveries checkbox ticked and highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/01_tip_contract_livrari.png
+.. |Equipment form with Contract Service, Address, Contact Person and the Notifications button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/02_echipament_contract.png
+.. |Notification with the equipment, the Service Agreement taken from it and the address highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/03_sesizare_contract.png
+.. |Notification list with the Service Agreement column shown| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/04_sesizari_coloana_contract.png
+.. |Delivery notification with the New Delivery button, the Delivery category and the agreement highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/05_sesizare_livrare.png
+.. |Delivery created from the notification, with delivery address, source document and notification highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/06_livrare_nefacturabila.png
+.. |Notification after the delivery: the Consumables field shows the delivery and New Delivery is gone| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/07_sesizare_cu_livrare.png
+.. |Delivery notification on an agreement of a type without non-billable deliveries: no New Delivery button| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/08_sesizare_fara_livrare.png
+.. |Service order created from the notification, with the Notification and Service Agreement fields highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/09_comanda_contract.png
+
 Changelog
 =========
+
+19.0.1.0.1 (2026-12-04)
+-----------------------
+
+- Consultant sheet, RO + EN screenshots and the Apps demo GIF
+  (tests/test_screenshots.py); USAGE.md updated with the real menus and
+  screenshots.
 
 19.0.1.0.0 (2026-10-17)
 -----------------------
