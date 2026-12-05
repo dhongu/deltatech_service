@@ -109,6 +109,7 @@ class PropertyProperty(models.AbstractModel):
             domain = [("res_model", "=", self._name), ("res_id", "=", record._origin.id)]
             record.doc_count = self.env["ir.attachment"].search_count(domain)
 
+    @api.depends("price", "surface")
     def _compute_total_price(self):
         for record in self:
             record.total_price = record.price * record.surface

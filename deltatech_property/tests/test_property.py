@@ -22,3 +22,11 @@ class TestProperty(TransactionCase):
         form_room = Form(self.env["property.room"])
         form_room.building_id = building
         form_room.save()
+
+    def test_total_price_follows_price_and_surface(self):
+        land = self.env["property.land"].create({"name": "Test", "price": 10, "surface": 5})
+        self.assertEqual(land.total_price, 50)
+        land.price = 20
+        self.assertEqual(land.total_price, 100)
+        land.surface = 2
+        self.assertEqual(land.total_price, 40)

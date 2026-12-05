@@ -180,6 +180,13 @@ group|
 Changelog
 =========
 
+20.0.1.0.7 (2026-12-05)
+-----------------------
+
+- Migration to 20.0.
+- The total price is recomputed when the price or the surface changes
+  (it stayed stale in the form until reload).
+
 19.0.1.0.7 (2026-12-04)
 -----------------------
 
