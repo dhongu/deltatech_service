@@ -89,7 +89,18 @@ Concesiune).
 Butonul **Locație** din colțul formularului deschide Google Maps într-o filă nouă, la coordonatele
 introduse.
 
-![Formularul terenului Teren Str. Fabricii 12: tabul General cu Tip amplasament Intravilan, Tarla T 45, Parcela cadastrală P 312/2 și Carte funciară CF 230145 București Sector 6 evidențiate, plus butonul Locație din bara de sus](../static/description/02_teren_general.png)
+Butonul inteligent **Documente** din bara de sus a formularului, lângă *Locație* (același buton există și la
+clădire), arată numărul de atașamente ale terenului; în captură contorul e 0. La clic deschide lista documentelor terenului (kanban, listă, formular), unde se
+încarcă actele: extrasul de carte funciară, planul cadastral, contractul de achiziție. Un document încărcat
+de aici rămâne legat de teren, iar contorul crește. Pe o înregistrare nouă, încă nesalvată, contorul este 0.
+
+Lista *Terenuri* (la fel *Clădiri*) se deschide în vizualizarea **kanban**; se poate trece în **listă** sau
+**pivot**. Lista *Încăperi* are doar listă, formular și pivot. Un teren sau o clădire care nu mai e folosit
+se arhivează din *Acțiuni → Arhivează*: formularul primește panglica roșie **Arhivat**, iar înregistrarea
+dispare din liste. Se regăsește cu filtrul **Arhivat** din căutare și se reactivează din *Acțiuni →
+Dezarhivează*.
+
+![Formularul terenului Teren Str. Fabricii 12: tabul General cu Tip amplasament Intravilan, Tarla T 45, Parcela cadastrală P 312/2 și Carte funciară CF 230145 București Sector 6 evidențiate, plus butonul Locație din bara de sus; alături, butonul Documente cu contorul 0](../static/description/02_teren_general.png)
 
 ### Pasul 2 — Suprafața și prețul terenului
 
@@ -155,7 +166,7 @@ pereții).
 
 ![Tabul Suprafețe al încăperii 1.01: Suprafața de dezinsecție calculată 160,60 și Suprafață curățat podea 40,00 evidențiate, plus suprafețele de curățat uși 4,20 și geamuri 9,60](../static/description/09_incapere_suprafete.png)
 
-Verificați calculul: 2 × 42,50 + 2,80 × 27,00 = 85,00 + 75,60 = 160,60. *Suprafața de curățat a podelei* nu
+Verificați calculul: 2 × 42,50 + 2,80 × 27,00 = 85,00 + 75,60 = 160,60. *Suprafață curățat podea* nu
 poate depăși suprafața încăperii: la salvare apare eroarea din secțiunea 9.
 
 ### Pasul 9 — Istoricul chiriașilor
@@ -212,12 +223,16 @@ istoricul lor. Modulul nu are declarații ANAF și nu face înregistrări contab
       „cod - nume”, iar tastarea codului (de ex. `1001`) găsește valoarea.
 - [ ] Pe *Teren Str. Fabricii 12*, *Prețul total* = 2.400 × 180 = 432.000 lei.
 - [ ] Butonul *Locație* deschide Google Maps la coordonatele 44,44012, 26,03718.
+- [ ] Butonul *Documente* de pe teren și de pe clădire numără atașamentele; un document încărcat din lista
+      deschisă de buton crește contorul cu 1 și rămâne legat de înregistrare.
+- [ ] Un teren arhivat (*Acțiuni → Arhivează*) are panglica *Arhivat*, dispare din listă și reapare cu
+      filtrul *Arhivat*.
 - [ ] Pe clădire, după alegerea destinației *10 - Birouri*, lista *Destinația clădirii pentru* arată doar
       1001 și 1002; la schimbarea destinației principale subdestinația se golește.
 - [ ] Totalul tabului *Încăperi* al clădirii este 198,50 m².
 - [ ] La încăperea 1.01, *Suprafața de dezinsecție* = 160,60; câmpul *Chiriaș* apare doar cu bifa
       *Încăpere închiriată*.
-- [ ] O suprafață de curățat a podelei mai mare decât suprafața încăperii blochează salvarea.
+- [ ] O valoare *Suprafață curățat podea* mai mare decât *Suprafața* încăperii blochează salvarea.
 - [ ] Un utilizator intern fără rolul *Întreținere: Manager echipament* nu vede clădirile la care nu este
       urmăritor ca echipament, nici încăperile lor.
 
