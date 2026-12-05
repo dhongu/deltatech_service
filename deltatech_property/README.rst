@@ -14,16 +14,13 @@ Property Management
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_property
+    :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_property
     :alt: dhongu/deltatech_service
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_property/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech_service/blob/20.0/deltatech_property/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-16%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/19.0/deltatech_property
-    :alt: 16 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Organizations that own, rent or hold land and buildings on loan or
 concession need one register of them. This module adds a *Property* app
@@ -168,17 +165,17 @@ see the number of rooms and the total area of each usage type.
 |Rooms list grouped by Usage, with the room count and the total area per
 group|
 
-.. |Building Purpose list with codes 10 Birouri, 1001 Sediu administrativ, 1002 Birouri închiriate, 20 Depozitare and 2001 Depozit logistic| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/01_destinatii_cladire.png
-.. |Land form, General tab: location type Intravilan, tarla, cadastral parcel and land book highlighted, plus the Location button| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/02_teren_general.png
-.. |Land Surfaces tab: Surface 2,400, Price 180 per m² and the computed Total Price 432,000| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/03_teren_suprafete.png
-.. |Building form, General tab: the Land, Purpose building and Purpose building for fields highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/04_cladire_general.png
-.. |Building Acquisition tab: acquisition mode, date, document and value at purchase highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/05_cladire_achizitie.png
-.. |Building Structure tab: roof structure and the features list with extinguishers, hydrants, medical kits and air conditioning units| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/06_cladire_dotari.png
-.. |Building Rooms tab with five rooms and their total area| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/07_cladire_incaperi.png
-.. |Room form: surface area, floor type, Rented Room and Tenant highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/08_incapere.png
-.. |Room Surfaces tab: the computed Area of disinsection and the floor cleaning area highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/09_incapere_suprafete.png
-.. |Building History tab with two tenants, their periods and contract notes| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/10_cladire_istoric.png
-.. |Rooms list grouped by Usage, with the room count and the total area per group| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property/static/description/en/11_incaperi_grupate.png
+.. |Building Purpose list with codes 10 Birouri, 1001 Sediu administrativ, 1002 Birouri închiriate, 20 Depozitare and 2001 Depozit logistic| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property/static/description/en/01_destinatii_cladire.png
+.. |Land form, General tab: location type Intravilan, tarla, cadastral parcel and land book highlighted, plus the Location button| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property/static/description/en/02_teren_general.png
+.. |Land Surfaces tab: Surface 2,400, Price 180 per m² and the computed Total Price 432,000| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property/static/description/en/03_teren_suprafete.png
+.. |Building form, General tab: the Land, Purpose building and Purpose building for fields highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property/static/description/en/04_cladire_general.png
+.. |Building Acquisition tab: acquisition mode, date, document and value at purchase highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property/static/description/en/05_cladire_achizitie.png
+.. |Building Structure tab: roof structure and the features list with extinguishers, hydrants, medical kits and air conditioning units| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property/static/description/en/06_cladire_dotari.png
+.. |Building Rooms tab with five rooms and their total area| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property/static/description/en/07_cladire_incaperi.png
+.. |Room form: surface area, floor type, Rented Room and Tenant highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property/static/description/en/08_incapere.png
+.. |Room Surfaces tab: the computed Area of disinsection and the floor cleaning area highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property/static/description/en/09_incapere_suprafete.png
+.. |Building History tab with two tenants, their periods and contract notes| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property/static/description/en/10_cladire_istoric.png
+.. |Rooms list grouped by Usage, with the room count and the total area per group| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property/static/description/en/11_incaperi_grupate.png
 
 Changelog
 =========
@@ -275,6 +272,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_property>`_ project on GitHub.
+This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_property>`_ project on GitHub.
 
 You are welcome to contribute.

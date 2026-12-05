@@ -14,10 +14,10 @@ Property Agreement
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_property_agreement
+    :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_property_agreement
     :alt: dhongu/deltatech_service
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_property_agreement/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech_service/blob/20.0/deltatech_property_agreement/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
 
 |badge1| |badge2| |badge_fisa|
@@ -83,10 +83,10 @@ narrow it down from the search, for example by *Equipment*.
 |Meter list opened from the building: three meters of the Utilități
 category, each on its own equipment|
 
-.. |Service agreement CTR-2026-014 in progress, type Închiriere spații, monthly billing cycle; the Partner field with the tenant Clinica Medica Plus SRL is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/01_contract_chirias.png
-.. |Building form: Partner Owner Imobiliara Centru SA, the Tenant and Agreement fields highlighted, and the Meters button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/02_cladire_chirias_contract.png
-.. |Agreement drop-down on the building: CTR-2026-014 for Clinica Medica Plus SRL and CTR-2026-021 for Birou Notarial Ionescu| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/03_alegere_contract.png
-.. |Meter list opened from the building: three meters of the Utilități category, each on its own equipment| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/04_contoare.png
+.. |Service agreement CTR-2026-014 in progress, type Închiriere spații, monthly billing cycle; the Partner field with the tenant Clinica Medica Plus SRL is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property_agreement/static/description/en/01_contract_chirias.png
+.. |Building form: Partner Owner Imobiliara Centru SA, the Tenant and Agreement fields highlighted, and the Meters button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property_agreement/static/description/en/02_cladire_chirias_contract.png
+.. |Agreement drop-down on the building: CTR-2026-014 for Clinica Medica Plus SRL and CTR-2026-021 for Birou Notarial Ionescu| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property_agreement/static/description/en/03_alegere_contract.png
+.. |Meter list opened from the building: three meters of the Utilități category, each on its own equipment| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property_agreement/static/description/en/04_contoare.png
 
 Changelog
 =========
@@ -132,6 +132,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_property_agreement>`_ project on GitHub.
+This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_property_agreement>`_ project on GitHub.
 
 You are welcome to contribute.

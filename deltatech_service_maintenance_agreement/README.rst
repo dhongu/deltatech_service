@@ -14,16 +14,13 @@ Deltatech Services Maintenance Agreement
     :target: https://odoo-community.org/page/development-status
     :alt: Production/Stable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
-    :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_service_maintenance_agreement
+    :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_service_maintenance_agreement
     :alt: dhongu/deltatech_service
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
-    :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_service_maintenance_agreement/readme/FISA_CONSULTANT.md
+    :target: https://github.com/dhongu/deltatech_service/blob/20.0/deltatech_service_maintenance_agreement/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-4%20automated%20tests%20%C2%B7%2097%25%20code%20coverage-2ea44f.png
-    :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/19.0/deltatech_service_maintenance_agreement
-    :alt: 4 automated tests · 97% code coverage
 
-|badge1| |badge2| |badge_fisa| |badge_tests|
+|badge1| |badge2| |badge_fisa|
 
 Connect the maintenance flow to the service agreement of the equipment:
 every notification and service order knows which agreement covers the
@@ -110,15 +107,15 @@ Usage
    |Service order created from the notification, with the Notification
    and Service Agreement fields highlighted|
 
-.. |Agreement type form with the Allows non-billable deliveries checkbox ticked and highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/01_tip_contract_livrari.png
-.. |Equipment form with Contract Service, Address, Contact Person and the Notifications button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/02_echipament_contract.png
-.. |Notification with the equipment, the Service Agreement taken from it and the address highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/03_sesizare_contract.png
-.. |Notification list with the Service Agreement column shown| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/04_sesizari_coloana_contract.png
-.. |Delivery notification with the New Delivery button, the Delivery category and the agreement highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/05_sesizare_livrare.png
-.. |Delivery created from the notification, with delivery address, source document and notification highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/06_livrare_nefacturabila.png
-.. |Notification after the delivery: the Consumables field shows the delivery and New Delivery is gone| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/07_sesizare_cu_livrare.png
-.. |Delivery notification on an agreement of a type without non-billable deliveries: no New Delivery button| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/08_sesizare_fara_livrare.png
-.. |Service order created from the notification, with the Notification and Service Agreement fields highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance_agreement/static/description/en/09_comanda_contract.png
+.. |Agreement type form with the Allows non-billable deliveries checkbox ticked and highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_maintenance_agreement/static/description/en/01_tip_contract_livrari.png
+.. |Equipment form with Contract Service, Address, Contact Person and the Notifications button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_maintenance_agreement/static/description/en/02_echipament_contract.png
+.. |Notification with the equipment, the Service Agreement taken from it and the address highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_maintenance_agreement/static/description/en/03_sesizare_contract.png
+.. |Notification list with the Service Agreement column shown| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_maintenance_agreement/static/description/en/04_sesizari_coloana_contract.png
+.. |Delivery notification with the New Delivery button, the Delivery category and the agreement highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_maintenance_agreement/static/description/en/05_sesizare_livrare.png
+.. |Delivery created from the notification, with delivery address, source document and notification highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_maintenance_agreement/static/description/en/06_livrare_nefacturabila.png
+.. |Notification after the delivery: the Consumables field shows the delivery and New Delivery is gone| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_maintenance_agreement/static/description/en/07_sesizare_cu_livrare.png
+.. |Delivery notification on an agreement of a type without non-billable deliveries: no New Delivery button| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_maintenance_agreement/static/description/en/08_sesizare_fara_livrare.png
+.. |Service order created from the notification, with the Notification and Service Agreement fields highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_maintenance_agreement/static/description/en/09_comanda_contract.png
 
 Changelog
 =========
@@ -168,6 +165,6 @@ Current maintainer:
 
 |maintainer-dhongu| 
 
-This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_service_maintenance_agreement>`_ project on GitHub.
+This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_service_maintenance_agreement>`_ project on GitHub.
 
 You are welcome to contribute.
