@@ -193,6 +193,10 @@ Changelog
   (it stayed stale in the form until reload).
 - Consultant sheet: the *Documents* button, archiving and the
   kanban/pivot views described; field labels aligned with the UI.
+- The default country of a new land or building no longer overrides a
+  country passed in the context.
+- Consultant sheet: the *Organization* tab, *Property Type*, *Finished*
+  and *Furniture At Occupation* on the building described.
 
 19.0.1.0.7 (2026-12-04)
 -----------------------

@@ -133,8 +133,8 @@ class PropertyProperty(models.AbstractModel):
     @api.model
     def default_get(self, fields_list):
         defaults = super().default_get(fields_list)
-
-        defaults["country_id"] = self.env.user.company_id.partner_id.country_id.id
+        if "country_id" in fields_list and not defaults.get("country_id"):
+            defaults["country_id"] = self.env.company.partner_id.country_id.id
         return defaults
 
     @api.onchange("country_id")

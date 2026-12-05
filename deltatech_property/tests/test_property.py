@@ -30,3 +30,11 @@ class TestProperty(TransactionCase):
         self.assertEqual(land.total_price, 100)
         land.surface = 2
         self.assertEqual(land.total_price, 40)
+
+    def test_default_country_keeps_context_value(self):
+        company_country = self.env.company.partner_id.country_id
+        land = self.env["property.land"].create({"name": "Test"})
+        self.assertEqual(land.country_id, company_country)
+        other = self.env["res.country"].search([("id", "!=", company_country.id)], limit=1)
+        land = self.env["property.land"].with_context(default_country_id=other.id).create({"name": "Test"})
+        self.assertEqual(land.country_id, other)

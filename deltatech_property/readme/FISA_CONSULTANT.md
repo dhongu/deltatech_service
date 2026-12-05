@@ -84,7 +84,8 @@ direct din câmpul respectiv, tastând numele și alegând *Creează*.
 proprietarul, responsabilul și numărul de inventar, adresa și coordonatele (latitudine, longitudine). În
 tabul **General**: **Tip amplasament** (Intravilan / Extravilan), **Tarla**, **Parcela cadastrală**, **Sector
 cadastral**, **Nr. bloc fizic**, **Carte funciară** și **Tip proprietate** (Patrimoniu, Închiriat, Comodat,
-Concesiune).
+Concesiune). În tabul **Organizație** se trec **Clasa** și **Codul de clasificare** ale terenului (câmpuri text
+libere, fără nomenclator și fără efect în alte module).
 
 Butonul **Locație** din colțul formularului deschide Google Maps într-o filă nouă, la coordonatele
 introduse.
@@ -119,8 +120,10 @@ terenului; suprafața terenului se trece în tabul *Suprafețe*.
 adresă, coordonate) se completează ca la teren. Responsabilul clădirii se alege în tabul **General**. În tabul **General** alegeți **Terenul**, apoi
 **Destinația clădirii** (nivelul principal) și **Destinația clădirii pentru** (subdestinația): lista a doua
 arată doar subdestinațiile destinației alese. Tot aici se trec data PIF (punerii în funcțiune), locurile de
-parcare, ocupanții, data ocupării și valorile informative (chiria de piață, reevaluarea, media lunară a
-utilităților).
+parcare, ocupanții, data ocupării, bifa **Finalizată** (clădire terminată), **Mobilier la ocupare**
+(Complet / Parțial / Fără), **Tipul proprietății** (aceleași valori ca la teren: Patrimoniu, Închiriat,
+Comodat, Concesiune) și valorile informative (chiria de piață, reevaluarea, media lunară a utilităților).
+Tabul **Organizație** al clădirii are aceleași câmpuri ca la teren: **Clasă** și **Cod de clasificare**.
 
 ![Formularul clădirii Clădire birouri Fabricii 12, tabul General: Teren Str. Fabricii 12, Destinația clădirii 10 - Birouri și Destinația clădirii pentru 1001 - Sediu administrativ evidențiate, alături de Data PIF, locuri de parcare, ocupanți și valorile de piață și de reevaluare](../static/description/04_cladire_general.png)
 
