@@ -102,7 +102,11 @@ class PropertyProperty(models.AbstractModel):
 
     def _compute_attached_docs(self):
         for record in self:
-            domain = [("res_model", "=", self._name), ("res_id", "=", record.id)]
+            # in a new form the record has a NewId: no attachments yet
+            if not record._origin.id:
+                record.doc_count = 0
+                continue
+            domain = [("res_model", "=", self._name), ("res_id", "=", record._origin.id)]
             record.doc_count = self.env["ir.attachment"].search_count(domain)
 
     def _compute_total_price(self):
