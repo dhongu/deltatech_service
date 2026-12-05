@@ -5,7 +5,7 @@ from datetime import timedelta
 
 from dateutil.relativedelta import relativedelta
 
-from odoo import api, fields, models
+from odoo import fields, models
 
 
 class ServiceCycle(models.Model):
@@ -20,7 +20,6 @@ class ServiceCycle(models.Model):
         help="Unit of Measure for Cycle.",
     )
 
-    @api.model
     def get_cycle(self):
         self.ensure_one()
         if self.unit == "day":
