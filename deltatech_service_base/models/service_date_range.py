@@ -11,7 +11,7 @@ class ServiceDateRange(models.Model):
     _name = "service.date.range"
     _description = "Date Range"
 
-    name = fields.Char(string="Data Range", translate=True)
+    name = fields.Char(string="Date Range", translate=True)
     date_start = fields.Date(string="Start date", required=True)
     date_end = fields.Date(string="End date", required=True)
     active = fields.Boolean(
@@ -30,7 +30,8 @@ class ServiceDateRange(models.Model):
         for _i in range(12):
             date_end = date_start + relativedelta(months=1, days=-1)
             name = date_start.strftime("%Y/%m")
-            if not self.search([("name", "=", name)]):
+            # an archived range is kept archived, not created again
+            if not self.with_context(active_test=False).search([("name", "=", name)]):
                 self.create(
                     {
                         "name": name,
