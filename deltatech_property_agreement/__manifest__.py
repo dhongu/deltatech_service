@@ -5,7 +5,7 @@
 {
     "name": "Property Agreement",
     "summary": "Manage property agreements",
-    "version": "19.0.1.0.2",
+    "version": "20.0.1.0.2",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Property",
@@ -16,7 +16,9 @@
         "deltatech_service_equipment_base",
     ],
     "license": "OPL-1",
-    "data": ["views/property_building_view.xml", "security/ir.model.access.csv"],
+    "data": [
+        "views/property_building_view.xml",
+    ],
     "images": ["static/description/main_screenshot.png"],
     "development_status": "Production/Stable",
     "maintainers": ["dhongu"],

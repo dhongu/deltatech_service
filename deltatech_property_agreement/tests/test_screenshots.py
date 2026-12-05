@@ -55,12 +55,15 @@ class TestPropertyAgreementScreenshots(AccountTestInvoicingCommon, ScreenshotCas
 
         Partner = env["res.partner"]
         ro = env.ref("base.ro").id
-        owner = Partner.create({"name": "Imobiliara Centru SA", "is_company": True, "city": "Brașov", "country_id": ro})
+        # în 20.0 is_company e calculat (entitate comercială + CUI): firmele primesc un CUI valid
+        owner = Partner.create(
+            {"name": "Imobiliara Centru SA", "vat": "RO14399840", "city": "Brașov", "country_id": ro}
+        )
         cls.tenant = Partner.create(
-            {"name": "Clinica Medica Plus SRL", "is_company": True, "city": "Brașov", "country_id": ro}
+            {"name": "Clinica Medica Plus SRL", "vat": "RO18547290", "city": "Brașov", "country_id": ro}
         )
         other_tenant = Partner.create(
-            {"name": "Birou Notarial Ionescu", "is_company": True, "city": "Brașov", "country_id": ro}
+            {"name": "Birou Notarial Ionescu", "vat": "RO11123319", "city": "Brașov", "country_id": ro}
         )
 
         journal = env["account.journal"].search([("type", "=", "sale"), ("company_id", "=", company.id)], limit=1)
