@@ -1,0 +1,11 @@
+{
+  "title": "Property Agreement",
+  "summary": "Tenants, agreements and meters on buildings",
+  "icon": "file",
+  "features": [
+    "Tenant & agreement on each building",
+    "Agreement picked from service contracts",
+    "Meters button on the building form"
+  ],
+  "lang": "en"
+}

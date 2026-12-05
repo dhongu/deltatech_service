@@ -1,0 +1,1808 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* deltatech_property
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 10.0e\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2017-11-06 17:43+0000\n"
+"PO-Revision-Date: 2017-11-06 17:43+0000\n"
+"Last-Translator: <>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "<span string=\"-\" class=\"oe_inline\"/>"
+msgstr "<span string=\"-\" class=\"oe_inline\"/>"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "<span>/ m²</span>"
+msgstr "<span>/ m²</span>"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_form
+msgid "<span>m</span>"
+msgstr "<span>m</span>"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_form
+msgid "<span>m²</span>"
+msgstr "<span>m²</span>"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__access
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__access
+msgid "Access ways"
+msgstr "Căi de acces"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "Acquisition"
+msgstr "Achiziție"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__date_acquisition
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__date_acquisition
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__date_acquisition
+msgid "Acquisition Date"
+msgstr "Dată achiziție"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__doc_acquisition
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__doc_acquisition
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__doc_acquisition
+msgid "Acquisition Document"
+msgstr "Document achiziție"
+
+#. module: deltatech_property
+#: model:ir.actions.act_window,name:deltatech_property.action_property_acquisition
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__acquisition_mode_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__acquisition_mode_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__acquisition_mode_id
+#: model:ir.ui.menu,name:deltatech_property.menu_property_acquisition
+msgid "Acquisition Mode"
+msgstr "Mod achiziție"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__message_needaction
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__message_needaction
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__message_needaction
+msgid "Action Needed"
+msgstr "Intervenție necesară"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__active
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__active
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__active
+msgid "Active"
+msgstr "Activ"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__activity_ids
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__activity_ids
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__activity_ids
+msgid "Activities"
+msgstr "Activități"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__activity_exception_decoration
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__activity_exception_decoration
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "Stil de evidențiere a excepției activității"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__activity_state
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__activity_state
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__activity_state
+msgid "Activity State"
+msgstr "Stare activitate"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__activity_type_icon
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__activity_type_icon
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "Pictograma tipului de activitate"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "Address"
+msgstr "Adresă"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_res_partner__type
+#: model:ir.model.fields,field_description:deltatech_property.field_res_users__type
+msgid "Address Type"
+msgstr "Tipul adresei"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_features__categ__a
+msgid "Air conditioning equipment"
+msgstr "Echipament aer condiționat"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__archive
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__archive
+msgid "Archive"
+msgstr "Arhivă"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "Archived"
+msgstr "Arhivat"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_disinsection
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__surface_disinsection
+msgid "Area of disinsection"
+msgstr "Suprafața de dezinsecție"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__asset_number
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__asset_number
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__asset_number
+msgid "Asset Number"
+msgstr "Număr de inventar"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__assign_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__assign_date
+msgid "Assigned Date"
+msgstr "Dată alocare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__message_attachment_count
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__message_attachment_count
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__message_attachment_count
+msgid "Attachment Count"
+msgstr "Număr atașamente"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__balcony
+msgid "Balcony"
+msgstr "Balcon"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__base_equipment_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__base_equipment_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__base_equipment_id
+msgid "Base Equipment"
+msgstr "Echipament de bază"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__bedroom
+msgid "Bedroom"
+msgstr "Dormitor"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_property_building
+#: model:ir.model.fields,field_description:deltatech_property.field_building_history__building_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_features__building_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__building_id
+#: model:ir.model.fields.selection,name:deltatech_property.selection__res_partner__type__building
+msgid "Building"
+msgstr "Clădire"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_building_history
+msgid "Building History"
+msgstr "Istoric clădire"
+
+#. module: deltatech_property
+#: model:ir.actions.act_window,name:deltatech_property.action_property_building_purpose
+#: model:ir.ui.menu,name:deltatech_property.menu_property_building_purpose
+msgid "Building Purpose"
+msgstr "Destinația clădirii"
+
+#. module: deltatech_property
+#: model:ir.actions.act_window,name:deltatech_property.action_property_building
+#: model:ir.ui.menu,name:deltatech_property.menu_property_building
+msgid "Buildings"
+msgstr "Clădiri"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__floor_type__c
+msgid "Carpet"
+msgstr "Covor, mochetă"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__carte
+msgid "Carte funciară"
+msgstr "Carte funciară"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room_usage__categ
+msgid "Categ"
+msgstr "Categ"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_acquisition__categ
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__categ_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_categ__categ
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_purpose__categ
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__categ_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land_categ__categ
+#: model:ir.model.fields,field_description:deltatech_property.field_property_nomenclature__categ
+#: model:ir.model.fields,field_description:deltatech_property.field_property_region__categ
+msgid "Category"
+msgstr "Categorie"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__city
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__city
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__city
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "City"
+msgstr "Localitate"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__class_number
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__class_number
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__class_number
+msgid "Class"
+msgstr "Clasă"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__class_code
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__class_code
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__class_code
+msgid "Classification code"
+msgstr "Cod de clasificare"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__cloakroom
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__cloakroom
+msgid "Cloakroom"
+msgstr "Vestiar"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__cod
+msgid "Cod"
+msgstr "Cod"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__color
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__color
+msgid "Color Index"
+msgstr "Index Culori"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__data_pif
+msgid "Commissioning Date"
+msgstr "Data PIF"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_common
+msgid "Common surface"
+msgstr "Suprafață comună"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__company_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__company_id
+msgid "Company"
+msgstr "Companie"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__estimated_next_failure
+#: model:ir.model.fields,help:deltatech_property.field_property_land__estimated_next_failure
+msgid "Computed as Latest Failure Date + MTBF"
+msgstr "Calculat ca data ultimei defecțiuni + MTBF"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__type_prop__concession
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_land__type_prop__concession
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_property__type_prop__concession
+msgid "Concession"
+msgstr "Concesiune"
+
+#. module: deltatech_property
+#: model:ir.ui.menu,name:base.menu_property_config
+msgid "Configurations"
+msgstr "Configurări"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_res_partner
+msgid "Contact"
+msgstr "Contact"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "Coord"
+msgstr "Coordonate"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__cost
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__cost
+msgid "Cost"
+msgstr "Cost"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__country_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__country_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__country_id
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "Country"
+msgstr "Țară"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_building_history__create_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_acquisition__create_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__create_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_categ__create_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_purpose__create_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_features__create_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__create_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land_categ__create_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_region__create_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__create_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room_usage__create_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_room_usage__create_uid
+msgid "Created by"
+msgstr "Creat de"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_building_history__create_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_acquisition__create_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__create_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_categ__create_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_purpose__create_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_features__create_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__create_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land_categ__create_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_region__create_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__create_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room_usage__create_date
+#: model:ir.model.fields,field_description:deltatech_property.field_room_usage__create_date
+msgid "Created on"
+msgstr "Creat la"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__currency_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__currency_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__currency_id
+msgid "Currency"
+msgstr "Monedă"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__maintenance_open_count
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__maintenance_open_count
+msgid "Current Maintenance"
+msgstr "Întreținere curentă"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__occupied_date
+msgid "Date Occupied"
+msgstr "Data ocupării"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_features__categ__d
+msgid "Deflector"
+msgstr "Deflector"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_form
+msgid "Dimension"
+msgstr "Dimensiuni"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_building_history__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_acquisition__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_categ__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_purpose__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_features__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land_categ__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_nomenclature__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_region__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room_usage__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_res_partner__display_name
+#: model:ir.model.fields,field_description:deltatech_property.field_room_usage__display_name
+msgid "Display Name"
+msgstr "Nume afișat"
+
+#. module: deltatech_property
+#. odoo-python
+#: code:addons/deltatech_property/models/property_abstract.py:0
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "Documents"
+msgstr "Documente"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__effective_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__effective_date
+msgid "Effective Date"
+msgstr "Dată efectivă"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__category_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__category_id
+msgid "Equipment Category"
+msgstr "Categorie echipament"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__name
+msgid "Equipment Name"
+msgstr "Nume echipament"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__estimated_next_failure
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__estimated_next_failure
+msgid "Estimated time before next failure (in days)"
+msgstr "Timp estimat până la următoarea defecțiune (în zile)"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__expected_mtbf
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__expected_mtbf
+msgid "Expected MTBF"
+msgstr "MTBF estimat"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__expected_mtbf
+#: model:ir.model.fields,help:deltatech_property.field_property_land__expected_mtbf
+msgid "Expected Mean Time Between Failure"
+msgstr "Timp mediu estimat între defecțiuni"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_cleaned_ext
+msgid "External surface cleaned"
+msgstr "Suprafață exterioară curățată"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_features__categ__e
+msgid "Extinguishers"
+msgstr "Stingătoare"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_land__location_type__e
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_filter
+msgid "Extravilan"
+msgstr "Extravilan"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_property_features
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__features_ids
+#: model:ir.model.fields,field_description:deltatech_property.field_property_features__categ
+msgid "Features"
+msgstr "Dotări"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__finished
+msgid "Finished"
+msgstr "Finalizată"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_flameproof
+msgid "Flameproof surface"
+msgstr "Suprafață de ignifugat"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__floor_type
+msgid "Floor Type"
+msgstr "Tip pardoseală"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__message_follower_ids
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__message_follower_ids
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__message_follower_ids
+msgid "Followers"
+msgstr "Persoane interesate"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__message_partner_ids
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__message_partner_ids
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "Urmăritori (Parteneri)"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__activity_type_icon
+#: model:ir.model.fields,help:deltatech_property.field_property_land__activity_type_icon
+#: model:ir.model.fields,help:deltatech_property.field_property_property__activity_type_icon
+msgid "Font awesome icon e.g. fa-tasks"
+msgstr "Pictogramă Font Awesome, de exemplu fa-tasks"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_building_history__from_date
+msgid "From date"
+msgstr "De la data"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__furniture_at_occupation__full
+msgid "Full"
+msgstr "Complet"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__furniture_at_occupation
+msgid "Furniture At Occupation"
+msgstr "Mobilier la ocupare"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__garage
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__garage
+msgid "Garage"
+msgstr "Garaj"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_form
+msgid "General"
+msgstr "General"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_features__categ__g
+msgid "Grounding socket "
+msgstr "Priză de împământare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__has_message
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__has_message
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__has_message
+msgid "Has Message"
+msgstr "Are mesaj"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__height
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_form
+msgid "Height"
+msgstr "Înălțime"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__history_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+msgid "History"
+msgstr "Istoric"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_features__categ__h
+msgid "Hydrants"
+msgstr "Hidranți"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_building_history__id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_acquisition__id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_categ__id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_purpose__id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_features__id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land_categ__id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_nomenclature__id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_region__id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room_usage__id
+#: model:ir.model.fields,field_description:deltatech_property.field_res_partner__id
+#: model:ir.model.fields,field_description:deltatech_property.field_room_usage__id
+msgid "ID"
+msgstr "ID"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__it_endowments
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__it_endowments
+msgid "IT endowments (Ranks, Hall Servers)"
+msgstr "Dotări IT (rack-uri, sala serverelor)"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__activity_exception_icon
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__activity_exception_icon
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__activity_exception_icon
+msgid "Icon"
+msgstr "Pictogramă"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__activity_exception_icon
+#: model:ir.model.fields,help:deltatech_property.field_property_land__activity_exception_icon
+#: model:ir.model.fields,help:deltatech_property.field_property_property__activity_exception_icon
+msgid "Icon to indicate an exception activity."
+msgstr "Pictograma pentru a indica o activitate de excepție."
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_form
+msgid "Identification"
+msgstr "Identificare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__message_needaction
+#: model:ir.model.fields,help:deltatech_property.field_property_land__message_needaction
+#: model:ir.model.fields,help:deltatech_property.field_property_property__message_needaction
+msgid "If checked, new messages require your attention."
+msgstr "Dacă este bifată, mesajele noi necesită atenția dvs."
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__message_has_error
+#: model:ir.model.fields,help:deltatech_property.field_property_land__message_has_error
+#: model:ir.model.fields,help:deltatech_property.field_property_property__message_has_error
+msgid "If checked, some messages have a delivery error."
+msgstr "Dacă opțiunea este bifată, unele mesaje nu au putut fi livrate."
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__image
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__image
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__image
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_kanban
+msgid "Image"
+msgstr "Imagine"
+
+#. module: deltatech_property
+#: model:ir.ui.menu,name:base.menu_property_info
+msgid "Information"
+msgstr "Informații"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__maintenance_team_type__internal
+msgid "Internal"
+msgstr "Intern"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_land__location_type__i
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_filter
+msgid "Intravilan"
+msgstr "Intravilan"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__message_is_follower
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__message_is_follower
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__message_is_follower
+msgid "Is Follower"
+msgstr "Este urmăritor"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__kitchen
+msgid "Kitchen"
+msgstr "Bucătărie"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__kitchens
+msgid "Kitchens"
+msgstr "Oficii + bucătării"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__laboratory
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__laboratory
+msgid "Laboratory"
+msgstr "Laborator (atelier)"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_property_land
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__land_id
+#: model:ir.model.fields.selection,name:deltatech_property.selection__res_partner__type__land
+msgid "Land"
+msgstr "Teren"
+
+#. module: deltatech_property
+#: model:ir.actions.act_window,name:deltatech_property.action_property_land
+#: model:ir.ui.menu,name:deltatech_property.menu_property_land
+msgid "Lands"
+msgstr "Terenuri"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__last_maintenance
+msgid "Last Maintenance"
+msgstr "Ultima mentenanță"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_building_history__write_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_acquisition__write_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__write_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_categ__write_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_purpose__write_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_features__write_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__write_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land_categ__write_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_region__write_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__write_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room_usage__write_uid
+#: model:ir.model.fields,field_description:deltatech_property.field_room_usage__write_uid
+msgid "Last Updated by"
+msgstr "Ultima actualizare făcută de"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_building_history__write_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_acquisition__write_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__write_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_categ__write_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_purpose__write_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_features__write_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__write_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land_categ__write_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_region__write_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__write_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room_usage__write_date
+#: model:ir.model.fields,field_description:deltatech_property.field_room_usage__write_date
+msgid "Last Updated on"
+msgstr "Ultima actualizare pe"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__latest_failure_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__latest_failure_date
+msgid "Latest Failure Date"
+msgstr "Data ultimei defecțiuni"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__latitude
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__latitude
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__latitude
+msgid "Latitude"
+msgstr "Latitudine"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__level
+msgid "Level"
+msgstr "Nivel"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_features__categ__l
+msgid "Lightning discharger"
+msgstr "Paratrăsnet"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__floor_type__l
+msgid "Linoleum"
+msgstr "Gresie, linoleu"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__living
+msgid "Living Room"
+msgstr "Sufragerie"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__type_prop__loan
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_land__type_prop__loan
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_property__type_prop__loan
+msgid "Loan"
+msgstr "Comodat"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__lobby
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__lobby
+msgid "Lobby"
+msgstr "Hol"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "Location"
+msgstr "Locație"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__location_type
+msgid "Location Type"
+msgstr "Tip amplasament"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__log_warehouse
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__log_warehouse
+msgid "Logistics warehouse"
+msgstr "Depozit logistic"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__longitude
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__longitude
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__longitude
+msgid "Longitude"
+msgstr "Longitudine"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__level__m
+msgid "M"
+msgstr "M"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__mtbf
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__mtbf
+msgid "MTBF"
+msgstr "Timp mediu între defecțiuni"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__mttr
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__mttr
+msgid "MTTR"
+msgstr "Timp mediu de reparare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__maintenance_ids
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__maintenance_ids
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+msgid "Maintenance"
+msgstr "Întreținere"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__maintenance_count
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__maintenance_count
+msgid "Maintenance Count"
+msgstr "Întrețineri"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__maintenance_team_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__maintenance_team_id
+msgid "Maintenance Team"
+msgstr "Echipă de mentenanță"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__maintenance_team_type
+msgid "Maintenance Team Type"
+msgstr "Tip echipă de mentenanță"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__market_rent_value
+msgid "Market Rent Value"
+msgstr "Valoarea chiriei de piață"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__martket_similar_value
+msgid "Market value for similar property"
+msgstr "Valoarea de piață a unei proprietăți similare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__mtbf
+#: model:ir.model.fields,help:deltatech_property.field_property_land__mtbf
+msgid ""
+"Mean Time Between Failure, computed based on done corrective maintenances."
+msgstr ""
+"Timp mediu între defecțiuni, calculat pe baza lucrărilor de mentenanță "
+"corectivă finalizate."
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__mttr
+#: model:ir.model.fields,help:deltatech_property.field_property_land__mttr
+msgid "Mean Time To Repair"
+msgstr "Timp mediu de reparare"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_features__categ__m
+msgid "Medical kits"
+msgstr "Truse medicale"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__meeting
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__meeting
+msgid "Meeting room"
+msgstr "Sală ședință"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__message_has_error
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__message_has_error
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__message_has_error
+msgid "Message Delivery error"
+msgstr "Eroare la livrarea mesajului"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__message_ids
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__message_ids
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__message_ids
+msgid "Messages"
+msgstr "Mesaje"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__technical_condition__0
+msgid "Missing"
+msgstr "Lipsă"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__model
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__model
+msgid "Model"
+msgstr "Model"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__monthly_average_summer
+msgid "Monthly utilities average - summer"
+msgstr "Media lunară a utilităților - vară"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__monthly_average_winter
+msgid "Monthly utilities average - winter"
+msgstr "Media lunară a utilităților - iarnă"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__my_activity_date_deadline
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__my_activity_date_deadline
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "Data limită a activității mele"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_acquisition__name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_categ__name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_purpose__name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land_categ__name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_nomenclature__name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_region__name
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room_usage__name
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "Name"
+msgstr "Nume"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__activity_date_deadline
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__activity_date_deadline
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "Data limită pentru următoarea activitate"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__activity_summary
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__activity_summary
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__activity_summary
+msgid "Next Activity Summary"
+msgstr "Sumarul următoarei activități"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__activity_type_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__activity_type_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__activity_type_id
+msgid "Next Activity Type"
+msgstr "Tipul următoarei activități"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_property_nomenclature
+msgid "Nomenclature"
+msgstr "Nomencator"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__furniture_at_occupation__none
+msgid "None"
+msgstr "Fără"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_building_history__note
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__note
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__note
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "Note"
+msgstr "Notă"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__bloc_fizic
+msgid "Nr bloc fizic"
+msgstr "Nr. bloc fizic"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_features__number
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__name
+msgid "Number"
+msgstr "Număr"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__message_needaction_counter
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__message_needaction_counter
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__message_needaction_counter
+msgid "Number of Actions"
+msgstr "Număr de acțiuni"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__doc_count
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__doc_count
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__doc_count
+msgid "Number of documents"
+msgstr "Număr de documente"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__message_has_error_counter
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__message_has_error_counter
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__message_has_error_counter
+msgid "Number of errors"
+msgstr "Numărul de erori"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__message_needaction_counter
+#: model:ir.model.fields,help:deltatech_property.field_property_land__message_needaction_counter
+#: model:ir.model.fields,help:deltatech_property.field_property_property__message_needaction_counter
+msgid "Number of messages requiring action"
+msgstr "Număr de mesaje care necesită acțiune"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__message_has_error_counter
+#: model:ir.model.fields,help:deltatech_property.field_property_land__message_has_error_counter
+#: model:ir.model.fields,help:deltatech_property.field_property_property__message_has_error_counter
+msgid "Number of messages with delivery error"
+msgstr "Numărul de mesaje care nu au putut fi livrate"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_features__observation
+msgid "Observation"
+msgstr "Observație"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__occupants
+msgid "Occupants"
+msgstr "Ocupanți"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__office
+msgid "Office"
+msgstr "Birou"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "Organization"
+msgstr "Organizație"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__owner_user_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__owner_user_id
+msgid "Owner"
+msgstr "Proprietar"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__level__p
+msgid "P"
+msgstr "P"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__parcela
+msgid "Parcela cadastrală"
+msgstr "Parcela cadastrală"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_acquisition__parent_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_categ__parent_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_purpose__parent_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land_categ__parent_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_nomenclature__parent_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_region__parent_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room_usage__parent_id
+msgid "Parent"
+msgstr "Părinte"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__parking_space
+msgid "Parking Space"
+msgstr "Locuri de parcare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__parking_space
+msgid "Parking Space Available"
+msgstr "Locuri de parcare disponibile"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__owner_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__owner_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__owner_id
+msgid "Partner Owner"
+msgstr "Proprietar"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__type_prop__patrimony
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_land__type_prop__patrimony
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_property__type_prop__patrimony
+msgid "Patrimony"
+msgstr "Patrimoniu"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__perimeter
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_form
+msgid "Perimeter"
+msgstr "Perimetru"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__price
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__price
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__price
+msgid "Price"
+msgstr "Preț"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__equipment_properties
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__equipment_properties
+msgid "Properties"
+msgstr "Proprietăți"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_property_property
+#: model:ir.ui.menu,name:base.menu_property_app
+#: model:ir.ui.menu,name:base.menu_property
+msgid "Property"
+msgstr "Proprietate"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_property_acquisition
+msgid "Property Acquisition"
+msgstr "Achiziție proprietate"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_property_building_categ
+msgid "Property Building Category"
+msgstr "Categorie clădire"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_property_land_categ
+msgid "Property Land Category"
+msgstr "Categorie teren"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_property_region
+msgid "Property Region"
+msgstr "Regiune"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_property_room_usage
+msgid "Property Room Usage"
+msgstr "Utilizare încăpere"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__type_prop
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__type_prop
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__type_prop
+msgid "Property Type"
+msgstr "Tip proprietate"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__property_value_at_purchase
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__property_value_at_purchase
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__property_value_at_purchase
+msgid "Property Value At Purchase"
+msgstr "Valoarea la achiziție"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_property_building_purpose
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__purpose_parent_id
+msgid "Purpose building"
+msgstr "Destinația clădirii"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__purpose_id
+msgid "Purpose building for"
+msgstr "Destinația clădirii pentru"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__reevaluation_date
+msgid "Reevaluation Date"
+msgstr "Data reevaluării"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__reevaluation_value
+msgid "Reevaluation Value"
+msgstr "Valoarea reevaluată"
+
+#. module: deltatech_property
+#: model:ir.actions.act_window,name:deltatech_property.action_property_region
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__region_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__region_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__region_id
+#: model:ir.ui.menu,name:deltatech_property.menu_property_region
+msgid "Region"
+msgstr "Regiune"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__type_prop__rent
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_land__type_prop__rent
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_property__type_prop__rent
+msgid "Rent"
+msgstr "Închiriat"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__rented_room
+msgid "Rented Room"
+msgstr "Încăpere închiriată"
+
+#. module: deltatech_property
+#: model:ir.ui.menu,name:base.menu_property_reports
+msgid "Reports"
+msgstr "Rapoarte"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__responsible_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__responsible_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__responsible_id
+msgid "Responsible"
+msgstr "Responsabil"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__activity_user_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__activity_user_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__activity_user_id
+msgid "Responsible User"
+msgstr "Utilizator responsabil"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__roof_structure
+msgid "Roof Structure"
+msgstr "Structură acoperiș"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_property_room
+msgid "Room"
+msgstr "Încăpere"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_form
+msgid "Room Number"
+msgstr "Număr încăpere"
+
+#. module: deltatech_property
+#: model:ir.actions.act_window,name:deltatech_property.action_property_room_usage
+#: model:ir.ui.menu,name:deltatech_property.menu_property_room_usage
+msgid "Room Usage"
+msgstr "Utilizare încăpere"
+
+#. module: deltatech_property
+#: model:ir.model,name:deltatech_property.model_room_usage
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__usage
+msgid "Room usage"
+msgstr "Utilizare încăpere"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__usage_id
+msgid "Room usage type"
+msgstr "Tip utilizare încăpere"
+
+#. module: deltatech_property
+#: model:ir.actions.act_window,name:deltatech_property.action_property_room
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__room_ids
+#: model:ir.ui.menu,name:deltatech_property.menu_property_room
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+msgid "Rooms"
+msgstr "Încăperi"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_acquisition__cod
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_categ__cod
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building_purpose__cod
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land_categ__cod
+#: model:ir.model.fields,field_description:deltatech_property.field_property_nomenclature__cod
+#: model:ir.model.fields,field_description:deltatech_property.field_property_region__cod
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room_usage__cod
+msgid "Row Code"
+msgstr "Cod rând"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__level__s
+msgid "S"
+msgstr "S"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__sanitary
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__sanitary
+msgid "Sanitary group"
+msgstr "Grup sanitar"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__scrap_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__scrap_date
+msgid "Scrap Date"
+msgstr "Data casării"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_filter
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_filter
+msgid "Search"
+msgstr "Caută"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__sector
+msgid "Sector cadastral"
+msgstr "Sector cadastral"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__furniture_at_occupation__semi
+msgid "Semi"
+msgstr "Parțial"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__serial_no
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__serial_no
+msgid "Serial Number"
+msgstr "Număr de serie"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_features__categ__s
+msgid "Signage"
+msgstr "Semnalistică"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__staircase
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__staircase
+msgid "Staircase"
+msgstr "Casa scării"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__state_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__state_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__state_id
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "State"
+msgstr "Județ"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__activity_state
+#: model:ir.model.fields,help:deltatech_property.field_property_land__activity_state
+#: model:ir.model.fields,help:deltatech_property.field_property_property__activity_state
+msgid ""
+"Status based on activities\n"
+"Overdue: Due date is already passed\n"
+"Today: Activity date is today\n"
+"Planned: Future activities."
+msgstr ""
+"Stare bazată pe activități\n"
+"Întârziată: termenul scadent a trecut deja\n"
+"Astăzi: data activității este astăzi\n"
+"Planificate: activități viitoare."
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__street
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__street
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__street
+msgid "Street"
+msgstr "Stradă"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "Street..."
+msgstr "Strada..."
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__street2
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__street2
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__street2
+msgid "Street2"
+msgstr "Strada 2"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+msgid "Structure"
+msgstr "Structură"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__surface
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__surface
+msgid "Surface"
+msgstr "Suprafața"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_form
+msgid "Surface Area"
+msgstr "Suprafață"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_it_endowments
+msgid "Surface IT endowments"
+msgstr "Suprafață dotări IT"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+msgid "Surface Total"
+msgstr "Suprafețe totale"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+msgid "Surface Useful"
+msgstr "Suprafețe utile"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_access
+msgid "Surface access"
+msgstr "Suprafață acces"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_archive
+msgid "Surface archive"
+msgstr "Suprafață arhive"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__surface
+msgid "Surface area"
+msgstr "Suprafața"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_bedroom
+msgid "Surface bedroom"
+msgstr "Suprafață dormitoare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_built
+msgid "Surface built"
+msgstr "Suprafață construită"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_cleaned_adm
+msgid "Surface cleaned administratively"
+msgstr "Suprafață curățată administrativ"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_cleaned_ind
+msgid "Surface cleaned industrial"
+msgstr "Suprafață curățată industrial"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_cleaning_carpet
+msgid "Surface cleaning Carpet"
+msgstr "Suprafață curățat mochetă, covoare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_cleaning_linoleum
+msgid "Surface cleaning Linoleum"
+msgstr "Suprafață curățat gresie-linoleu"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_cleaning_wood
+msgid "Surface cleaning Wood"
+msgstr "Suprafață curățat parchet"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_cleaning_doors
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__surface_cleaning_doors
+msgid "Surface cleaning doors"
+msgstr "Suprafață curățat uși"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__surface_cleaning_floor
+msgid "Surface cleaning floor"
+msgstr "Suprafață curățat podea"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_cleaning_windows
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__surface_cleaning_windows
+msgid "Surface cleaning window"
+msgstr "Suprafață curățat geamuri"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_cloakroom
+msgid "Surface cloakroom"
+msgstr "Suprafață vestiare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_derating_ext
+msgid "Surface derating external"
+msgstr "Suprafață externă deratizare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_derating_int
+msgid "Surface derating internal"
+msgstr "Suprafață internă deratizare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_garage
+msgid "Surface garage"
+msgstr "Suprafață garaje"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_kitchen
+msgid "Surface kitchen"
+msgstr "Suprafață bucătării"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_laboratory
+msgid "Surface laboratory"
+msgstr "Suprafață laboratoare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_living
+msgid "Surface living"
+msgstr "Suprafață sufragerii"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_lobby
+msgid "Surface lobby"
+msgstr "Suprafață holuri"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_log_warehouse
+msgid "Surface logistic warehouse"
+msgstr "Suprafață depozit logistic"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_meeting
+msgid "Surface meeting"
+msgstr "Suprafață săli de ședință"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_office
+msgid "Surface office"
+msgstr "Suprafață birouri"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_premises
+msgid "Surface premises"
+msgstr "Suprafață încaperi tehnice"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_sanitary
+msgid "Surface sanitary"
+msgstr "Suprafață grupuri sanitare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_staircase
+msgid "Surface staircase"
+msgstr "Suprafață scări"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_terraces
+msgid "Surface terraces"
+msgstr "Suprafață terase"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_unfolded
+msgid "Surface unfolded"
+msgstr "Suprafață desfășurată"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_warehouse
+msgid "Surface warehouse"
+msgstr "Suprafață magazii"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_form
+msgid "Surfaces"
+msgstr "Suprafețe"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__tarla
+msgid "Tarla"
+msgstr "Tarla"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__technical_condition
+msgid "Technical Condition"
+msgstr "Stare tehnică"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__premises
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__premises
+msgid "Technical premises (thermal, air conditioning, post-transformer)"
+msgstr "Încăperi tehnice (centrale termice, aer condiționat, post trafo)"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__technician_user_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__technician_user_id
+msgid "Technician"
+msgstr "Tehnician"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_building_history__tenant_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_room__tenant_id
+msgid "Tenant"
+msgstr "Chiriaș"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__surface_common
+msgid ""
+"The common area of the building ∑ Ssed + Shol + Scs + Sof + Sgrs + Sacc"
+msgstr "Suprafața comună a clădirii ∑ Ssed + Shol + Scs + Sof + Sgrs + Sacc"
+
+#. module: deltatech_property
+#. odoo-python
+#: code:addons/deltatech_property/models/property_room.py:0
+msgid ""
+"The floor cleaning area of room %(room)s cannot be greater than its surface "
+"area."
+msgstr ""
+"Suprafața de curățat a pardoselii camerei %(room)s nu poate fi mai mare "
+"decât suprafața camerei."
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_room__usage
+#: model:ir.model.fields,help:deltatech_property.field_property_room__usage_id
+msgid "The purpose of using the room"
+msgstr "Scopul în care se folosește încăperea"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__effective_date
+#: model:ir.model.fields,help:deltatech_property.field_property_land__effective_date
+msgid "This date will be used to compute the Mean Time Between Failure."
+msgstr ""
+"Această dată va fi folosită la calcularea timpului mediu între defecțiuni."
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__image
+#: model:ir.model.fields,help:deltatech_property.field_property_land__image
+#: model:ir.model.fields,help:deltatech_property.field_property_property__image
+msgid ""
+"This field holds the image used as image for the property, limited to "
+"1024x1024px."
+msgstr "Imaginea proprietății, limitată la 1024x1024 px."
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_building_history__to_date
+msgid "To date"
+msgstr "Până la data"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__total_price
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__total_price
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__total_price
+msgid "Total Price"
+msgstr "Preț total"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_cleaned_tot
+msgid "Total surface cleaned"
+msgstr "Suprafață totală curățat"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_derating
+msgid "Total surface derating"
+msgstr "Suprafață totală deratizat"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__activity_exception_decoration
+#: model:ir.model.fields,help:deltatech_property.field_property_land__activity_exception_decoration
+#: model:ir.model.fields,help:deltatech_property.field_property_property__activity_exception_decoration
+msgid "Type of the exception activity on record."
+msgstr "Tipul activității de excepție din înregistrare."
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__utr
+msgid "UTR"
+msgstr "UTR"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__technical_condition__1
+msgid "Unsatisfactory"
+msgstr "Nesatisfăcătoare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_room_usage__name
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_filter
+msgid "Usage"
+msgstr "Utilizare"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__surface_useful
+msgid "Useful surface"
+msgstr "Suprafață utilă"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__partner_id
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__partner_id
+msgid "Vendor"
+msgstr "Furnizor"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__partner_ref
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__partner_ref
+msgid "Vendor Reference"
+msgstr "Referință furnizor"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__verification_date
+msgid "Verification Date"
+msgstr "Data verificării"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__verification_note
+msgid "Verification Note"
+msgstr "Notă verificare"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__warehouse
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__warehouse
+msgid "Warehouse"
+msgstr "Magazie"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__warranty_date
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__warranty_date
+msgid "Warranty Expiration Date"
+msgstr "Data Expirării Garanției"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_features__categ__w
+msgid "Water dispensers"
+msgstr "Dozatoare apă"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__floor_type__w
+msgid "Wood"
+msgstr "Parchet"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "ZIP"
+msgstr "Cod poștal"
+
+#. module: deltatech_property
+#: model:ir.model.fields,field_description:deltatech_property.field_property_building__zip
+#: model:ir.model.fields,field_description:deltatech_property.field_property_land__zip
+#: model:ir.model.fields,field_description:deltatech_property.field_property_property__zip
+msgid "Zip"
+msgstr "Cod poștal"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "e.g. the land between the hills"
+msgstr "ex. terenul dintre dealuri"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__maintenance_team_type__external
+msgid "external"
+msgstr "Extern"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__technical_condition__3
+msgid "good"
+msgstr "Bună"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_kanban
+msgid "image"
+msgstr "imagine"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "latitude"
+msgstr "latitudine"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_form
+msgid "longitude"
+msgstr "longitudine"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__office
+msgid "office"
+msgstr "birou"
+
+#. module: deltatech_property
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_form
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_building_list
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_land_list
+#: model_terms:ir.ui.view,arch_db:deltatech_property.view_property_room_list
+msgid "surface"
+msgstr "suprafață"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__roof_structure__bituminous
+msgid "terrace structure, bituminous membrane cover"
+msgstr "structură tip terasă, învelitoare membrane bituminoase"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__technical_condition__5
+msgid "very good"
+msgstr "Foarte bună"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__roof_structure__tile
+msgid "wood roofing structure, tile roofing"
+msgstr "structură șarpantă lemn, învelitoare țiglă"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__roof_structure__asbestos
+msgid "wood structure, roofing asbestos cement"
+msgstr "structură șarpantă lemn, învelitoare plăci de azbociment"
+
+#. module: deltatech_property
+#: model:ir.model.fields.selection,name:deltatech_property.selection__property_building__roof_structure__metal
+msgid "wood structure, sheet metal cover"
+msgstr "structură șarpantă lemn, învelitoare tablă"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_building__surface_useful
+msgid "∑ Sbir + Scc +  Slb + Sit + Sgar + Smag + Slog + Sarh + Sves + Steh "
+msgstr "∑ Sbir + Scc +  Slb + Sit + Sgar + Smag + Slog + Sarh + Sves + Steh "
