@@ -12,7 +12,7 @@ Agreements**, with the tenant as **Partner**, as for any service agreement.
 Open the building in **Property → Information → Buildings**. In the **Identification** group, under
 *Partner Owner*, fill in **Tenant** and **Agreement**, then save.
 
-![Building form: Partner Owner Imobiliara Centru SA, the Tenant and Agreement fields highlighted, and the Meters button highlighted in the header](../static/description/en/02_cladire_chirias_contract.png)
+![Building form: Partner Owner Imobiliara Centru SA, the Tenant and Agreement fields highlighted, and the Meters smart button highlighted at the top right](../static/description/en/02_cladire_chirias_contract.png)
 
 ### 2. Pick the agreement
 
@@ -23,7 +23,7 @@ list is not filtered by tenant: check the partner shown next to the number befor
 
 ### 3. Open the meters
 
-The **Meters** button in the building header opens the service meter list. The list is not filtered by
+The **Meters** smart button at the top right of the building form opens the service meter list. The list is not filtered by
 building: it shows all meters, so narrow it down from the search, for example by *Equipment*.
 
 ![Meter list opened from the building: three meters of the Utilități category, each on its own equipment](../static/description/en/04_contoare.png)

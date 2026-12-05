@@ -120,6 +120,12 @@ Usage
 Changelog
 =========
 
+20.0.1.0.1 (2026-12-05)
+-----------------------
+
+- Migration to 20.0. No functional change; companies in the screenshot
+  test get a VAT (``is_company`` is computed in 20).
+
 19.0.1.0.1 (2026-12-04)
 -----------------------
 

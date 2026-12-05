@@ -1,6 +1,9 @@
 ## 20.0.1.0.7 (2026-12-05)
 
-- Migration to 20.0.
+- Migration to 20.0: the access rules move to `security/ir.access.csv`; `_check_inherits_access = False`
+  on lands and buildings, with explicit rows, so that followers keep the 19.0 rights (in 20 the
+  parent `maintenance.equipment` rights would make them read-only); `copy=True` on the `name` fields;
+  no attachment search with a NewId.
 - The total price is recomputed when the price or the surface changes (it stayed stale in the form until reload).
 - Consultant sheet: the *Documents* button, archiving and the kanban/pivot views described; field labels aligned with the UI.
 

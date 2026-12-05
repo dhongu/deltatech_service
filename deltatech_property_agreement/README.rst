@@ -60,8 +60,8 @@ Open the building in **Property → Information → Buildings**. In the
 **Agreement**, then save.
 
 |Building form: Partner Owner Imobiliara Centru SA, the Tenant and
-Agreement fields highlighted, and the Meters button highlighted in the
-header|
+Agreement fields highlighted, and the Meters smart button highlighted at
+the top right|
 
 2. Pick the agreement
 ~~~~~~~~~~~~~~~~~~~~~
@@ -76,20 +76,30 @@ Plus SRL and CTR-2026-021 for Birou Notarial Ionescu|
 3. Open the meters
 ~~~~~~~~~~~~~~~~~~
 
-The **Meters** button in the building header opens the service meter
-list. The list is not filtered by building: it shows all meters, so
-narrow it down from the search, for example by *Equipment*.
+The **Meters** smart button at the top right of the building form opens
+the service meter list. The list is not filtered by building: it shows
+all meters, so narrow it down from the search, for example by
+*Equipment*.
 
 |Meter list opened from the building: three meters of the Utilități
 category, each on its own equipment|
 
 .. |Service agreement CTR-2026-014 in progress, type Închiriere spații, monthly billing cycle; the Partner field with the tenant Clinica Medica Plus SRL is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property_agreement/static/description/en/01_contract_chirias.png
-.. |Building form: Partner Owner Imobiliara Centru SA, the Tenant and Agreement fields highlighted, and the Meters button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property_agreement/static/description/en/02_cladire_chirias_contract.png
+.. |Building form: Partner Owner Imobiliara Centru SA, the Tenant and Agreement fields highlighted, and the Meters smart button highlighted at the top right| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property_agreement/static/description/en/02_cladire_chirias_contract.png
 .. |Agreement drop-down on the building: CTR-2026-014 for Clinica Medica Plus SRL and CTR-2026-021 for Birou Notarial Ionescu| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property_agreement/static/description/en/03_alegere_contract.png
 .. |Meter list opened from the building: three meters of the Utilități category, each on its own equipment| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_property_agreement/static/description/en/04_contoare.png
 
 Changelog
 =========
+
+20.0.1.0.2 (2026-12-05)
+-----------------------
+
+- Migration to 20.0: the empty access file dropped (the building access
+  comes from ``deltatech_property``), *Meters* button icon ``oi_slack``,
+  companies in the screenshot test get a VAT.
+- Consultant sheet: the *Meters* button is a smart button, not a header
+  button.
 
 19.0.1.0.2 (2026-12-04)
 -----------------------

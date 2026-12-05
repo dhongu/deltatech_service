@@ -47,7 +47,7 @@ Modulul **nu folosește conturi contabile**.
 |---|---|---|
 | **Chiriaș** | fișa clădirii, grupul *Identificare* | partenerul care folosește clădirea; se alege de mână |
 | **Contract** | fișa clădirii, grupul *Identificare* | contractul de service (`deltatech_service_agreement`) aferent clădirii; se alege de mână |
-| Buton **Contoare** | antetul fișei clădirii | deschide lista contoarelor de service |
+| Buton **Contoare** | butoanele inteligente din dreapta sus a fișei clădirii | deschide lista contoarelor de service |
 
 Câmpul *Chiriaș* și câmpul *Contract* sunt independente: Odoo nu verifică faptul că partenerul contractului
 este chiriașul ales și nu filtrează contractele după chiriaș.
@@ -77,7 +77,7 @@ Clădirea se creează din *Proprietate → Informații → Clădiri*, ca în fi�
 *Proprietate → Informații → Clădiri* → deschideți clădirea. În grupul **Identificare**, sub *Proprietar*,
 completați **Chiriaș** și **Contract**, apoi salvați.
 
-![Fișa clădirii Clădire birouri Str. Lungă 12: în grupul Identificare, Proprietar Imobiliara Centru SA, câmpurile Chiriaș Clinica Medica Plus SRL și Contract CTR-2026-014 / 04.12.2026 evidențiate, iar în antet butonul Contoare evidențiat](../static/description/02_cladire_chirias_contract.png)
+![Fișa clădirii Clădire birouri Str. Lungă 12: în grupul Identificare, Proprietar Imobiliara Centru SA, câmpurile Chiriaș Clinica Medica Plus SRL și Contract CTR-2026-014 / 04.12.2026 evidențiate, iar în caseta de butoane inteligente din dreapta sus butonul Contoare evidențiat](../static/description/02_cladire_chirias_contract.png)
 
 Verificați că:
 1. **Chiriaș** este partenerul care folosește clădirea (aici Clinica Medica Plus SRL), diferit de
@@ -97,7 +97,7 @@ Notarial Ionescu). Verificați vizual partenerul afișat lângă numărul contra
 
 ### Pasul 3 — Contoarele
 
-Butonul **Contoare** din antetul clădirii deschide lista contoarelor de service (aceeași listă ca în
+Butonul inteligent **Contoare** din dreapta sus a fișei clădirii deschide lista contoarelor de service (aceeași listă ca în
 *Serviciu → Date de bază → Contor*), cu numele, echipamentul, categoria și valorile contorului.
 
 ![Lista Contor deschisă din clădire, cu calea Clădiri / Clădire birouri Str. Lungă 12 / Contor: trei contoare din categoria Utilități, Gaz parter, Energie electrică parter și Energie electrică etaj 1, fiecare pe echipamentul său, 1-3 / 3](../static/description/04_contoare.png)
