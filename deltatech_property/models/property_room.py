@@ -13,7 +13,7 @@ class PropertyRoom(models.Model):
     _name = "property.room"
     _description = "Room"
 
-    name = fields.Char(string="Number")
+    name = fields.Char(string="Number", copy=True)
     building_id = fields.Many2one("property.building", string="Building", required=True)
 
     level = fields.Selection(selection_level)
@@ -93,4 +93,4 @@ class RoomUsage(models.Model):
     _name = "room.usage"
     _description = "Room usage"
 
-    name = fields.Char(string="Usage")
+    name = fields.Char(string="Usage", copy=True)

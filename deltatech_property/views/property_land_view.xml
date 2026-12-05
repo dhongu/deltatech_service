@@ -70,14 +70,14 @@
                         <field name="image" widget='image' class="oe_avatar" options='{"preview_image": "image_128"}' />
                         <div class="oe_button_box" name="button_box">
 
-                            <button class="oe_stat_button" name="attachment_tree_view" type="object" icon="fa-files-o">
+                            <button class="oe_stat_button" name="attachment_tree_view" type="object" icon="content_copy">
                                 <field string="Documents" name="doc_count" widget="statinfo" />
                             </button>
                             <button
                             class="oe_stat_button"
                             name="show_map"
                             type="object"
-                            icon="fa-location-arrow"
+                            icon="near_me"
                             string="Location"
                         >
                             </button>

@@ -12,6 +12,11 @@ class PropertyProperty(models.AbstractModel):
     _inherits = {"maintenance.equipment": "base_equipment_id"}
 
     _inherit = ["mail.thread", "mail.activity.mixin"]
+    # Odoo 20: the full access of maintenance.equipment (not only its record rules, as in 19)
+    # would restrict land/building, and simple users only read equipment. The rights of land and
+    # building are declared in security/ir.access.csv (followers, equipment managers, company);
+    # the inherited equipment fields are still written through maintenance.equipment.
+    _check_inherits_access = False
 
     @api.model
     def _default_currency(self):

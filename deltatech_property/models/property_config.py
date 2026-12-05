@@ -15,7 +15,7 @@ class PropertyNomenclature(models.AbstractModel):
 
     display_name = fields.Char(string="Display Name", compute="_compute_display_name", store=True, index=True)
     cod = fields.Char(string="Row Code")
-    name = fields.Char()
+    name = fields.Char(copy=True)
     categ = fields.Char(string="Category")
     parent_id = fields.Char(string="Parent")
 

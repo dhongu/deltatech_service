@@ -89,12 +89,8 @@ class TestPropertyScreenshots(ScreenshotCase or HttpCase):
         usage_sanitary = Usage.create({"name": "Grup sanitar"})
 
         Partner = env["res.partner"]
-        softline = Partner.create(
-            {"name": "Softline Consulting SRL", "is_company": True, "city": "București", "country_id": ro.id}
-        )
-        atelier = Partner.create(
-            {"name": "Atelier Grafic SRL", "is_company": True, "city": "București", "country_id": ro.id}
-        )
+        softline = Partner.create({"name": "Softline Consulting SRL", "city": "București", "country_id": ro.id})
+        atelier = Partner.create({"name": "Atelier Grafic SRL", "city": "București", "country_id": ro.id})
         address = {
             "street": "Str. Fabricii nr. 12",
             "city": "București",
@@ -367,7 +363,10 @@ class TestPropertyScreenshots(ScreenshotCase or HttpCase):
                     "ro_RO": "Încăperile se trec direct pe clădire",
                     "en_US": "Rooms are listed right on the building",
                 },
-                "click": {"ro_RO": "a.nav-link:has-text('Încăperi')", "en_US": "a.nav-link:has-text('Rooms')"},
+                "click": {
+                    "ro_RO": "button.nav-link:has-text('Încăperi')",
+                    "en_US": "button.nav-link:has-text('Rooms')",
+                },
                 "hold": 2200,
             },
             {
@@ -376,7 +375,10 @@ class TestPropertyScreenshots(ScreenshotCase or HttpCase):
                     "ro_RO": "Fiecare încăpere își calculează suprafața de dezinsecție",
                     "en_US": "Each room computes its disinsection area",
                 },
-                "click": {"ro_RO": "a.nav-link:has-text('Suprafețe')", "en_US": "a.nav-link:has-text('Surfaces')"},
+                "click": {
+                    "ro_RO": "button.nav-link:has-text('Suprafețe')",
+                    "en_US": "button.nav-link:has-text('Surfaces')",
+                },
                 "hold": 2500,
             },
             {"caption": "", "hide_cursor": True, "hold": 600},
