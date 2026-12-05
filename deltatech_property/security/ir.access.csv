@@ -1,0 +1,23 @@
+id,name,model_id,group_id/id,operation,domain
+access_property_land,Land: users access the lands they follow,property.land,base.group_user,crud,"[('base_equipment_id.message_partner_ids', 'in', [user.partner_id.id])]"
+property_land_manager_rule,Land: equipment managers access all lands,property.land,maintenance.group_equipment_manager,crud,
+property_land_company_rule,Land multi-company,property.land,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_property_building,Building: users access the buildings they follow,property.building,base.group_user,crud,"[('base_equipment_id.message_partner_ids', 'in', [user.partner_id.id])]"
+property_building_manager_rule,Building: equipment managers access all buildings,property.building,maintenance.group_equipment_manager,crud,
+property_building_company_rule,Building multi-company,property.building,,crud,"[('company_id', 'in', company_ids + [False])]"
+property_room_user_rule,Property Room: users access the buildings they follow,property.room,base.group_user,crud,"[('building_id.base_equipment_id.message_partner_ids', 'in', [user.partner_id.id])]"
+property_room_manager_rule,Property Room: equipment managers access all buildings,property.room,maintenance.group_equipment_manager,crud,
+property_room_company_rule,Property Room multi-company,property.room,,crud,"[('building_id.company_id', 'in', company_ids + [False])]"
+property_features_user_rule,Property Features: users access the buildings they follow,property.features,base.group_user,crud,"[('building_id.base_equipment_id.message_partner_ids', 'in', [user.partner_id.id])]"
+property_features_manager_rule,Property Features: equipment managers access all buildings,property.features,maintenance.group_equipment_manager,crud,
+property_features_company_rule,Property Features multi-company,property.features,,crud,"[('building_id.company_id', 'in', company_ids + [False])]"
+building_history_user_rule,Building History: users access the buildings they follow,building.history,base.group_user,crud,"[('building_id.base_equipment_id.message_partner_ids', 'in', [user.partner_id.id])]"
+building_history_manager_rule,Building History: equipment managers access all buildings,building.history,maintenance.group_equipment_manager,crud,
+building_history_company_rule,Building History multi-company,building.history,,crud,"[('building_id.company_id', 'in', company_ids + [False])]"
+access_property_acquisition,access_property_acquisition,property.acquisition,base.group_user,crud,
+access_property_land_categ,access_property_land_categ,property.land.categ,base.group_user,crud,
+access_property_building_categ,access_property_building_categ,property.building.categ,base.group_user,crud,
+access_property_building_purpose,access_property_building_purpose,property.building.purpose,base.group_user,crud,
+access_property_region,access_property_region,property.region,base.group_user,crud,
+access_property_room_usage,access_property_room_usage,property.room.usage,base.group_user,crud,
+access_room_usage,access_room_usage,room.usage,base.group_user,crud,
