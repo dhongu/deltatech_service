@@ -5,7 +5,7 @@
 {
     "name": "Deltatech Services Maintenance Agreement",
     "summary": "Service agreement of the equipment on notifications and service orders",
-    "version": "19.0.1.0.1",
+    "version": "20.0.1.0.1",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Services/Maintenance",

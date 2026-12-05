@@ -93,7 +93,7 @@ class TestMaintenanceAgreementScreenshots(AccountTestInvoicingCommon, Screenshot
         cls.out_type = warehouse.out_type_id
         cls.out_type.name = "Livrări"
         cls.out_type.sequence_id.prefix = "DS/OUT/"
-        env["ir.config_parameter"].set_param("service.picking_type_for_service", str(cls.out_type.id))
+        env["ir.config_parameter"].set_str("service.picking_type_for_service", str(cls.out_type.id))
 
         Product = env["product.product"]
         cls.toner = Product.create(
@@ -120,7 +120,8 @@ class TestMaintenanceAgreementScreenshots(AccountTestInvoicingCommon, Screenshot
         cls.customer = Partner.create(
             {
                 "name": "Tipografia Nord SRL",
-                "is_company": True,
+                # în 20.0 `is_company` e calculat (entitate comercială + CUI)
+                "vat": "RO11123319",
                 "street": "Str. Ștefan cel Mare 12",
                 "city": "Suceava",
                 "country_id": ro,
@@ -140,7 +141,7 @@ class TestMaintenanceAgreementScreenshots(AccountTestInvoicingCommon, Screenshot
             {"name": "Elena Rusu", "parent_id": cls.customer.id, "phone": "0745 100 200", "type": "contact"}
         )
         cls.customer_2 = Partner.create(
-            {"name": "Birouri Centrale SA", "is_company": True, "city": "Iași", "country_id": ro}
+            {"name": "Birouri Centrale SA", "vat": "RO14399840", "city": "Iași", "country_id": ro}
         )
 
         ron = env.ref("base.RON")
