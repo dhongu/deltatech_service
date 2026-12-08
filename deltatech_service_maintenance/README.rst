@@ -16,11 +16,14 @@ Services Maintenance
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_service_maintenance
     :alt: dhongu/deltatech_service
-.. |badge_tests| image:: https://img.shields.io/badge/-42%20automated%20tests%20%C2%B7%2072%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_service_maintenance/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-46%20automated%20tests%20%C2%B7%2072%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/19.0/deltatech_service_maintenance
-    :alt: 42 automated tests · 72% code coverage
+    :alt: 46 automated tests · 72% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Corrective and preventive service for the equipment and locations of
 your customers, from the first request to the handover report.
@@ -36,8 +39,9 @@ your customers, from the first request to the handover report.
   completion dates recorded automatically.
 - Lines with the requested products and the planned operations; the
   stock availability of each product is shown on the line.
-- From a notification: create the service order, a delivery, an internal
-  transfer or a sale order, all linked back to the notification.
+- From a notification: create the service order, a quotation (defect
+  finding) or an internal transfer (transfer category), all linked back
+  to the notification.
 
 **Service orders** (``service.order``)
 
@@ -48,17 +52,19 @@ your customers, from the first request to the handover report.
   dates.
 - Operations (with duration and the linked service product), components
   (the parts used, with stock availability), reason, operating
-  parameters of the equipment after the intervention and the customer
-  signature.
-- Deliveries and sale orders created from the order and linked to it.
+  parameters of the equipment after the intervention and the description
+  of the work.
+- Quotation for the customer, with the parts and the labour of the
+  operations, linked to the order; delivery of the parts, linked to the
+  notification of the order.
 
 **Warranties and reconditioning** (``service.warranty``)
 
 - Warranty or recondition files for an equipment, with the customer, the
   products used and the total amount.
 - Flow: New, Assigned, In Progress, Approval requested, Approved, Done;
-  the approval and the validation of the warranty deliveries are
-  reserved to the warranty approval group.
+  the approval is reserved to the warranty approvers and managers, the
+  validation of the warranty deliveries to the warranty approvers.
 - The delivered products update the warranty lines with their actual
   cost.
 - Clarifications status and links to the delivery, the sale order and
@@ -73,8 +79,9 @@ your customers, from the first request to the handover report.
 **Configuration**
 
 - Work centers with stock location, operation type, sale and transfer
-  routes and cost per hour; the stock location can also be set on the
-  service location.
+  routes; the stock location can also be set on the service location.
+- Operation types of the service, warranty and recondition deliveries,
+  in the Service block of the Inventory settings.
 - Notification types, order types, order reasons, operations and
   operating parameters.
 
@@ -83,8 +90,179 @@ your customers, from the first request to the handover report.
 .. contents::
    :local:
 
+Usage
+=====
+
+**Configuration**
+
+1. *Service → Configuration → Work Center*: set the **Stock Location**
+   (the availability of the parts on the service order is computed
+   there) and the operation type; optionally the sale route used on the
+   quotation lines. Set the work center and the responsible technician
+   on the equipment and on the functional location.
+
+   |Work center Atelier Suceava with its stock location and operation
+   type|
+
+2. *Service → Configuration → Order → Order Type*: the **Category**
+   (Corrective or Preventive) and three options that decide the buttons
+   of the order: **With Travel** (*Start Traveling*), **Can Delivered**
+   (*Delivery for service*), **Can Ordered** (*Quotation*, *Sale
+   Order*).
+
+   |Order type Intervenție la client, corrective, with travel, delivery
+   and sale enabled|
+
+3. *Service → Configuration → Order → Operation*: code, name, standard
+   **Duration** and the service **Product** that brings the operation on
+   the quotation. Reasons and operating parameters are in the same menu.
+
+   |Operations with their duration and the labour product|
+
+4. *Inventory → Configuration → Settings*, **Service** block: the
+   operation types of the **Service delivery** (from a notification or a
+   service order), the **Warranty delivery** and the **Recondition
+   delivery**.
+
+   |Service block of the Inventory settings with the three delivery
+   operation types|
+
+**Notification**
+
+5. *Service → Service → Notification → New*: choose the **Equipment**
+   (or the functional location); the customer, the responsible and the
+   work center are filled in. Add the expected parts in **Components**
+   and the operations in **Operations**. **Assign** sends the
+   notification to the responsible, **Taking** assigns it to you. The
+   icon next to each quantity shows the stock: green in the stock
+   location, orange elsewhere in the company, red out of stock.
+
+   |New notification for equipment MF-0231 with the Assign and Taking
+   buttons|
+
+6. **Start** puts the notification *In Progress*: **Service Order**
+   creates the service order from it, **Quotation** (defect finding)
+   prepares the quotation directly, **Done** closes it.
+
+   |Notification in progress with the Service Order and Quotation
+   buttons; the fuser is out of stock|
+
+**Service order**
+
+7.  The service order takes the equipment, customer, parts and
+    operations of the notification. Choose the **Type**, save and
+    **Acknowledge**. **Available State** shows whether the parts are in
+    the stock location of the work center.
+
+    |Acknowledged service order with Start Traveling, Quotation and the
+    availability state|
+
+8.  **Quotation** creates the quotation for the customer: one line per
+    part and one labour line per operation, with the duration as
+    quantity. The **Sale Order** button of the order opens it again.
+
+    |Quotation with the parts and the labour lines of the operations|
+
+9.  **Start Traveling** and **Start Work** record the travel and start
+    dates. The technician updates the parts and operations, ticks the
+    state of the equipment in **Parameters** and describes the work,
+    then presses **Work Done**.
+
+    |Service order in progress with the operating parameters ticked|
+
+10. **Delivery for service** prepares the delivery of the parts, with
+    the service delivery operation type and the order as source
+    document, linked to the notification.
+
+    |Delivery of the parts linked to the notification|
+
+    Deliver the parts once: either with this delivery or with the
+    delivery of the confirmed sale order, not both.
+
+11. *Print → Service Order* and *Print → Handover report* print the
+    order and the handover report for the customer signature; *Minutes
+    of receipt* records the equipment received in the workshop.
+
+    |Printed service order|
+
+    |Handover report with the signature fields|
+
+12. **Done** on the order (sales users) completes it and marks its
+    notification as done.
+
+    |Notification done, linked to its service order|
+
+**Warranties and reconditions**
+
+13. *Service → Service → Warranty → New*: choose the equipment (the sale
+    order and the invoice of its serial number are found automatically),
+    the responsible, then **Set in progress**, add the parts and
+    **Request approval**. An approver presses **Approve** and can mark
+    the **Clarifications**.
+
+    |Warranty waiting for approval with the Approve button and the
+    clarifications status|
+
+14. **New delivery** prepares the delivery of the parts with the
+    warranty delivery operation type; only warranty approvers can
+    validate it. The validation writes the actual cost of the delivered
+    parts on the warranty lines; **Set done** closes the warranty.
+    *Reconditions* follow the same flow.
+
+    |Approved warranty with its delivery and the actual cost of the
+    part|
+
+15. The equipment form opens its **Notifications**, **Orders** and
+    **Warranties**; the serial number has a **Warranties** button too.
+
+    |Equipment form with the Notifications, Orders and Warranties
+    buttons|
+
+.. |Work center Atelier Suceava with its stock location and operation type| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/01_centru_lucru.png
+.. |Order type Intervenție la client, corrective, with travel, delivery and sale enabled| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/02_tip_comanda.png
+.. |Operations with their duration and the labour product| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/03_operatii.png
+.. |Service block of the Inventory settings with the three delivery operation types| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/04_setari_livrari.png
+.. |New notification for equipment MF-0231 with the Assign and Taking buttons| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/05_sesizare_noua.png
+.. |Notification in progress with the Service Order and Quotation buttons; the fuser is out of stock| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/06_sesizare_in_lucru.png
+.. |Acknowledged service order with Start Traveling, Quotation and the availability state| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/07_comanda_confirmata.png
+.. |Quotation with the parts and the labour lines of the operations| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/08_oferta_client.png
+.. |Service order in progress with the operating parameters ticked| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/09_comanda_in_lucru.png
+.. |Delivery of the parts linked to the notification| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/10_livrare_piese.png
+.. |Printed service order| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/11_raport_comanda.png
+.. |Handover report with the signature fields| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/12_proces_verbal_predare.png
+.. |Notification done, linked to its service order| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/13_sesizare_finalizata.png
+.. |Warranty waiting for approval with the Approve button and the clarifications status| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/14_garantie_aprobare.png
+.. |Approved warranty with its delivery and the actual cost of the part| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/15_garantie_livrata.png
+.. |Equipment form with the Notifications, Orders and Warranties buttons| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_maintenance/static/description/en/16_echipament_istoric_service.png
+
 Changelog
 =========
+
+19.0.1.3.0 (2026-12-02)
+-----------------------
+
+- The Inventory settings have a Service block with the operation types
+  of the service, warranty and recondition deliveries. The warranty
+  delivery error points to it; until now these types could only be set
+  as system parameters.
+- The notification, service order and warranty numbering works in every
+  company: the sequences belonged to the company that installed the
+  module, so in the other companies the documents kept the name "New"
+  (warranties had no name). The upgrade makes the existing sequences
+  shared by all companies.
+- The Notification field of a transfer is shown next to the source
+  document, with its label, instead of inside the transfer title.
+- The warranty delivery button has its own label, *New delivery*
+  (*Livrare piese*): it shared the label of the internal transfer button
+  of the notification.
+- Romanian translation completed: warranties and reconditions, settings,
+  messages and several labels of the service order were in English;
+  typos corrected.
+- Consultant sheet (Romanian) with screenshots, usage guide in English
+  with screenshots and the demo animation of the Apps Store page. The
+  description no longer promises a delivery button on notifications, the
+  customer signature on the order or the cost per hour of the work
+  center, which the interface does not have.
 
 19.0.1.2.10 (2026-10-17)
 ------------------------
