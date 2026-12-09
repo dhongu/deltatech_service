@@ -115,6 +115,12 @@ filters are highlighted below Partners, Moves and Transfers|
 Changelog
 =========
 
+20.0.0.0.6 (2026-12-04)
+-----------------------
+
+- Migration to Odoo 20. The *History* counters on agreements and
+  equipment use one grouped query.
+
 19.0.0.0.5 (2026-11-28)
 -----------------------
 

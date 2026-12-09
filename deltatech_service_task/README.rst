@@ -16,11 +16,14 @@ Services Task
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_service_task
     :alt: dhongu/deltatech_service
-.. |badge_tests| image:: https://img.shields.io/badge/-16%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech_service/blob/20.0/deltatech_service_task/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
+.. |badge_tests| image:: https://img.shields.io/badge/-22%20automated%20tests%20%C2%B7%2095%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/20.0/deltatech_service_task
-    :alt: 16 automated tests · 95% code coverage
+    :alt: 22 automated tests · 95% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Technicians who service customer equipment need a checklist per visit
 and a record of the result. This module ties tasks to equipment, loads
@@ -56,8 +59,104 @@ the equipment is chosen in the form, not on import.
 .. contents::
    :local:
 
+Usage
+=====
+
+**Configuration**
+
+1. *Service → Configuration → Maintenance Types*: the list of
+   maintenance types (for example a spring and an autumn service),
+   edited directly in the table.
+
+   |Maintenance types: spring service, autumn service and intermediate
+   intervention|
+
+2. *Service → Configuration → Equipment Type*: in the *Parts*, *Checks*
+   and *Measurements* tabs, the **Maintenance Types** column tags the
+   operations done only in some services. Untagged operations are done
+   in all of them. The equipment takes the operations and their tags
+   from its type; the tags can be adjusted on each equipment.
+
+   |Equipment type with the checks tagged by maintenance type|
+
+**Service visit**
+
+3. *Project → Tasks → New*: set the **Functional Location** (the
+   customer is filled in), the **Maintenance Type** and the assignees.
+   **Team** lists the employees of the assignees; employees without a
+   user can be added and are kept. Add one sub-task per equipment in the
+   *Sub-tasks* tab: new sub-tasks take the maintenance type of their
+   parent.
+
+   |Parent task with the functional location, the maintenance type and
+   the team|
+
+4. On each sub-task, choose the **Service Equipment** (the list follows
+   the functional location). Its parts, checks and measurements are
+   copied to the task, only those of the task maintenance type and the
+   untagged ones. Changing the equipment replaces the list; changing the
+   maintenance type filters it again only while nothing has been ticked,
+   measured or noted.
+
+   |Sub-task with the equipment and the parts of the autumn service|
+
+5. The technician ticks **Is OK** or **Not Applicable** on each check
+   and writes a **Note** where needed. Rows cannot be added or removed:
+   the list comes from the equipment.
+
+   |Checks ticked, with a technician note|
+
+6. In the **Measurements** tab, the technician enters the **Value** of
+   each measurement; the unit comes from the measurement.
+
+   |Measurements with their values and units|
+
+7. *Print → Equipment Service Report* on the parent task prints the
+   report: the task and each sub-task with an equipment on its own page,
+   with the status of each line (*OK*, *Not OK*, *N/A*) or its value. A
+   line left unticked prints as *Not OK*.
+
+   |Service report with one page per equipment|
+
+**Equipment history**
+
+8. The **Tasks**, **Parts**, **Checks** and **Measurements** buttons of
+   the equipment show the counts and open the records of all its tasks.
+
+   |Equipment form with the history buttons|
+
+   |Check history of the equipment across its tasks|
+
+.. |Maintenance types: spring service, autumn service and intermediate intervention| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_task/static/description/en/01_tipuri_mentenanta.png
+.. |Equipment type with the checks tagged by maintenance type| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_task/static/description/en/02_sablon_tip_echipament.png
+.. |Parent task with the functional location, the maintenance type and the team| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_task/static/description/en/03_lucrare_parinte.png
+.. |Sub-task with the equipment and the parts of the autumn service| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_task/static/description/en/04_subsarcina_piese.png
+.. |Checks ticked, with a technician note| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_task/static/description/en/05_subsarcina_verificari.png
+.. |Measurements with their values and units| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_task/static/description/en/06_subsarcina_masuratori.png
+.. |Service report with one page per equipment| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_task/static/description/en/07_raport_service.png
+.. |Equipment form with the history buttons| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_task/static/description/en/08_echipament_istoric.png
+.. |Check history of the equipment across its tasks| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_task/static/description/en/09_istoric_verificari.png
+
 Changelog
 =========
+
+20.0.0.0.26 (2026-12-02)
+------------------------
+
+- A sub-task created with *New* from its parent shows the maintenance
+  type of the parent before saving, so choosing the equipment loads the
+  checklist of that type. Until now the type was applied only at saving,
+  after the full checklist had been loaded.
+- Changing the maintenance type no longer rebuilds a checklist where the
+  technician wrote a note, even when no line is ticked and the measured
+  values are zero (TASK-002).
+- Romanian translation aligned with the equipment: the task tabs and the
+  history buttons are *Piese* and *Verificări*, as on the equipment
+  form. The *Measurement Date* label and the quantity on the mobile
+  cards are translated in both languages; the report is called
+  *Equipment Service Report*.
+- Consultant sheet (Romanian) with screenshots, usage guide in English
+  with screenshots and the demo animation of the Apps Store page.
 
 20.0.0.0.25 (2026-11-11)
 ------------------------
@@ -128,13 +227,16 @@ Authors
 Maintainers
 -----------
 
+.. |maintainer-VoicuStefan2001| image:: https://github.com/VoicuStefan2001.png?size=40px
+    :target: https://github.com/VoicuStefan2001
+    :alt: VoicuStefan2001
 .. |maintainer-dhongu| image:: https://github.com/dhongu.png?size=40px
     :target: https://github.com/dhongu
     :alt: dhongu
 
-Current maintainer:
+Current maintainers:
 
-|maintainer-dhongu| 
+|maintainer-VoicuStefan2001| |maintainer-dhongu| 
 
 This module is part of the `dhongu/deltatech_service <https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_service_task>`_ project on GitHub.
 

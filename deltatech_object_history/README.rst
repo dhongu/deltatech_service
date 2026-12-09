@@ -19,9 +19,9 @@ Object History
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech_service/blob/20.0/deltatech_object_history/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-10%20automated%20tests-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-11%20automated%20tests-2ea44f.png
     :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_object_history/tests
-    :alt: 10 automated tests
+    :alt: 11 automated tests
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -146,6 +146,19 @@ delete a row; **Object history admin** can archive rows from the list
 
 Changelog
 =========
+
+20.0.0.0.6 (2026-12-04)
+-----------------------
+
+- Migration to Odoo 20. The access to a history row follows its document
+  through ``ir.access``: a global restriction on the searchable field
+  ``parent_access_read`` replaces the ``_search`` / ``_check_access``
+  overrides (no longer called on 20.0), and the multi-company record
+  rule becomes a global ``ir.access`` row. Behaviour is unchanged.
+- The *History* counters on partners, invoices and transfers use one
+  grouped query.
+- The related partner must belong to the company of the history row (or
+  be shared).
 
 19.0.0.0.5 (2026-11-28)
 -----------------------
