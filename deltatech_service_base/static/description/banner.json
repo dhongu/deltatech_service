@@ -3,5 +3,6 @@
   "summary": "Base data for service agreements",
   "icon": "gear",
   "lang": "en",
-  "features": ["Billing cycles by day to year", "Reusable date ranges"]
+  "features": ["Billing cycles by day to year", "Reusable date ranges"],
+  "screenshot": "abstract"
 }
