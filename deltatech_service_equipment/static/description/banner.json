@@ -6,5 +6,6 @@
     "Equipment lifecycle & status tracking",
     "Meter readings with auto-estimates",
     "Billing based on consumption"
-  ]
+  ],
+  "screenshot": "abstract"
 }
