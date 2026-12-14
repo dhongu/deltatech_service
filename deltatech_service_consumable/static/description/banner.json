@@ -6,5 +6,6 @@
     "Consumables defined per equipment type",
     "Real-time stock level per equipment",
     "One-click delivery from equipment form"
-  ]
+  ],
+  "screenshot": "abstract"
 }
