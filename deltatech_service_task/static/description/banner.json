@@ -6,5 +6,6 @@
     "Assign equipment & location to tasks",
     "Track parts, checks & measurements",
     "Full service history per equipment"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/07_raport_service.png", "crop": [0, 0, 1000]}
 }
