@@ -6,5 +6,6 @@
     "Customer notifications & ticketing",
     "Service orders with field tracking",
     "Warranty & recondition workflows"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/11_raport_comanda.png", "crop": [0, 0, 1000]}
 }
