@@ -7,5 +7,6 @@
     "Contracts with currency and recurrence",
     "Periodic invoice generation",
     "Actual consumption before billing"
-  ]
+  ],
+  "screenshot": {"file": "static/description/en/15_nota_contabila.png", "crop": [0, 0, 685]}
 }
