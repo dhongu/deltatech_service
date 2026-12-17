@@ -6,5 +6,5 @@
     "Agreement on every service order",
     "Deliveries allowed per agreement type"
   ],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/02_echipament_contract.png", "crop": [0, 0, 520]}
 }
