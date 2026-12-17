@@ -8,5 +8,5 @@
     "Periodic invoice generation",
     "Actual consumption before billing"
   ],
-  "screenshot": {"file": "static/description/en/15_nota_contabila.png", "crop": [0, 0, 685]}
+  "screenshot": {"file": "static/description/en/03_contract_in_derulare.png", "crop": [0, 100, 520]}
 }

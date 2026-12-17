@@ -4,5 +4,5 @@
   "icon": "grid",
   "lang": "en",
   "features": ["Category type grouping", "Category class grouping", "Derived from the product category"],
-  "screenshot": "abstract"
+  "screenshot": {"file": "static/description/en/02_categorie_produs.png", "crop": [20, 0, 600]}
 }
