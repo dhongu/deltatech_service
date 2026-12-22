@@ -83,10 +83,10 @@ class TestPropertyScreenshots(ScreenshotCase or HttpCase):
         land_categ = env["property.land.categ"].create({"cod": "CC", "name": "Curți-construcții"})
         building_categ = env["property.building.categ"].create({"cod": "C1", "name": "Clădire de birouri"})
         Usage = env["room.usage"]
-        usage_office = Usage.create({"name": "Birou"})
-        usage_meeting = Usage.create({"name": "Sală de ședințe"})
-        usage_lobby = Usage.create({"name": "Hol"})
-        usage_sanitary = Usage.create({"name": "Grup sanitar"})
+        usage_office = Usage.create({"name": "Birou", "categ": "office"})
+        usage_meeting = Usage.create({"name": "Sală de ședințe", "categ": "meeting"})
+        usage_lobby = Usage.create({"name": "Hol", "categ": "lobby"})
+        usage_sanitary = Usage.create({"name": "Grup sanitar", "categ": "sanitary"})
 
         Partner = env["res.partner"]
         softline = Partner.create(

@@ -78,7 +78,7 @@ code.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Building Purpose list with codes 10 Birouri, 1001 Sediu administrativ, 1002 Birouri &#238;nchiriate, 20 Depozitare and 2001 Depozit logistic</span>
   </div>
 </div>
-<p>Land and building categories and room usage types have no menu: create them from the field itself.</p>
+<p>Land and building categories have no menu: create them from the field itself. Room usage types are in <strong>Configuration &#8594; Room Usage</strong>: set the <strong>Category</strong> of each type, it decides which building area total the room adds to.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
 <h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">1. Register the land</h3>
 <p>Open <strong>Property &#8594; Information &#8594; Lands</strong> and create a land. Fill in the region, owner, responsible, asset
@@ -212,6 +212,17 @@ area of each usage type.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>The usage type chosen on a room (<em>Room usage type</em>) now drives the area totals of the building.
+  The usage type has a new <em>Category</em> field; the room <em>Room usage</em> is computed from it (and can
+  still be set by hand when the type has no category). Before, the hidden <em>Room usage</em> stayed
+  <em>Bedroom</em> for rooms classified through the type (PROPERTY-007). Existing rooms keep their
+  value; set the <em>Category</em> on your usage types to recompute them.</li>
+<li>The <em>Room Usage</em> menu opens the usage types used by rooms (it opened another, unused model).</li>
+<li><em>Common surface</em> is now computed (meeting room + lobby + staircase + kitchen + sanitary + access).
+  <em>Useful surface</em> stays manual until its formula is confirmed.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.7 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-04)</span></h2>
 <ul>
 <li>Consultant sheet, USAGE.md, RO + EN screenshots and the Apps demo GIF (tests/test_screenshots.py).</li>

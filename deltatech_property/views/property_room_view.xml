@@ -67,7 +67,7 @@
                                     <group>
                                         <field name="floor_type" />
                                         <field name="usage_id" />
-                                        <field name="usage" invisible="1" />
+                                        <field name="usage" />
                                         <field name="rented_room" />
                                     </group>
                                     <group>

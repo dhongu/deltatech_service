@@ -73,8 +73,17 @@ folosesc aceste liste, valoarea apare ca „cod - nume”, iar dacă tastați ci
 
 ![Lista Destinația clădirii cu coloanele Cod rând și Nume: 10 Birouri, 1001 Sediu administrativ, 1002 Birouri închiriate, 20 Depozitare și 2001 Depozit logistic](../static/description/01_destinatii_cladire.png)
 
-Categoriile de teren și de clădire și tipurile de utilizare a încăperilor nu au meniu propriu: se creează
-direct din câmpul respectiv, tastând numele și alegând *Creează*.
+Categoriile de teren și de clădire nu au meniu propriu: se creează direct din câmpul respectiv, tastând
+numele și alegând *Creează*.
+
+### Pasul 2 — Tipurile de utilizare a încăperilor
+
+*Proprietate → Configurări → Utilizare încăpere* → **Nou(ă)**: completați **Utilizare** (numele tipului, de
+ex. *Birou*) și **Categorie** (de ex. *Birou*). Categoria decide în ce total al clădirii intră încăperile
+cu acest tip (*Suprafața comună* se calculează din categoriile sală ședință, hol, casa scării, bucătărie, grup sanitar și căi de acces; celelalte totaluri pe utilizare se văd doar în export și rapoarte). Un tip fără categorie nu schimbă *Utilizarea*
+încăperii: încăperile noi rămân pe *Dormitor* (valoarea implicită) și intră în *Suprafața dormitor* până
+când setați manual *Utilizarea* sau categoria tipului. Încăperile existente se recalculează când
+completați sau schimbați *Categoria* tipului lor; o *Utilizare încăpere* pusă manual pe ele se suprascrie.
 
 ## 6. Flux de utilizare
 
@@ -119,7 +128,7 @@ Echipa de mentenanță și data ultimei verificări se completează în tabul **
 
 În tabul **Achiziție**: **Mod achiziție** (din nomenclator), **Dată achiziție**, **Document achiziție** (text
 liber, de exemplu numărul contractului sau al procesului-verbal de recepție) și **Valoarea la achiziție**; în
-dreapta, **Categoria** clădirii și **Suprafața** ei.
+dreapta, **Categorie** clădirii și **Suprafața** ei.
 
 ![Tabul Achiziție al clădirii: Mod achiziție 02 - Construcție proprie, Dată achiziție 1 sept. 2019, Document achiziție PV de recepție nr. 87/01.09.2019 și Valoarea la achiziție 5.900.000,00 evidențiate; Categorie C1 - Clădire de birouri și Suprafața 1.850,00](../static/description/05_cladire_achizitie.png)
 
@@ -142,7 +151,8 @@ numărabile: tipul (Stingătoare, Hidranți, Truse medicale, Echipament aer cond
 
 *Proprietate → Informații → Încăperi* → deschideți încăperea (sau creați una nouă și alegeți **Clădirea**).
 Completați **Nivelul** (P, M, S sau 1–29), dimensiunile (**Suprafață** în m², **Înălțime** și **Perimetru**
-în m), **Tipul pardoselii** (Covor, mochetă / Gresie, linoleu / Parchet) și tipul de utilizare. Bifați
+în m), **Tipul pardoselii** (Covor, mochetă / Gresie, linoleu / Parchet) și **Tip utilizare încăpere**. Câmpul **Utilizare încăpere** se completează singur din *Categoria* tipului; dacă
+tipul nu are categorie, îl alegeți manual (altfel își păstrează utilizarea anterioară; la o încăpere nouă, *Dormitor*). Bifați
 **Încăpere închiriată**: apare câmpul **Chiriaș**.
 
 ![Formularul încăperii 1.01 din Clădire birouri Fabricii 12, nivelul 1: Suprafața 42,50 m², Tip pardoseală Covor, mochetă, bifa Încăpere închiriată și Chiriaș Softline Consulting SRL evidențiate; înălțimea 2,80 m și perimetrul 27,00 m](../static/description/08_incapere.png)
@@ -170,7 +180,7 @@ Istoricul se ține de mână: nu se completează singur din chiriașii încăper
 ### Pasul 10 — Încăperile grupate pe utilizare
 
 *Proprietate → Informații → Încăperi*. În căutare, deschideți panoul de filtre și alegeți la *Grupează după*
-**Utilizare**.
+**Utilizare**. Gruparea adună încăperile după *Tip utilizare încăpere*; totalurile clădirii urmăresc *Categoria* tipului.
 
 ![Lista Încăperi grupată după Utilizare, cu fațeta Utilizare evidențiată: Birou 2 încăperi cu 78,50, Sală de ședințe 38,00, Hol 64,00 și Grup sanitar 18,00, total 198,50](../static/description/11_incaperi_grupate.png)
 
@@ -200,7 +210,7 @@ construcțiilor și a amenajărilor de terenuri (terenurile nu se amortizează) 
 Modulul adaugă și tipurile de adresă **Teren** și **Clădire** pe contacte (cu imagine proprie de avatar).
 
 **Ce e automat:** *Prețul total* al terenului (suprafață × preț pe m²), *Suprafața de
-dezinsecție* a încăperii, totalurile pe clădire ale suprafețelor de curățenie și dezinsecție (păstrate pentru
+dezinsecție* a încăperii, *Utilizarea* încăperii (din *Categoria* tipului), totalurile pe utilizare ale clădirii și *Suprafața comună* (sală de ședințe + hol + casa scării + bucătărie + grup sanitar + căi de acces), totalurile pe clădire ale suprafețelor de curățenie și dezinsecție (păstrate pentru
 rapoarte, nu se văd în formular), filtrarea subdestinațiilor după destinația aleasă.
 
 **Ce rămâne manual:** toate datele de identificare, achiziție și evaluare, dotările, încăperile, chiriașii și
@@ -215,6 +225,9 @@ istoricul lor. Modulul nu are declarații ANAF și nu face înregistrări contab
 - [ ] Pe clădire, după alegerea destinației *10 - Birouri*, lista *Destinația clădirii pentru* arată doar
       1001 și 1002; la schimbarea destinației principale subdestinația se golește.
 - [ ] Totalul tabului *Încăperi* al clădirii este 198,50 m².
+- [ ] Un tip de utilizare cu *Categoria* *Hol* pus pe o încăpere de 64 m² duce *Utilizarea* ei pe *Hol*;
+      *Suprafața comună* din tabul *Suprafețe* al clădirii crește cu 64; la schimbarea tipului pe unul cu
+      *Categoria* *Birou*, *Suprafața comună* scade la loc cu 64.
 - [ ] La încăperea 1.01, *Suprafața de dezinsecție* = 160,60; câmpul *Chiriaș* apare doar cu bifa
       *Încăpere închiriată*.
 - [ ] O suprafață de curățat a podelei mai mare decât suprafața încăperii blochează salvarea.
@@ -229,7 +242,8 @@ istoricul lor. Modulul nu are declarații ANAF și nu face înregistrări contab
 | Lista *Destinația clădirii pentru* e goală | Nu e aleasă *Destinația clădirii* sau destinația aleasă nu are subdestinații | Alegeți întâi destinația principală; adăugați subdestinațiile în nomenclator cu *Părinte* completat |
 | Un utilizator nu vede o clădire sau încăperile ei | Nu are rolul *Întreținere: Manager echipament* și nu este urmăritor al clădirii ca echipament, sau clădirea e pe altă companie | Dați rolul de administrator sau adăugați-l ca urmăritor din *Întreținere → Echipament* (echipamentul cu numele clădirii → Urmăritori) |
 | *Locație* deschide o hartă greșită | Latitudinea și longitudinea lipsesc sau sunt inversate | Completați coordonatele în grade zecimale (latitudine, apoi longitudine) |
-| Nu găsiți meniul pentru categorii de teren / clădire sau pentru tipurile de utilizare a încăperilor | Aceste liste nu au meniu propriu | Creați valorile direct din câmp (*Creează*) |
+| Nu găsiți meniul pentru categorii de teren / clădire | Aceste liste nu au meniu propriu | Creați valorile direct din câmp (*Creează*) |
+| Încăperile unui tip apar ca *Dormitor* în totalurile clădirii | Tipul de utilizare nu are *Categoria* completată (totalul pe utilizare se vede doar în export sau rapoarte) | În *Configurări → Utilizare încăpere* completați *Categoria* tipului |
 
 ## 10. Capturi de ecran
 
@@ -269,12 +283,14 @@ nu o evidență contabilă.
 ### Limitări cunoscute
 
 - **Totalurile pe clădire nu se văd în formular**: suprafețele de curățenie și dezinsecție însumate din
-  încăperi sunt calculate și păstrate, dar tabul *Suprafețe* al clădirii arată doar suprafețele introduse de
-  mână (construită, desfășurată, terase, utilă, comună, de ignifugat).
+  încăperi sunt calculate și păstrate, dar tabul *Suprafețe* al clădirii arată suprafețele introduse de
+  mână (construită, desfășurată, terase, utilă, de ignifugat) și *Suprafața comună*, calculată din încăperi
+  (sală ședință, hol, casa scării, bucătărie, grup sanitar, căi de acces). Doar *Suprafața utilă* rămâne manuală.
 - **Accesul utilizatorilor simpli ține de urmăritorii echipamentului**: urmărirea clădirii din discuția ei
   nu este suficientă; utilizatorul trebuie să fie urmăritor al echipamentului de întreținere asociat.
-- **Meniul *Configurări → Utilizare încăpere* nu alimentează câmpul *Tip utilizare încăpere***: tipurile
-  folosite pe încăperi se creează direct din câmp.
+- **Tipul de utilizare decide totalurile**: în *Configurări → Utilizare încăpere* completați *Categoria* la
+  fiecare tip; încăperile cu acel tip își iau *Utilizarea* din categorie și intră în totalul clădirii.
+  Încăperile existente se recalculează la completarea sau schimbarea categoriei tipului lor.
 - **Istoricul chiriașilor e separat** de chiriașii încăperilor și se completează de mână.
 
 ---

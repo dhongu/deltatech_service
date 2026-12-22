@@ -1,3 +1,14 @@
+## 19.0.1.0.8 (2026-12-22)
+
+- The usage type chosen on a room (*Room usage type*) now drives the area totals of the building.
+  The usage type has a new *Category* field; the room *Room usage* is computed from it (and can
+  still be set by hand when the type has no category). Before, the hidden *Room usage* stayed
+  *Bedroom* for rooms classified through the type (PROPERTY-007). Existing rooms keep their
+  value; set the *Category* on your usage types to recompute them.
+- The *Room Usage* menu opens the usage types used by rooms (it opened another, unused model).
+- *Common surface* is now computed (meeting room + lobby + staircase + kitchen + sanitary + access).
+  *Useful surface* stays manual until its formula is confirmed.
+
 ## 19.0.1.0.7 (2026-12-04)
 
 - Consultant sheet, USAGE.md, RO + EN screenshots and the Apps demo GIF (tests/test_screenshots.py).

@@ -38,6 +38,7 @@ msgstr "<span>m²</span>"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__access
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__access
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__access
 msgid "Access ways"
 msgstr "Căi de acces"
@@ -132,6 +133,7 @@ msgstr "Echipament aer condiționat"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__archive
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__archive
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__archive
 msgid "Archive"
 msgstr "Arhivă"
@@ -172,6 +174,7 @@ msgstr "Număr atașamente"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__balcony
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__balcony
 msgid "Balcony"
 msgstr "Balcon"
 
@@ -184,6 +187,7 @@ msgstr "Echipament de bază"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__bedroom
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__bedroom
 msgid "Bedroom"
 msgstr "Dormitor"
 
@@ -237,6 +241,7 @@ msgstr "Categ"
 #: model:ir.model.fields,field_description:deltatech_property.field_property_land_categ__categ
 #: model:ir.model.fields,field_description:deltatech_property.field_property_nomenclature__categ
 #: model:ir.model.fields,field_description:deltatech_property.field_property_region__categ
+#: model:ir.model.fields,field_description:deltatech_property.field_room_usage__categ
 msgid "Category"
 msgstr "Categorie"
 
@@ -265,6 +270,7 @@ msgstr "Cod de clasificare"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__cloakroom
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__cloakroom
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__cloakroom
 msgid "Cloakroom"
 msgstr "Vestiar"
@@ -539,6 +545,7 @@ msgstr "Mobilier la ocupare"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__garage
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__garage
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__garage
 msgid "Garage"
 msgstr "Garaj"
@@ -600,6 +607,7 @@ msgstr "ID"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__it_endowments
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__it_endowments
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__it_endowments
 msgid "IT endowments (Ranks, Hall Servers)"
 msgstr "Dotări IT (rack-uri, sala serverelor)"
@@ -672,6 +680,7 @@ msgstr "Este urmăritor"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__kitchen
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__kitchen
 msgid "Kitchen"
 msgstr "Bucătărie"
 
@@ -682,6 +691,7 @@ msgstr "Oficii + bucătării"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__laboratory
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__laboratory
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__laboratory
 msgid "Laboratory"
 msgstr "Laborator (atelier)"
@@ -766,6 +776,7 @@ msgstr "Gresie, linoleu"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__living
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__living
 msgid "Living Room"
 msgstr "Sufragerie"
 
@@ -778,6 +789,7 @@ msgstr "Comodat"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__lobby
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__lobby
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__lobby
 msgid "Lobby"
 msgstr "Hol"
@@ -795,6 +807,7 @@ msgstr "Tip amplasament"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__log_warehouse
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__log_warehouse
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__log_warehouse
 msgid "Logistics warehouse"
 msgstr "Depozit logistic"
@@ -879,6 +892,7 @@ msgstr "Truse medicale"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__meeting
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__meeting
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__meeting
 msgid "Meeting room"
 msgstr "Sală ședință"
@@ -1036,6 +1050,7 @@ msgstr "Ocupanți"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__office
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__office
 msgid "Office"
 msgstr "Birou"
 
@@ -1280,6 +1295,7 @@ msgstr "S"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__sanitary
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__sanitary
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__sanitary
 msgid "Sanitary group"
 msgstr "Grup sanitar"
@@ -1320,6 +1336,7 @@ msgstr "Semnalistică"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__staircase
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__staircase
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__staircase
 msgid "Staircase"
 msgstr "Casa scării"
@@ -1571,6 +1588,7 @@ msgstr "Stare tehnică"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__premises
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__premises
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__premises
 msgid "Technical premises (thermal, air conditioning, post-transformer)"
 msgstr "Încăperi tehnice (centrale termice, aer condiționat, post trafo)"
@@ -1604,10 +1622,26 @@ msgstr ""
 "decât suprafața camerei."
 
 #. module: deltatech_property
-#: model:ir.model.fields,help:deltatech_property.field_property_room__usage
 #: model:ir.model.fields,help:deltatech_property.field_property_room__usage_id
 msgid "The purpose of using the room"
 msgstr "Scopul în care se folosește încăperea"
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_property_room__usage
+msgid ""
+"The purpose of using the room. Taken from the category of the usage type; it "
+"drives the building area totals."
+msgstr ""
+"Scopul în care se folosește încăperea. Se preia din categoria tipului de "
+"utilizare; determină totalurile suprafețelor clădirii."
+
+#. module: deltatech_property
+#: model:ir.model.fields,help:deltatech_property.field_room_usage__categ
+msgid ""
+"Category used to total the room areas in the building (e.g. Office area)."
+msgstr ""
+"Categoria folosită la totalizarea suprafețelor încăperilor în clădire (de "
+"ex. suprafața birourilor)."
 
 #. module: deltatech_property
 #: model:ir.model.fields,help:deltatech_property.field_property_building__effective_date
@@ -1699,6 +1733,7 @@ msgstr "Notă verificare"
 
 #. module: deltatech_property
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room__usage__warehouse
+#: model:ir.model.fields.selection,name:deltatech_property.selection__room_usage__categ__warehouse
 #: model:ir.model.fields.selection,name:deltatech_property.selection__property_room_usage__categ__warehouse
 msgid "Warehouse"
 msgstr "Magazie"

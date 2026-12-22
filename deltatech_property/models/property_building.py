@@ -29,6 +29,9 @@ SURFACE_BY_USAGE = {
     ]
 }
 
+# usages that add up to the common area (Ssed + Shol + Scs + Sof + Sgrs + Sacc)
+SURFACE_COMMON_USAGES = ["meeting", "lobby", "staircase", "kitchen", "sanitary", "access"]
+
 
 class PropertyBuilding(models.Model):
     _name = "property.building"
@@ -87,7 +90,7 @@ class PropertyBuilding(models.Model):
     surface_common = fields.Float(
         string="Common surface",
         help="The common area of the building ∑ Ssed + Shol + Scs + Sof + Sgrs + Sacc",
-        # compute="_compute_all_surface",
+        compute="_compute_surface_by_usage",
         store=True,
     )  # Scc
 
@@ -197,6 +200,7 @@ class PropertyBuilding(models.Model):
                     surfaces[room.usage] += room.surface
             for usage, field_name in SURFACE_BY_USAGE.items():
                 building[field_name] = surfaces[usage]
+            building.surface_common = sum(surfaces[usage] for usage in SURFACE_COMMON_USAGES)
 
     @api.depends(
         "surface_cleaned_adm",
