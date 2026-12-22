@@ -270,11 +270,13 @@ nu o evidență contabilă.
 
 - **Totalurile pe clădire nu se văd în formular**: suprafețele de curățenie și dezinsecție însumate din
   încăperi sunt calculate și păstrate, dar tabul *Suprafețe* al clădirii arată doar suprafețele introduse de
-  mână (construită, desfășurată, terase, utilă, comună, de ignifugat).
+  mână (construită, desfășurată, terase, utilă, de ignifugat). *Suprafața comună* se calculează din încăperi
+  (sală de ședințe, hol, casa scării, oficiu, grup sanitar, căi de acces).
 - **Accesul utilizatorilor simpli ține de urmăritorii echipamentului**: urmărirea clădirii din discuția ei
   nu este suficientă; utilizatorul trebuie să fie urmăritor al echipamentului de întreținere asociat.
-- **Meniul *Configurări → Utilizare încăpere* nu alimentează câmpul *Tip utilizare încăpere***: tipurile
-  folosite pe încăperi se creează direct din câmp.
+- **Tipul de utilizare decide totalurile**: în *Configurări → Utilizare încăpere* completați *Categoria* la
+  fiecare tip; încăperile cu acel tip își iau *Utilizarea* din categorie și intră în totalul clădirii.
+  Încăperile existente își păstrează valoarea până la schimbarea tipului.
 - **Istoricul chiriașilor e separat** de chiriașii încăperilor și se completează de mână.
 
 ---

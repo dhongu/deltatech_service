@@ -9,6 +9,31 @@ from odoo.tools import float_compare
 selection_level = [("p", "P"), ("m", "M"), ("s", "S")] + [(str(num), str(num)) for num in range(1, 30)]
 
 
+ROOM_USAGE = [
+    ("office", "Office"),
+    ("meeting", "Meeting room"),
+    ("kitchen", "Kitchen"),
+    ("laboratory", "Laboratory"),
+    ("garage", "Garage"),
+    ("archive", "Archive"),
+    ("warehouse", "Warehouse"),
+    ("log_warehouse", "Logistics warehouse"),
+    ("it_endowments", "IT endowments (Ranks, Hall Servers)"),
+    (
+        "premises",
+        "Technical premises (thermal, air conditioning, post-transformer)",
+    ),
+    ("cloakroom", "Cloakroom"),
+    ("sanitary", "Sanitary group"),
+    ("access", "Access ways"),
+    ("lobby", "Lobby"),
+    ("staircase", "Staircase"),
+    ("living", "Living Room"),
+    ("bedroom", "Bedroom"),
+    ("balcony", "Balcony"),
+]
+
+
 class PropertyRoom(models.Model):
     _name = "property.room"
     _description = "Room"
@@ -34,32 +59,13 @@ class PropertyRoom(models.Model):
     floor_type = fields.Selection([("c", "Carpet"), ("l", "Linoleum"), ("w", "Wood")])
 
     usage = fields.Selection(
-        [
-            ("office", "Office"),
-            ("meeting", "Meeting room"),
-            ("kitchen", "Kitchen"),
-            ("laboratory", "Laboratory"),
-            ("garage", "Garage"),
-            ("archive", "Archive"),
-            ("warehouse", "Warehouse"),
-            ("log_warehouse", "Logistics warehouse"),
-            ("it_endowments", "IT endowments (Ranks, Hall Servers)"),
-            (
-                "premises",
-                "Technical premises (thermal, air conditioning, post-transformer)",
-            ),
-            ("cloakroom", "Cloakroom"),
-            ("sanitary", "Sanitary group"),
-            ("access", "Access ways"),
-            ("lobby", "Lobby"),
-            ("staircase", "Staircase"),
-            ("living", "Living Room"),
-            ("bedroom", "Bedroom"),
-            ("balcony", "Balcony"),
-        ],
+        selection=ROOM_USAGE,
         string="Room usage",
-        help="The purpose of using the room",
-        default="bedroom",
+        help="The purpose of using the room. Taken from the category of the usage type; "
+        "it drives the building area totals.",
+        compute="_compute_usage",
+        store=True,
+        readonly=False,
     )
     usage_id = fields.Many2one("room.usage", string="Room usage type", help="The purpose of using the room")
 
@@ -71,6 +77,12 @@ class PropertyRoom(models.Model):
         [("0", "Missing"), ("1", "Unsatisfactory"), ("3", "good"), ("5", "very good")],
         aggregator="avg",
     )
+
+    @api.depends("usage_id.categ")
+    def _compute_usage(self):
+        for room in self:
+            # no default is guessed from the (translatable) name of the usage type
+            room.usage = room.usage_id.categ or room.usage or "bedroom"
 
     @api.depends("surface", "height", "perimeter")
     def _compute_surface_disinsection(self):
@@ -94,3 +106,8 @@ class RoomUsage(models.Model):
     _description = "Room usage"
 
     name = fields.Char(string="Usage")
+    categ = fields.Selection(
+        selection=ROOM_USAGE,
+        string="Category",
+        help="Category used to total the room areas in the building (e.g. Office area).",
+    )
