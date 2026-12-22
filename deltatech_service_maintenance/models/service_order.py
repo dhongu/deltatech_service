@@ -143,7 +143,7 @@ class ServiceOrder(models.Model):
             for component in order.component_ids:
                 qty_available = component.product_id.with_context(location=location.id).qty_available
                 qty += qty_available
-                if qty_available < component.quantity:
+                if qty_available < component._get_quantity_in_product_uom():
                     available_state = "partially"
             if not qty:
                 available_state = "unavailable"
@@ -341,11 +341,17 @@ class ServiceOrder(models.Model):
                         "product_uom_qty": item.quantity,
                         "order_id": sale_order.id,
                     }
+                    if item.product_uom:
+                        value["product_uom_id"] = item.product_uom.id
                     if route:
                         value["route_ids"] = [Command.set(route.ids)]
                     self.env["sale.order.line"].create(value)
                 else:
-                    sale_line.write({"product_uom_qty": item.quantity})
+                    # the quantity is written in the unit of the existing sale line
+                    quantity = item.quantity
+                    if item.product_uom and sale_line.product_uom_id:
+                        quantity = item.product_uom._compute_quantity(quantity, sale_line.product_uom_id)
+                    sale_line.write({"product_uom_qty": quantity})
 
             for item in self.operation_ids:
                 sale_line = sale_order.order_line.filtered(
@@ -371,7 +377,9 @@ class ServiceOrder(models.Model):
             sale_line = self.env["sale.order.line"]
             context["default_order_line"] = []
             for item in self.component_ids:
-                value = sale_line._prepare_service_line_values(sale_order, item.product_id, item.quantity, route=route)
+                value = sale_line._prepare_service_line_values(
+                    sale_order, item.product_id, item.quantity, route=route, uom=item.product_uom
+                )
                 context["default_order_line"] += [Command.create(value)]
 
             for item in self.operation_ids:
@@ -438,18 +446,26 @@ class ServiceOrderComponent(models.Model):
 
         return action
 
-    @api.depends("product_id", "quantity")
+    def _get_quantity_in_product_uom(self):
+        """Quantity of the line converted into the unit of the product (stock is kept in it)."""
+        self.ensure_one()
+        if self.product_uom and self.product_id and self.product_uom != self.product_id.uom_id:
+            return self.product_uom._compute_quantity(self.quantity, self.product_id.uom_id, round=False)
+        return self.quantity
+
+    @api.depends("product_id", "quantity", "product_uom")
     def _compute_stock_issue(self):
         for line in self:
+            quantity = line._get_quantity_in_product_uom()
             location = line.order_id.location_id
             line.stock_location_issue = False
             line.stock_issue = False
             if line.product_id:
                 qty_available = line.product_id.with_context(location=location.id).qty_available
-                if qty_available < line.quantity:
+                if qty_available < quantity:
                     line.stock_location_issue = True
                 qty_available = line.product_id.qty_available
-                if qty_available < line.quantity:
+                if qty_available < quantity:
                     line.stock_issue = True
 
     @api.onchange("product_id")

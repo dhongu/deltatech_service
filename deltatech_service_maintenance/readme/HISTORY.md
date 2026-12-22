@@ -1,3 +1,13 @@
+## 19.0.1.3.1 (2026-12-22)
+
+- A backorder or a return of a transfer created from a warranty keeps the warranty, also when
+  the transfer was reopened from the Stock menu. The approver check and the update of the
+  warranty costs now apply to them too.
+- The availability of the components of the notification and of the service order converts the quantity into the unit of
+  the product before comparing it with the stock (2 dozen need 24 units).
+- The sale order created from a notification or from a service order keeps the unit of the
+  source line; on an existing quotation the quantity is converted into the unit of the line found.
+
 ## 19.0.1.3.0 (2026-12-02)
 
 - The Inventory settings have a Service block with the operation types of the service,

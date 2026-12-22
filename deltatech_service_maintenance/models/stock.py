@@ -19,6 +19,12 @@ class StockPicking(models.Model):
         warranty_ctx_id = self.env.context.get("warranty_id", False)
 
         for vals in vals_list:
+            # a backorder or a return keeps the warranty of the transfer it comes from (the field
+            # is not copied, and the form context is lost when the transfer is reopened from Stock)
+            if not vals.get("warranty_id"):
+                origin_id = vals.get("backorder_id") or vals.get("return_id")
+                if origin_id:
+                    vals["warranty_id"] = self.browse(origin_id).warranty_id.id or False
             # propagate context defaults coming from actions/wizards
             if notification_id:
                 vals["notification_id"] = vals.get("notification_id") or notification_id
