@@ -75,6 +75,40 @@ class TestAgreementConsumptionFlows(AgreementP2Common):
         self.assertFalse(consumption.invoice_id)
         self.assertEqual(agreement.total_invoiced, 0.0)
 
+    def test_native_cancel_restores_billing_schedule(self):
+        """AGREEMENT-014: factura anulata nu mai e "ultima factura" a contractului."""
+        agreement = self._create_agreement("CANC-2", price=10.0)
+        moves = self.env["account.move"]
+        previous = self.env["service.date.range"].create(
+            {
+                "name": "CANC previous",
+                "date_start": self.period.date_start + relativedelta(months=-1),
+                "date_end": self.period.date_start + relativedelta(days=-1),
+            }
+        )
+        for months, period in ((1, previous), (0, self.period)):
+            consumption = self._consumption(agreement, 1, price_unit=10.0)
+            consumption.service_period_id = period
+            wizard = (
+                self.env["service.billing"]
+                .with_context(active_ids=consumption.ids)
+                .create({"company_id": self.env.company.id, "journal_id": self.journal.id})
+            )
+            move = self.env["account.move"].search(wizard.do_billing()["domain"])
+            move.invoice_date = self.today - relativedelta(months=months)
+            move.action_post()
+            moves += move
+        first, second = moves
+        self.assertEqual(agreement.last_invoice_id, second)
+
+        second.button_cancel()
+        self.assertEqual(agreement.last_invoice_id, first)
+        self.assertEqual(agreement.last_date_invoice, first.invoice_date)
+
+        first.button_cancel()
+        self.assertFalse(agreement.last_invoice_id)
+        self.assertFalse(agreement.last_date_invoice)
+
     def test_total_invoiced_subtracts_credit_note(self):
         """AGREEMENT-013: nota de credit de stornare scade din total (valoarea inregistrata, cu semn)."""
         agreement = self._create_agreement("CN-1", price=10.0)

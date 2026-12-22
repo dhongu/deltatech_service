@@ -1,3 +1,11 @@
+## 19.0.2.0.23 (2026-12-23)
+
+- **Fixed** (AGREEMENT-014): after an invoice was cancelled, the contract still showed it as "Last invoice"
+  and kept the "Next invoice date" computed from it. Both now come from the last invoice that is still
+  posted, or from the agreement date if there is none.
+- **Tests**: the grouping key tests no longer leave the database sequences behind the existing records,
+  which made the next tests fail with a duplicate key.
+
 ## 19.0.2.0.22 (2026-12-22)
 
 - **Fixed** (AGREEMENT-013): the contract "Total invoiced" added the invoice lines in the invoice currency

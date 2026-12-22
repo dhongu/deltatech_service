@@ -293,6 +293,14 @@ automation</em> setting is not shown on the agreement form; by default agreement
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.23 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-23)</span></h2>
+<ul>
+<li><strong>Fixed</strong> (AGREEMENT-014): after an invoice was cancelled, the contract still showed it as "Last invoice"
+  and kept the "Next invoice date" computed from it. Both now come from the last invoice that is still
+  posted, or from the agreement date if there is none.</li>
+<li><strong>Tests</strong>: the grouping key tests no longer leave the database sequences behind the existing records,
+  which made the next tests fail with a duplicate key.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.22 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
 <ul>
 <li><strong>Fixed</strong> (AGREEMENT-013): the contract "Total invoiced" added the invoice lines in the invoice currency
@@ -377,26 +385,6 @@ automation</em> setting is not shown on the agreement form; by default agreement
 <li>The agreement dropdown shows the partner and the agreement date in a second, dimmed column;
   the plain name (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">number / date</code>) is unchanged. The date format is read from the cached
   language data instead of searching <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">res.lang</code> on every computation.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.13 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-03)</span></h2>
-<ul>
-<li>Service billing converted consumption prices into the currency of the user's
-  default company, even when the invoice was issued for another company. A EUR 100
-  consumption of a EUR company, billed by a user whose default company uses RON,
-  became a 500 line on the EUR invoice. Prices are now converted into the invoice
-  currency (journal currency, otherwise the billing company currency) at the rates
-  of the billing company. The invoice currency is set explicitly, and income account
-  and taxes are taken for the billing company. Consumptions of another company are
-  rejected. <strong>Amounts change</strong> for users whose default company differs from the
-  billing company and for journals in a foreign currency.</li>
-<li>Stored consumption revenues are now in the currency of the consumption company,
-  not in the currency of the default company of the user who triggered the
-  computation. The upgrade recomputes the revenues of invoiced consumptions, so
-  revenue figures change for multi-company / multi-currency databases.</li>
-<li>Agreement lines had no record rule: any internal user could read, and any service
-  user could modify, lines of agreements of other companies. Lines now follow the
-  multi-company rule of their agreement. Creating a line on an agreement, or moving
-  a line to another agreement, requires write access on that agreement.</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>
