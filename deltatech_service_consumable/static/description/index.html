@@ -55,14 +55,14 @@ how much is left and what the deliveries cost.</p>
   quantity allowed.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-cubes" style="" aria-hidden="true"></span></span><div>The equipment form shows its consumables as gauges: the quantity left is the delivered
   quantity multiplied by the product shelf life (for example the pages of a toner),
   minus the usage read from the equipment meter in the same unit.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-truck" style="" aria-hidden="true"></span></span><div>Deliveries for service are prepared from the equipment, with its consumables, address
-  and agreement; the delivered products are listed on the equipment.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div>A check reports the consumables whose quantity would exceed the allowed maximum.</div></div></li></ul>
+  and agreement; the delivered products are listed on the equipment.</div></div></li><li class="col"><div class="border rounded-3 px-3 py-2 h-100 d-flex align-items-start"><span class="flex-shrink-0 text-center d-inline-block" style="background-color:#714B67;color:#ffffff;width:34px;height:34px;line-height:34px;font-size:16px;border-radius:50%;margin-right:12px;"><span class="fa fa-check-square-o" style="" aria-hidden="true"></span></span><div>A check method reports the consumables whose quantity would exceed the allowed maximum; it is not run automatically when a delivery is validated.</div></div></li></ul>
 <p><strong>Total cost</strong></p>
 <ul>
 <li>Each validated delivery for service adds its stock value to the cost of the agreement
-  (returns reduce it) and refreshes the totals of the equipment.</li>
+  (shown as a negative amount for outgoing deliveries; returns reduce it) and refreshes the
+  totals of the equipment.</li>
 <li>The agreement shows the total cost and the cost as a percentage of the invoiced amount,
-  recomputed when an invoice is posted; "Recompute costs" rebuilds the total from the
-  deliveries.</li>
+  recomputed when an invoice is posted.</li>
 </ul>
 <p><strong>Service efficiency report</strong></p>
 <ul>
@@ -74,6 +74,15 @@ how much is left and what the deliveries cost.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.1.12 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
+<ul>
+<li>Consumable quantity and the transient <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">equipment_id</code> field now declare
+  <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">@api.depends_context("equipment_id")</code>. Before, the value computed for the first
+  equipment was reused from the cache for the next equipment of the same type read in the
+  same transaction (CONSUMABLE-005).</li>
+<li>Consultant sheet added; the description no longer promises a "Recompute costs" button
+  or an automatic maximum-quantity check, which the module does not have.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.1.11 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-17)</span></h2>
 <ul>
 <li>Own module description and summary (consumables per equipment, delivery costs per

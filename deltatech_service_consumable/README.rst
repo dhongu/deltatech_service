@@ -16,11 +16,14 @@ Services Consumable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech_service/tree/19.0/deltatech_service_consumable
     :alt: dhongu/deltatech_service
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_service_consumable/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-14%20automated%20tests%20%C2%B7%2071%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/19.0/deltatech_service_consumable
     :alt: 14 automated tests · 71% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 Track the consumables of the equipment under a service agreement: what
 was delivered, how much is left and what the deliveries cost.
@@ -36,17 +39,17 @@ was delivered, how much is left and what the deliveries cost.
 - Deliveries for service are prepared from the equipment, with its
   consumables, address and agreement; the delivered products are listed
   on the equipment.
-- A check reports the consumables whose quantity would exceed the
-  allowed maximum.
+- A check method reports the consumables whose quantity would exceed the
+  allowed maximum; it is not run automatically when a delivery is
+  validated.
 
 **Total cost**
 
 - Each validated delivery for service adds its stock value to the cost
-  of the agreement (returns reduce it) and refreshes the totals of the
-  equipment.
+  of the agreement (shown as a negative amount for outgoing deliveries;
+  returns reduce it) and refreshes the totals of the equipment.
 - The agreement shows the total cost and the cost as a percentage of the
-  invoiced amount, recomputed when an invoice is posted; "Recompute
-  costs" rebuilds the total from the deliveries.
+  invoiced amount, recomputed when an invoice is posted.
 
 **Service efficiency report**
 
@@ -63,6 +66,18 @@ The delivery operation type for service is set in the stock settings.
 
 Changelog
 =========
+
+19.0.1.1.12 (2026-12-22)
+------------------------
+
+- Consumable quantity and the transient ``equipment_id`` field now
+  declare ``@api.depends_context("equipment_id")``. Before, the value
+  computed for the first equipment was reused from the cache for the
+  next equipment of the same type read in the same transaction
+  (CONSUMABLE-005).
+- Consultant sheet added; the description no longer promises a
+  "Recompute costs" button or an automatic maximum-quantity check, which
+  the module does not have.
 
 19.0.1.1.11 (2026-10-17)
 ------------------------
