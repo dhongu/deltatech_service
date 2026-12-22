@@ -14,8 +14,9 @@ class AccountInvoice(models.Model):
         # consumurile sunt limitate la facturile curente, deci si la companiile lor
         return self.env["service.consumption"].sudo().search([("invoice_id", "in", self.ids)])
 
-    def action_cancel(self):
-        res = super().action_cancel()
+    def button_cancel(self):
+        # Odoo 19 nu are action_cancel pe account.move: butonul nativ apeleaza button_cancel
+        res = super().button_cancel()
         consumptions = self._get_service_consumptions()
         if consumptions:
             consumptions.write({"state": "draft", "invoice_id": False})
@@ -34,10 +35,10 @@ class AccountInvoice(models.Model):
         # sudo: postarea o poate face si un utilizator fara drepturi pe contracte
         agreements = self.env["service.agreement"].sudo()
         for invoice in self.sudo():
-            if invoice.move_type == "out_invoice":
+            if invoice.move_type in ("out_invoice", "out_refund"):
                 invoice_agreements = invoice.invoice_line_ids.agreement_line_id.agreement_id
-
-                invoice_agreements.write({"last_invoice_id": invoice.id})
+                if invoice.move_type == "out_invoice":
+                    invoice_agreements.write({"last_invoice_id": invoice.id})
                 agreements |= invoice_agreements
 
         agreements.compute_totals()

@@ -225,11 +225,18 @@ class ServiceAgreement(models.Model):
                 if consumption.state == "done":
                     total_consumption += consumption.revenues
                     invoices |= consumption.invoice_id
+            # notele de credit de stornare ale facturilor contractului se scad din total
+            invoices |= self.env["account.move"].search(
+                [("reversed_entry_id", "in", invoices.ids), ("move_type", "=", "out_refund")]
+            )
+            agreement_lines = agreement.with_context(test_active=False).agreement_line
             for invoice in invoices:
                 if invoice.state == "posted":
+                    # total_invoiced e in moneda companiei: se ia valoarea inregistrata in contabilitate
+                    # (balance, cu semn: negativ pe venit), nu o reconversie la cursul zilei
                     for line in invoice.invoice_line_ids:
-                        if line.agreement_line_id in agreement.with_context(test_active=False).agreement_line:
-                            total_invoiced += line.price_subtotal
+                        if line.display_type == "product" and line.agreement_line_id in agreement_lines:
+                            total_invoiced -= line.balance
             agreement.write(
                 {
                     "total_invoiced": total_invoiced,
@@ -391,6 +398,18 @@ class ServiceAgreement(models.Model):
         # compania utilizatorului, jurnalul ultimului consum) nu sunt un contract stabil
         for company in agreements.company_id:
             company_agreements = agreements.filtered(lambda a, c=company: a.company_id == c)
+            # fara jurnal nu se pregatesc consumurile: contractul ar iesi din selectie
+            # (consum deja in perioada) si nu ar mai fi reluat de automatizare
+            no_journal = company_agreements.filtered(lambda a: not self._get_auto_billing_journal(a))
+            if no_journal:
+                _logger.warning(
+                    "Billing automation: no sale journal for company %s, agreements %s skipped.",
+                    company.name,
+                    no_journal.mapped("name"),
+                )
+                company_agreements -= no_journal
+            if not company_agreements:
+                continue
             preparation = (
                 self.env["service.billing.preparation"]
                 .with_company(company)

@@ -203,7 +203,11 @@ Repartizează o cantitate sau o valoare pe consumurile selectate:
 - **Tip repartizare** *Cantitate*: cu **Mod** *Fix* fiecare consum primește cantitatea introdusă; cu *Divide*,
   cantitatea se împarte egal între consumuri;
 - **Tip repartizare** *Valoare*: valoarea se împarte egal între consumuri, fiecare devenind o linie cu
-  cantitatea 1; **Adaugă la existent** adună valoarea la cea de pe consum, altfel o înlocuiește.
+  cantitatea 1; **Adaugă la existent** adună valoarea la cea de pe consum, altfel o înlocuiește;
+- **Referință**: la *Cantitate* și la *Valoare* fără **Adaugă la existent**, textul înlocuiește referința
+  consumurilor (câmp gol = referința se șterge). La *Valoare* cu **Adaugă la existent**, textul se lipește, fără spațiu,
+  la referința existentă; un consum fără referință primește textul introdus. Fereastra modifică doar consumurile nefacturate ale produsului ales. Câmpul vine completat cu referința
+  ultimului consum selectat: ștergeți-l sau scrieți doar textul nou.
 
 ![Fereastra Distribuție: tip repartizare Cantitate, mod Fix, produs Suport tehnic (ore) și cantitate 10; câmpurile Tip repartizare, Mod și Cantitate sunt marcate](../static/description/09_distributie.png)
 
@@ -257,7 +261,10 @@ al meniului: se afișează doar jurnalele marcate „Factură servicii”.
 Factura este una standard. În plus apare butonul **Consum**, care deschide consumurile asociate. Verificați liniile
 (serviciu, cont de venit, taxe, valoare), nota „Conform contractului …” și totalurile, apoi **Confirmă** (postează) factura.
 La postare, contractul reține **Ultima factură** și își recalculează **Data următoarei facturi** și totalurile.
-Anularea sau ștergerea facturii readuce consumurile în starea *Fără factură*.
+Anularea sau ștergerea facturii readuce consumurile în starea *Fără factură*: la **Anulează** (butonul standard al
+facturii) consumurile se dezleagă de factură, pot fi facturate din nou, iar totalul facturat al contractului se recalculează.
+Folosiți **Anulează** numai pentru o factură netransmisă în e-Factura. O factură transmisă se stornează cu notă de credit;
+după stornare consumurile rămân *Cu factură*, legate de factura inițială, iar pentru refacturare pregătiți un consum nou (sau o corecție).
 
 ![Factura de client INV/2026/00001 postată pentru Ferma Verde SRL: două linii de serviciu (1.500 și 1.200 lei) cu TVA 21%, nota Conform contractului AG/00001 și butonul Consum marcat](../static/description/13_factura_servicii.png)
 
@@ -266,8 +273,13 @@ Anularea sau ștergerea facturii readuce consumurile în starea *Fără factură
 **Meniu:** Serviciu → Contract → Contracte → contractul facturat.
 
 Contractul arată **Ultima factură**, **Data ultimei facturi**, noua **Data următoarei facturi**, iar butonul **Facturat**
-arată totalul facturat. **Venituri** adună consumurile facturate. Dacă totalurile nu par la zi (de exemplu după o
-modificare directă în baza de date), din listă selectați contractele și rulați **Acțiune → Actualizează veniturile**.
+arată totalul facturat, **în moneda companiei**. Pentru facturile în valută se adună valoarea fără TVA înregistrată în
+contul de venit, la cursul folosit pe factură (cursul BNR de la data exigibilității TVA, de regulă data facturii;
+art. 290 alin. (2) Cod fiscal, pct. 319 OMFP 1802/2014). Notele de credit de stornare se scad din total la postare; o notă de credit creată manual, nelegată de factură, nu modifică totalul.
+**Venituri** adună consumurile facturate. Nota de credit care stornează o factură în valută se emite la cursul
+facturii inițiale (HG 1/2016, Titlul VII, pct. 25 alin. (2)); verificați cursul de lângă monedă înainte de **Confirmă**.
+Dacă totalurile nu par la zi (de exemplu după o modificare directă în baza de date), din listă selectați contractele
+și rulați **Acțiune → Actualizează veniturile**.
 
 ![Contractul AG/00001 după facturare: Ultima factură INV/2026/00001, data ultimei facturi 30 nov., Data următoarei facturi luna viitoare și butonul Facturat cu 2.700 lei; primele două câmpuri și butonul sunt marcate](../static/description/14_contract_dupa_facturare.png)
 
@@ -300,7 +312,10 @@ La o notă de credit rezultată din corecții, înregistrarea se inversează (Dr
 - **facturarea automată**: acțiunea planificată **Automatizare facturare** rulează zilnic și, pentru contractele
   *În curs* cu automatizarea *Auto* care sunt scadente (sau restante) și nu au deja consum în luna curentă,
   pregătește consumurile și emite facturile în ciornă. Cere **exact o perioadă de serviciu** pentru luna curentă
-  și un jurnal de vânzări pe companie; contractele cu o corecție fără factură inițială sunt sărite.
+  și un jurnal de vânzări (de pe tipul de contract sau, în lipsă, al companiei); contractele cu o corecție fără factură inițială sunt sărite: consumurile lor rămân *Fără factură* și acțiunea nu le mai reia, deci se facturează manual după ce postați factura inițială. Un contract
+  al cărui jurnal de vânzări lipsește (nici pe tipul de contract, nici pe companie) este sărit, cu un avertisment în
+  jurnalul serverului (îl verifică administratorul), și **nu primește consumuri**; după ce configurați jurnalul, acțiunea îl preia
+  la următoarea rulare zilnică.
 
 **Ce rămâne manual:**
 - crearea contractelor și activarea lor;
@@ -327,6 +342,8 @@ se modifică numai din modul dezvoltator sau din import; implicit toate contract
 - [ ] După postare, contractul afișează **Ultima factură** și o nouă **Data următoarei facturi**.
 - [ ] Corecția (cantitate negativă) trimite la factura inițială și folosește TVA-ul acesteia.
 - [ ] Facturarea nu amestecă clienți diferiți pe aceeași factură.
+- [ ] După anularea unei facturi postate, consumurile ei sunt din nou *Fără factură*, iar **Facturat** de pe contract scade cu valoarea ei.
+- [ ] Pentru un contract cu facturi în valută, **Facturat** este exprimat în moneda companiei și se potrivește cu valoarea fără TVA din notele contabile (suma liniilor de venit 704 din tabul Elemente jurnal, minus notele de credit).
 
 ## 9. Mesaje de eroare frecvente
 
@@ -340,6 +357,7 @@ se modifică numai din modul dezvoltator sau din import; implicit toate contract
 | Referința trebuie să fie unică! | Același număr de contract pentru același partener și companie | Alegeți altă referință |
 | Nu se poate șterge un contract care nu e în stadiul ciornă | Contractul e în curs sau terminat | Setați contractul în ciornă (sau închideți-l) |
 | Nu puteți șterge un consum de servicii care este facturat. | Consumul are factură | Anulați mai întâi factura |
+| Avertisment în jurnalul serverului: „no sale journal for company … agreements … skipped” | Automatizarea nu găsește jurnal de vânzări pentru contract; nu s-au creat consumuri | Setați jurnalul pe tipul de contract sau un jurnal de vânzări pe companie |
 | Nu există consumuri! | Modificarea de preț nu găsește consumuri nefacturate cu produsul ales | Alegeți produsul corect sau consumuri nefacturate |
 
 ## 10. Capturi de ecran
