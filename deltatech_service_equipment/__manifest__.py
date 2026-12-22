@@ -5,7 +5,7 @@
 {
     "name": "Services Equipment",
     "summary": "Service Equipment Management",
-    "version": "19.0.1.1.20",
+    "version": "19.0.1.1.21",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Services/Equipment",
@@ -17,7 +17,7 @@
         "stock",
         #  "deltatech_download",  # for excel report
     ],
-    "external_dependencies": {"python": ["xlwt"]},
+    "external_dependencies": {"python": ["xlsxwriter"]},
     "license": "OPL-1",
     "consultant_sheet": "full",
     "data": [

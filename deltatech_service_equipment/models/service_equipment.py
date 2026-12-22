@@ -249,10 +249,10 @@ class ServiceEquipment(models.Model):
         return action
 
     def create_meters_button(self):
-        categs = self.env["service.meter.category"]
         for equi in self:
-            for template in equi.type_id.template_meter_ids:
-                categs |= template.meter_categ_id
+            # categoriile se strang separat pentru fiecare echipament; cele pentru care
+            # echipamentul are deja contor se sar, ca apelul repetat sa nu dubleze contoarele
+            categs = equi.type_id.template_meter_ids.meter_categ_id - equi.meter_ids.meter_categ_id
             for categ in categs:
                 equi.meter_ids.create(
                     {
