@@ -522,7 +522,12 @@ class ServiceNotification(models.Model):
             context["default_order_line"] = []
             for item in self.item_ids:
                 value = sale_line._prepare_service_line_values(
-                    sale_order, item.product_id, item.quantity, name=item.name, route=route
+                    sale_order,
+                    item.product_id,
+                    item.quantity,
+                    name=item.name,
+                    route=route,
+                    uom=item.product_uom,
                 )
                 context["default_order_line"] += [Command.create(value)]
             for item in self.operation_ids:

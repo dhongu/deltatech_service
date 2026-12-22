@@ -19,9 +19,9 @@ Services Maintenance
 .. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
     :target: https://github.com/dhongu/deltatech_service/blob/19.0/deltatech_service_maintenance/readme/FISA_CONSULTANT.md
     :alt: Fișă consultant
-.. |badge_tests| image:: https://img.shields.io/badge/-46%20automated%20tests%20%C2%B7%2072%25%20code%20coverage-2ea44f.png
+.. |badge_tests| image:: https://img.shields.io/badge/-54%20automated%20tests%20%C2%B7%2072%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/19.0/deltatech_service_maintenance
-    :alt: 46 automated tests · 72% code coverage
+    :alt: 54 automated tests · 72% code coverage
 
 |badge1| |badge2| |badge_fisa| |badge_tests|
 
@@ -237,6 +237,20 @@ Usage
 
 Changelog
 =========
+
+19.0.1.3.1 (2026-12-22)
+-----------------------
+
+- A backorder or a return of a transfer created from a warranty keeps
+  the warranty, also when the transfer was reopened from the Stock menu.
+  The approver check and the update of the warranty costs now apply to
+  them too.
+- The availability of the service order components converts the quantity
+  into the unit of the product before comparing it with the stock (2
+  dozen need 24 units).
+- The sale order created from a notification or from a service order
+  keeps the unit of the source line; on an existing quotation the
+  quantity is converted into the unit of the line found.
 
 19.0.1.3.0 (2026-12-02)
 -----------------------

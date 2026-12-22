@@ -60,13 +60,16 @@ class SaleOrderLine(models.Model):
     _inherit = "sale.order.line"
 
     @api.model
-    def _prepare_service_line_values(self, order, product, quantity, name=None, route=None):
+    def _prepare_service_line_values(self, order, product, quantity, name=None, route=None, uom=None):
         """Values of a quotation line generated from a service document.
 
         Odoo 19 removed ``product_id_change()``: description, price, unit and taxes are
         computed fields of the sale line, read here from a new line of the given order.
         """
         values = {"product_id": product.id, "product_uom_qty": quantity}
+        if uom:
+            # keep the unit of the source line: the quantity is expressed in it
+            values["product_uom_id"] = uom.id
         if name:
             values["name"] = name
         if route:
