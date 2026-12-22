@@ -10,15 +10,15 @@ how much is left and what the deliveries cost.
   minus the usage read from the equipment meter in the same unit.
 - Deliveries for service are prepared from the equipment, with its consumables, address
   and agreement; the delivered products are listed on the equipment.
-- A check reports the consumables whose quantity would exceed the allowed maximum.
+- A check method reports the consumables whose quantity would exceed the allowed maximum; it is not run automatically when a delivery is validated.
 
 **Total cost**
 
 - Each validated delivery for service adds its stock value to the cost of the agreement
-  (returns reduce it) and refreshes the totals of the equipment.
+  (shown as a negative amount for outgoing deliveries; returns reduce it) and refreshes the
+  totals of the equipment.
 - The agreement shows the total cost and the cost as a percentage of the invoiced amount,
-  recomputed when an invoice is posted; "Recompute costs" rebuilds the total from the
-  deliveries.
+  recomputed when an invoice is posted.
 
 **Service efficiency report**
 

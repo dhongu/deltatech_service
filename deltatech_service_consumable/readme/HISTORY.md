@@ -4,6 +4,8 @@
   `@api.depends_context("equipment_id")`. Before, the value computed for the first
   equipment was reused from the cache for the next equipment of the same type read in the
   same transaction (CONSUMABLE-005).
+- Consultant sheet added; the description no longer promises a "Recompute costs" button
+  or an automatic maximum-quantity check, which the module does not have.
 
 ## 19.0.1.1.11 (2026-10-17)
 
