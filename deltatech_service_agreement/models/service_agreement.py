@@ -227,9 +227,14 @@ class ServiceAgreement(models.Model):
                     invoices |= consumption.invoice_id
             for invoice in invoices:
                 if invoice.state == "posted":
+                    company = invoice.company_id
+                    rate_date = invoice.invoice_date or invoice.date or fields.Date.context_today(self)
                     for line in invoice.invoice_line_ids:
                         if line.agreement_line_id in agreement.with_context(test_active=False).agreement_line:
-                            total_invoiced += line.price_subtotal
+                            # total_invoiced e in moneda companiei: fiecare linie se converteste separat
+                            total_invoiced += line.currency_id._convert(
+                                line.price_subtotal, company.currency_id, company, rate_date
+                            )
             agreement.write(
                 {
                     "total_invoiced": total_invoiced,
@@ -391,6 +396,18 @@ class ServiceAgreement(models.Model):
         # compania utilizatorului, jurnalul ultimului consum) nu sunt un contract stabil
         for company in agreements.company_id:
             company_agreements = agreements.filtered(lambda a, c=company: a.company_id == c)
+            # fara jurnal nu se pregatesc consumurile: contractul ar iesi din selectie
+            # (consum deja in perioada) si nu ar mai fi reluat de automatizare
+            no_journal = company_agreements.filtered(lambda a: not self._get_auto_billing_journal(a))
+            if no_journal:
+                _logger.warning(
+                    "Billing automation: no sale journal for company %s, agreements %s skipped.",
+                    company.name,
+                    no_journal.mapped("name"),
+                )
+                company_agreements -= no_journal
+            if not company_agreements:
+                continue
             preparation = (
                 self.env["service.billing.preparation"]
                 .with_company(company)

@@ -156,6 +156,17 @@ class TestAgreementMultiCompany(AccountTestInvoicingCommon):
         self.assertEqual(invoice.amount_untaxed_signed, 100.0)
         self.assertEqual(consumption.revenues, 100.0)
 
+    def test_total_invoiced_converted_to_company_currency(self):
+        """AGREEMENT-013: total_invoiced se aduna in moneda companiei, nu in moneda facturii."""
+        journal_eur = self.journal_a.copy({"name": "Sales EUR", "code": "SEUR2", "currency_id": self.eur.id})
+        consumption = self._create_consumption(self.agreement_a)
+        invoice = self._bill(consumption, self.company_a, journal_eur)
+        invoice.action_post()
+        self.assertEqual(invoice.currency_id, self.eur)
+        self.assertEqual(invoice.amount_untaxed, 200.0)
+        self.assertEqual(self.agreement_a.total_invoiced, invoice.amount_untaxed_signed)
+        self.assertEqual(self.agreement_a.total_invoiced, 100.0)
+
     def test_billing_rejects_consumption_of_other_company(self):
         consumption = self._create_consumption(self.agreement_a)
         wizard = (

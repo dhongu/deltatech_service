@@ -30,6 +30,70 @@ class AgreementP2Common(AgreementBillingCommon):
 
 
 @tagged("post_install", "-at_install")
+class TestAgreementConsumptionFlows(AgreementP2Common):
+    """AGREEMENT-012/014/008."""
+
+    def test_distribution_reference_on_consumption_without_name(self):
+        """AGREEMENT-012: referinta noua se aplica si unui consum fara referinta."""
+        agreement = self._create_agreement("DIST-3", price=10.0)
+        consumption = self._consumption(agreement, 1, price_unit=10.0)
+        self.assertFalse(consumption.name)
+        wizard = (
+            self.env["service.distribution"]
+            .with_context(active_ids=consumption.ids)
+            .create(
+                {
+                    "product_id": self.service_product.id,
+                    "quantity": 1,
+                    "amount": 5.0,
+                    "type": "val",
+                    "add_values": True,
+                    "reference": "REF-NEW",
+                }
+            )
+        )
+        wizard.do_distribution()
+        self.assertEqual(consumption.name, "REF-NEW")
+        self.assertEqual(consumption.price_unit, 15.0)
+
+    def test_native_cancel_releases_consumptions(self):
+        """AGREEMENT-014: butonul nativ de anulare (button_cancel) elibereaza consumurile."""
+        agreement = self._create_agreement("CANC-1", price=10.0)
+        consumption = self._consumption(agreement, 1, price_unit=10.0)
+        wizard = (
+            self.env["service.billing"]
+            .with_context(active_ids=consumption.ids)
+            .create({"company_id": self.env.company.id, "journal_id": self.journal.id})
+        )
+        move = self.env["account.move"].search(wizard.do_billing()["domain"])
+        self.assertEqual(consumption.state, "done")
+        move.action_post()
+        self.assertEqual(agreement.total_invoiced, 10.0)
+        move.button_cancel()
+        self.assertEqual(move.state, "cancel")
+        self.assertEqual(consumption.state, "draft")
+        self.assertFalse(consumption.invoice_id)
+        self.assertEqual(agreement.total_invoiced, 0.0)
+
+    def test_cron_without_journal_does_not_prepare_consumptions(self):
+        """AGREEMENT-008: fara jurnal nu se creeaza consumuri; dupa configurare cron-ul reia contractul."""
+        agreement = self._create_agreement("NOJ-1", automation="auto")
+        agreement.next_date_invoice = self.today
+        agreement.type_id.journal_id = False
+        self.env["account.journal"].search([("type", "=", "sale"), ("company_id", "=", agreement.company_id.id)]).write(
+            {"active": False}
+        )
+        self.env["service.agreement"].make_billing_automation()
+        self.assertFalse(self.env["service.consumption"].search([("agreement_id", "=", agreement.id)]))
+        agreement.type_id.journal_id = self.journal
+        self.journal.active = True
+        self.env["service.agreement"].make_billing_automation()
+        consumption = self.env["service.consumption"].search([("agreement_id", "=", agreement.id)])
+        self.assertEqual(len(consumption), 1)
+        self.assertTrue(consumption.invoice_id)
+
+
+@tagged("post_install", "-at_install")
 class TestAgreementGroupedUom(AgreementP2Common):
     """AGREEMENT-002: gruparea pe serviciu nu aduna cantitati in unitati de masura diferite."""
 

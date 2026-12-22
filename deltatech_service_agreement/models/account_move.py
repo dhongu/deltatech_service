@@ -14,8 +14,9 @@ class AccountInvoice(models.Model):
         # consumurile sunt limitate la facturile curente, deci si la companiile lor
         return self.env["service.consumption"].sudo().search([("invoice_id", "in", self.ids)])
 
-    def action_cancel(self):
-        res = super().action_cancel()
+    def button_cancel(self):
+        # Odoo 19 nu are action_cancel pe account.move: butonul nativ apeleaza button_cancel
+        res = super().button_cancel()
         consumptions = self._get_service_consumptions()
         if consumptions:
             consumptions.write({"state": "draft", "invoice_id": False})

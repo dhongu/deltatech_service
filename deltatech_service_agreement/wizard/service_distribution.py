@@ -78,7 +78,7 @@ class ServiceDistribution(models.TransientModel):
                     # valoarea existenta (cantitate x pret) se pastreaza, cantitatea devine 1
                     crt_value = cons.quantity * cons.price_unit + price_unit
                     if self.reference:
-                        name = cons.name + self.reference
+                        name = (cons.name or "") + self.reference
                     else:
                         name = cons.name
                     cons.write({"quantity": 1, "price_unit": crt_value, "name": name})
