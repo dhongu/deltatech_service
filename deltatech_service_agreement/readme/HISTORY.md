@@ -1,8 +1,9 @@
 ## 19.0.2.0.22 (2026-12-22)
 
 - **Fixed** (AGREEMENT-013): the contract "Total invoiced" added the invoice lines in the invoice currency
-  and showed the sum as company currency. Each line is now converted to the company currency
-  (at the invoice date) before it is added.
+  and showed the sum as company currency. It now adds, line by line, the amount posted in the accounts
+  (company currency, at the rate of the invoice), and the credit notes that reverse the invoices of the
+  contract are subtracted as soon as they are posted.
 - **Fixed** (AGREEMENT-012): the distribution wizard failed with an error when a new reference was added to
   a consumption that had no reference. The missing reference is now treated as empty.
 - **Fixed** (AGREEMENT-014): the native invoice cancel button did not release the consumptions, because the

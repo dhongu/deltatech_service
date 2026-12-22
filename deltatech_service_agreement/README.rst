@@ -241,6 +241,30 @@ Limitations
 Changelog
 =========
 
+19.0.2.0.22 (2026-12-22)
+------------------------
+
+- **Fixed** (AGREEMENT-013): the contract "Total invoiced" added the
+  invoice lines in the invoice currency and showed the sum as company
+  currency. It now adds, line by line, the amount posted in the accounts
+  (company currency, at the rate of the invoice), and the credit notes
+  that reverse the invoices of the contract are subtracted as soon as
+  they are posted.
+- **Fixed** (AGREEMENT-012): the distribution wizard failed with an
+  error when a new reference was added to a consumption that had no
+  reference. The missing reference is now treated as empty.
+- **Fixed** (AGREEMENT-014): the native invoice cancel button did not
+  release the consumptions, because the hook was on ``action_cancel``,
+  which does not exist on ``account.move`` in Odoo 19. The hook is now
+  on ``button_cancel``: the consumptions return to draft, unlinked from
+  the invoice, and the totals are recomputed.
+- **Fixed** (AGREEMENT-008): the billing automation prepared the
+  consumptions before it looked for the sale journal. Without a journal
+  the consumptions stayed uninvoiced and the contract was no longer
+  selected on the next run. The journal is now checked first: a contract
+  without journal is skipped, with a warning, and no consumption is
+  created for it.
+
 19.0.2.0.21 (2026-11-24)
 ------------------------
 

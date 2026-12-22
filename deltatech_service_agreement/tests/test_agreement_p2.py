@@ -75,6 +75,27 @@ class TestAgreementConsumptionFlows(AgreementP2Common):
         self.assertFalse(consumption.invoice_id)
         self.assertEqual(agreement.total_invoiced, 0.0)
 
+    def test_total_invoiced_subtracts_credit_note(self):
+        """AGREEMENT-013: nota de credit de stornare scade din total (valoarea inregistrata, cu semn)."""
+        agreement = self._create_agreement("CN-1", price=10.0)
+        consumption = self._consumption(agreement, 2, price_unit=10.0)
+        wizard = (
+            self.env["service.billing"]
+            .with_context(active_ids=consumption.ids)
+            .create({"company_id": self.env.company.id, "journal_id": self.journal.id})
+        )
+        move = self.env["account.move"].search(wizard.do_billing()["domain"])
+        move.action_post()
+        self.assertEqual(agreement.total_invoiced, 20.0)
+        reversal = (
+            self.env["account.move.reversal"]
+            .with_context(active_model="account.move", active_ids=move.ids)
+            .create({"journal_id": move.journal_id.id})
+        )
+        credit_note = self.env["account.move"].browse(reversal.refund_moves()["res_id"])
+        credit_note.action_post()
+        self.assertEqual(agreement.total_invoiced, 0.0)
+
     def test_cron_without_journal_does_not_prepare_consumptions(self):
         """AGREEMENT-008: fara jurnal nu se creeaza consumuri; dupa configurare cron-ul reia contractul."""
         agreement = self._create_agreement("NOJ-1", automation="auto")

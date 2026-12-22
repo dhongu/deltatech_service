@@ -225,16 +225,18 @@ class ServiceAgreement(models.Model):
                 if consumption.state == "done":
                     total_consumption += consumption.revenues
                     invoices |= consumption.invoice_id
+            # notele de credit de stornare ale facturilor contractului se scad din total
+            invoices |= self.env["account.move"].search(
+                [("reversed_entry_id", "in", invoices.ids), ("move_type", "=", "out_refund")]
+            )
+            agreement_lines = agreement.with_context(test_active=False).agreement_line
             for invoice in invoices:
                 if invoice.state == "posted":
-                    company = invoice.company_id
-                    rate_date = invoice.invoice_date or invoice.date or fields.Date.context_today(self)
+                    # total_invoiced e in moneda companiei: se ia valoarea inregistrata in contabilitate
+                    # (balance, cu semn: negativ pe venit), nu o reconversie la cursul zilei
                     for line in invoice.invoice_line_ids:
-                        if line.agreement_line_id in agreement.with_context(test_active=False).agreement_line:
-                            # total_invoiced e in moneda companiei: fiecare linie se converteste separat
-                            total_invoiced += line.currency_id._convert(
-                                line.price_subtotal, company.currency_id, company, rate_date
-                            )
+                        if line.display_type == "product" and line.agreement_line_id in agreement_lines:
+                            total_invoiced -= line.balance
             agreement.write(
                 {
                     "total_invoiced": total_invoiced,
