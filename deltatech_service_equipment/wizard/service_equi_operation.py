@@ -54,22 +54,23 @@ class ServiceEquiOperation(models.TransientModel):
         # citirea introdusa sa fie egala cu ultima citire de pe contor
         # ultima citire trebuie sa fie facturata
         # sau echipamentul sa nu aiba linii cu contori
-        can_remove = True
-        # check if equipment has lines with meters
-        agreement_lines = self.agreement_id.agreement_line.filtered(
-            lambda li, equipment_id=self.equipment_id: li.equipment_id == equipment_id and li.meter_id
-        )
-        if agreement_lines:
-            for reading in self.items:
-                last_meter_reading_id = reading.meter_id.last_meter_reading_id
-                # ultima citire trebuie sa fie egala cu citirea actuala
-                if last_meter_reading_id.counter_value != reading.counter_value:
-                    can_remove = False
-                # ultima citire trebuie sa aiba consum generat
-                if not last_meter_reading_id.consumption_id:
-                    can_remove = False
-
-        self.can_remove = can_remove
+        # Liniile de contract se cauta dupa echipament: la Removal campul agreement_id al
+        # asistentului este ascuns si gol.
+        for wizard in self:
+            can_remove = True
+            agreement_lines = self.env["service.agreement.line"].search(
+                [("equipment_id", "=", wizard.equipment_id.id), ("meter_id", "!=", False)]
+            )
+            if agreement_lines:
+                for reading in wizard.items:
+                    last_meter_reading_id = reading.meter_id.last_meter_reading_id
+                    # ultima citire trebuie sa fie egala cu citirea actuala
+                    if last_meter_reading_id.counter_value != reading.counter_value:
+                        can_remove = False
+                    # ultima citire trebuie sa aiba consum generat
+                    if not last_meter_reading_id.consumption_id:
+                        can_remove = False
+            wizard.can_remove = can_remove
 
     def do_operation(self):
         counters = ""

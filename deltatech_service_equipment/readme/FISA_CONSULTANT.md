@@ -145,9 +145,11 @@ bază se poate apăsa și schimbă starea fără client, citiri sau istoric.
 
 ![Echipament disponibil, cu butoanele de operații](screenshots/04_echipament_disponibil.png)
 
-**Creează contoare** creează câte un contor pentru fiecare șablon al categoriei. Înainte de prima
-citire, completați pe fiecare contor **Valoare inițială** = indexul de la punerea în funcțiune
-(vezi Pasul 5 și limitările). Apăsați butonul **pe câte un echipament**, nu pe o selecție.
+**Creează contoare** creează câte un contor pentru fiecare categorie de contor din șabloanele
+categoriei echipamentului. Butonul dispare după ce echipamentul are contoare: un șablon adăugat
+ulterior pe categorie nu se mai preia prin buton, deci creați contorul lipsă manual, din tab-ul *Contoare* al fișei echipamentului.
+Înainte de prima citire, completați pe fiecare contor **Valoare inițială** = indexul de la punerea
+în funcțiune (vezi Pasul 5 și limitările).
 
 ### Pasul 2 — Instalarea la client
 
@@ -254,8 +256,9 @@ Alegeți **Perioada** de facturare a consumului rămas și introduceți indexul 
 **Aplică**:
 - creează citirea de dezinstalare și pregătește consumul rămas pe perioada aleasă (consumul se
   facturează apoi ca în Pasul 6);
-- refuză dezinstalarea („Trebuie să facturați consumul înainte de dezinstalare”) dacă citirea de
-  dezinstalare nu intră în consum, de exemplu când data ei e după sfârșitul perioadei alese;
+- refuză dezinstalarea („Trebuie să facturați consumul înainte de dezinstalare”) dacă echipamentul
+  are linii de contract cu contor și citirea de dezinstalare nu intră în consum, de exemplu când data
+  ei e după sfârșitul perioadei alese. La refuz nu se salvează nimic, nici citirea, nici consumul;
 - trece echipamentul în **Disponibil**, fără client și fără contract, și dezactivează liniile lui de
   contract;
 - scrie în istoric „Dezinstalare echipament de la …”.
@@ -383,12 +386,12 @@ sau introdusă cu dată în trecut ajunge direct pe factură.
 - **Data implicită a facturii** vine din *Data următoarei facturi client* și poate fi înaintea
   citirilor facturate; se corectează cu **Schimbă data facturii** pe consumuri.
 - **Liniile de contract create de „Adaugă la contract” au prețul 1**.
+- **Un șablon de contor adăugat ulterior pe categorie** nu se preia prin **Creează contoare** (butonul
+  dispare după primul contor). Creați contorul lipsă manual.
 - **Datele din istoric** sunt ziua operației, nu data din asistent.
 - **„Elimină din contract” dezinstalează echipamentul**, nu doar îl scoate din contract, și crapă
   („Există deja o linie de contract în această perioadă!”) dacă perioada aleasă a fost deja
   pregătită pentru facturare.
-- **„Creează contoare” pe mai multe echipamente deodată** dă fiecărui echipament și contoarele
-  categoriilor celorlalte. Apăsați-l pe câte un echipament.
 - **Starea echipamentului are alte valori decât în modulul de bază** (*Disponibil, În instalare,
   Instalat, Inactiv, De rezervă* în loc de *Activ, Defect, În reparație…*), iar fișa afișează **două
   bare de stare**. Bara din modulul de bază se poate apăsa: schimbați starea doar prin asistenți.

@@ -1,3 +1,14 @@
+## 19.0.1.1.21 (2026-12-22)
+
+- Uninstall: the check "You must bill consumption before uninstalling" now looks at the agreement
+  lines of the equipment. It read the hidden, empty *Agreement* field of the wizard, so it never
+  blocked (#232).
+- The dependency of the XLS export is `xlsxwriter` (the one the code uses and Odoo already ships),
+  not `xlwt` (#232).
+- **Create meters** on several equipment: each equipment gets only the meter categories of its own
+  type, and categories that already have a meter on it are skipped, so a repeated call does not
+  duplicate meters (EQUIPMENT-003, #169).
+
 ## 19.0.1.1.20 (2026-11-11)
 
 - Apps Store page: a fuller description (what the module does, the problem it solves, its main functions, dependencies and limits). No change in behavior.
