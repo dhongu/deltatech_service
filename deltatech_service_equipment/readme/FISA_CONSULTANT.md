@@ -200,6 +200,8 @@ modulul de bază. Asistentul propune valoarea estimată la data aleasă și aver
 mică decât ultima citire sau la citiri ulterioare datei. Citirile se pot introduce și direct din
 *Citiri contoare* (vezi fișa `deltatech_service_equipment_base`).
 
+![Asistentul de introducere a citirilor](screenshots/12_citiri.png)
+
 Pe echipamentele cu piese, verificări sau măsurători, un *Utilizator* nu poate deschide fișa (vezi
 fișa modulului de bază). Tehnicianul introduce atunci citirile din *Serviciu → Serviciu → Citiri
 contoare*.
@@ -264,6 +266,8 @@ Alegeți **Perioada** de facturare a consumului rămas și introduceți indexul 
 - scrie în istoric „Dezinstalare echipament de la …”.
 
 Alegeți o perioadă **încă nepregătită** pentru acel contract (vezi limitările).
+
+![Asistentul de dezinstalare, cu perioada aleasă](screenshots/13_dezinstalare.png)
 
 ### Pasul 8 — Istoricul
 
@@ -344,6 +348,8 @@ compania **Demo Service Imprimante SRL**, cu planul de conturi RO și datele dem
 | 9 | `09_consumuri.png` | Consumul calculat din citiri |
 | 10 | `10_factura.png` | Factura client, cu **Exportă contoarele în XLS** |
 | 11 | `11_istoric.png` | Istoricul operațiilor |
+| 12 | `12_citiri.png` | Asistentul **Introducere citiri contoare** (Pasul 4) |
+| 13 | `13_dezinstalare.png` | Asistentul de dezinstalare, cu **Perioada** completată (Pasul 7) |
 
 Regenerare:
 

@@ -51,6 +51,36 @@ async () => {
 }
 """
 
+# Deschide asistentul din antetul fișei echipamentului (%(match)s), alege perioada (%(period)s,
+# dacă e dată) și introduce în primul contor indexul %(value)s, mai mare decât ultima citire.
+JS_WIZARD = """
+async () => {
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    [...document.querySelectorAll('.o_form_statusbar button, .o_statusbar_buttons button')]
+        .find((b) => %(match)s.test(b.textContent)).click();
+    await sleep(2500);
+    const period = %(period)s;
+    if (period) {
+        const input = document.querySelector('.modal div[name="service_period_id"] input');
+        input.focus();
+        input.click();
+        await sleep(1500);
+        [...document.querySelectorAll('.o-autocomplete--dropdown-item')]
+            .find((i) => i.textContent.includes(period)).click();
+        await sleep(1500);
+    }
+    document.querySelector('.modal td[name="counter_value"]').click();
+    await sleep(1000);
+    const cell = document.querySelector('.modal td[name="counter_value"] input');
+    cell.value = "%(value)s";
+    cell.dispatchEvent(new Event("input", {bubbles: true}));
+    cell.dispatchEvent(new Event("change", {bubbles: true}));
+    await sleep(500);
+    document.querySelector('.modal .modal-title').click();
+    await sleep(2000);
+}
+"""
+
 
 @tagged("-at_install", "post_install", "fise_screenshots")
 class TestServiceEquipmentFlowScreenshots(AccountTestInvoicingCommon, ScreenshotCase or object):
@@ -332,5 +362,40 @@ class TestServiceEquipmentFlowScreenshots(AccountTestInvoicingCommon, Screenshot
                     "wait": ".o_list_view",
                     "settle": 2000,
                 },
+            ]
+        )
+
+        # Pasul 4 — asistentul de introducere a citirilor, deschis pe echipamentul instalat
+        # Pasul 7 — asistentul de dezinstalare, cu perioada încă nepregătită (luna curentă)
+        today = fields.Date.today()
+        self.env["service.date.range"].create(
+            {
+                "name": today.strftime("%m/%Y"),
+                "date_start": today.replace(day=1),
+                "date_end": today.replace(day=1) + relativedelta(months=1, days=-1),
+            }
+        )
+        self._capture(
+            [
+                self._form(
+                    self.act_equipment,
+                    self.equipment,
+                    "12_citiri.png",
+                    eval=JS_WIZARD
+                    % {"match": "/^\\s*(Adaugă citiri|Add Readings)\\s*$/", "period": "null", "value": "18.200"},
+                    eval_wait=1500,
+                ),
+                self._form(
+                    self.act_equipment,
+                    self.equipment,
+                    "13_dezinstalare.png",
+                    eval=JS_WIZARD
+                    % {
+                        "match": "/^\\s*(Elimină din contract|Remove from Agreement)\\s*$/",
+                        "period": f'"{today.strftime("%m/%Y")}"',
+                        "value": "18.200",
+                    },
+                    eval_wait=1500,
+                ),
             ]
         )
