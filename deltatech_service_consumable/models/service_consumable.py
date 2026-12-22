@@ -2,7 +2,7 @@
 # See README.rst file on addons root folder for license details
 
 
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.exceptions import RedirectWarning
 from odoo.tools.safe_eval import safe_eval
 
@@ -45,12 +45,14 @@ class ServiceConsumableItem(models.Model):
         help="Maximum Quantity allowed",
     )
 
+    @api.depends_context("equipment_id")
     def _compute_equipment_id_view(self):
         eq_id = self.env.context.get("equipment_id")
         equipment = self.env["service.equipment"].browse(eq_id) if eq_id else self.env["service.equipment"]
         for rec in self:
             rec.equipment_id = equipment
 
+    @api.depends_context("equipment_id")
     def _compute_quantity(self):
         get_param = self.env["ir.config_parameter"].sudo().get_param
         # todo: se pus acest tip intr-un camp din companie

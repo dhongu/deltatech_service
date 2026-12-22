@@ -1,3 +1,10 @@
+## 19.0.1.1.12 (2026-12-22)
+
+- Consumable quantity and the transient `equipment_id` field now declare
+  `@api.depends_context("equipment_id")`. Before, the value computed for the first
+  equipment was reused from the cache for the next equipment of the same type read in the
+  same transaction (CONSUMABLE-005).
+
 ## 19.0.1.1.11 (2026-10-17)
 
 - Own module description and summary (consumables per equipment, delivery costs per
