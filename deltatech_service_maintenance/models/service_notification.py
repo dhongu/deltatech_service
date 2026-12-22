@@ -629,18 +629,26 @@ class ServiceNotificationItem(models.Model):
             action["context"]["warehouse"] = warehouse.id
         return action
 
-    @api.depends("product_id", "quantity")
+    def _get_quantity_in_product_uom(self):
+        """Quantity of the line converted into the unit of the product (stock is kept in it)."""
+        self.ensure_one()
+        if self.product_uom and self.product_id and self.product_uom != self.product_id.uom_id:
+            return self.product_uom._compute_quantity(self.quantity, self.product_id.uom_id, round=False)
+        return self.quantity
+
+    @api.depends("product_id", "quantity", "product_uom")
     def _compute_stock_issue(self):
         for line in self:
+            quantity = line._get_quantity_in_product_uom()
             location = line.notification_id.location_id
             line.stock_location_issue = False
             line.stock_issue = False
             if line.product_id:
                 qty_available = line.product_id.with_context(location=location.id).qty_available
-                if qty_available < line.quantity:
+                if qty_available < quantity:
                     line.stock_location_issue = True
                 qty_available = line.product_id.qty_available
-                if qty_available < line.quantity:
+                if qty_available < quantity:
                     line.stock_issue = True
 
     @api.onchange("product_id")

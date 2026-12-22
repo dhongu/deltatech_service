@@ -100,6 +100,20 @@ class TestServiceUomWarrantyFixes(TestServiceBase):
         order = self._order(2.0, self.uom_dozen)
         self.assertFalse(order.component_ids.stock_issue)
 
+    def test_notification_availability_converts_uom(self):
+        self._stock(10.0)
+        notification = self.env["service.notification"].create(
+            {
+                "partner_id": self.partner.id,
+                "item_ids": [
+                    (0, 0, {"product_id": self.product.id, "quantity": 2.0, "product_uom": self.uom_dozen.id})
+                ],
+            }
+        )
+        self.assertTrue(notification.item_ids.stock_issue)
+        notification.item_ids.quantity = 0.5  # 6 units
+        self.assertFalse(notification.item_ids.stock_issue)
+
     # SERVICE-014
     def test_notification_sale_keeps_uom(self):
         notification = self.env["service.notification"].create(

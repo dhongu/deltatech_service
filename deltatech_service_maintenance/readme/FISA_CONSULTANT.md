@@ -180,12 +180,15 @@ parțial*, pentru că lipsește cuptorul.
 linie pentru fiecare componentă și câte o linie de manoperă pentru fiecare operație, cu produsul
 operației, numele operației ca descriere și durata ca și cantitate. Prețul vine din lista de prețuri a clientului. Oferta se
 trimite și se confirmă ca orice ofertă Odoo; în *Alte informații* are legătura cu notificarea și cu
-comanda de service. Butonul **Comandă vânzare** din antetul comenzii o redeschide.
+comanda de service. Butonul **Comandă vânzare** din antetul comenzii o redeschide. Liniile ofertei
+păstrează unitatea de măsură a componentei sursă (de exemplu 2 duzini rămân 2 duzini, nu 2
+bucăți).
 
 ![Oferta pentru Tipografia Nord SRL, cu clientul evidențiat: cuptor 980,00, toner 320,00, manoperă 0,50 și 1,00 ore la 180,00; total fără taxe 1.570,00 lei, TVA 21 % 329,70, total 1.899,70 lei](../static/description/08_oferta_client.png)
 
 Apăsat din nou pe o comandă *În progres*, butonul **Comandă vânzare** actualizează cantitățile pe
-oferta existentă și adaugă liniile noi.
+oferta existentă și adaugă liniile noi. Cantitatea se convertește în unitatea liniei găsite pe
+ofertă (2 duzini devin 24 bucăți pe o linie în bucăți); liniile noi păstrează unitatea componentei.
 
 ### Pasul 5 — Execuția lucrării
 
@@ -247,7 +250,11 @@ livrată printr-o comandă de vânzare, se completează comanda de vânzare, fac
 ### Pasul 11 — Garanția: livrarea și costul real
 
 După **Aprobă**, butonul **Livrare piese** pregătește livrarea pieselor cu tipul de operație
-**Livrare garanție**. Doar un utilizator din *Warranty / Approval* o poate valida. La validare,
+**Livrare garanție**. Doar un utilizator din *Warranty / Approval* o poate valida. Transferul restant (backorder) și
+returul unei livrări create din garanție păstrează garanția, chiar dacă livrarea e redeschisă din
+*Inventar*: verificarea aprobatorului și actualizarea costului real se aplică și lor. După un backorder sau un
+retur, *Consumabile* indică ultimul transfer creat, iar *Preț unitar* ia costul ultimului transfer
+validat; verificați prețul liniilor înainte de **Finalizează**. La validare,
 **Preț unitar** al fiecărei linii ② devine costul real al piesei livrate (aici 420,00 în loc de
 400,00), iar *Consumabile* ① arată livrarea. **Finalizează** ③ închide garanția; un utilizator din
 *Warranty / Approval* nu o poate finaliza.
@@ -314,6 +321,10 @@ e-Factura. Modulul nu modifică aceste fluxuri.
 - [ ] Procesul-verbal de predare și comanda tipărită sunt în limba clientului.
 - [ ] Garanția: un utilizator fără *Warranty / Approval* nu poate valida livrarea; după validare,
       prețul unitar al liniei = costul piesei livrate (420,00).
+- [ ] Componentă în duzini cu stoc insuficient (2 duzini = 24 buc, stoc 10 buc în locația formației de lucru): iconița de stoc
+      e roșie pe notificare și pe comandă, iar *Stare disponibilitate* = *Disponibil parțial*.
+- [ ] Oferta păstrează unitatea de măsură a liniei sursă (2 duzini rămân 2 duzini).
+- [ ] Backorderul sau returul unei livrări de garanție are aceeași garanție.
 - [ ] Notificările, comenzile și garanțiile se numerotează și într-o a doua companie.
 
 ## 9. Mesaje de eroare frecvente
@@ -327,7 +338,7 @@ e-Factura. Modulul nu modifică aceste fluxuri.
 | „Nu puteți șterge o comandă în starea …” | Ștergerea unei comenzi care nu e *Ciornă* sau *Anulată* | Anulați comanda (**Anulează comanda**) |
 | Avizul se deschide fără tip de operație | Nu e setată *Livrare service* | *Inventar → Configurare → Setări → Service* |
 | „Setați tipul de operație al livrărilor pentru garanții și recondiționări …” | Nu e setată *Livrare garanție* / *Livrare recondiționare* | Aceeași cale |
-| „Nu aveți dreptul să validați o livrare pentru o garanție. Solicitați aprobarea.” | Validarea livrării unei garanții de un utilizator fără *Warranty / Approval* | Validează aprobatorul |
+| „Nu aveți dreptul să validați o livrare pentru o garanție. Solicitați aprobarea.” | Validarea livrării unei garanții, a backorderului sau a returului ei, de un utilizator fără *Warranty / Approval* | Validează aprobatorul |
 | „Utilizatorul dvs. nu poate finaliza garanția.” | **Finalizează** apăsat de un utilizator din *Warranty / Approval* | Finalizează responsabilul garanției |
 | „Doar aprobatorii sau managerii de garanții pot aproba garanțiile.” | **Aprobă** fără grupul potrivit | Grupul *Warranty / Approval* sau *Warranty / Manager* |
 | „Garanția legată nu are nicio linie sau are mai multe linii pentru acest produs” | La validarea livrării, produsul nu apare o singură dată pe garanție | Un singur rând per produs pe garanție |
@@ -397,8 +408,8 @@ lucrarea.
   pregătește din comanda de service.
 - **Anulare alocare** apare și pe notificările *În progres*, dar acțiunea le refuză.
 - **Disponibilitatea** pe notificare se calculează în locația locului funcțional (sau a formației de
-  lucru), iar pe comandă doar în locația formației de lucru; *Stare disponibilitate* compară
-  cantitățile fără conversie de unitate de măsură.
+  lucru), iar pe comandă doar în locația formației de lucru. Cantitatea componentei
+  se convertește în unitatea produsului înainte de comparație (2 duzini = 24 bucăți).
 - **Stările *Respinsă* și *Anulată*** ale comenzii nu au buton de respingere; *Anulează comanda*
   apare doar în *În progres* și *Respinsă*.
 - **Drepturile din fișa utilizatorului sunt parțial netraduse**: secțiunile apar *Service* și
