@@ -49,8 +49,9 @@ Modulul **nu folosește conturi contabile**.
 | **Contract** | fișa clădirii, grupul *Identificare* | contractul de service (`deltatech_service_agreement`) aferent clădirii; se alege de mână |
 | Buton **Contoare** | butoanele inteligente din dreapta sus a fișei clădirii | deschide lista contoarelor de service |
 
-Câmpul *Chiriaș* și câmpul *Contract* sunt independente: Odoo nu verifică faptul că partenerul contractului
-este chiriașul ales și nu filtrează contractele după chiriaș.
+Lista din câmpul *Contract* propune doar contractele *În curs* și, dacă e completat *Chiriaș*, doar pe cele
+ale chiriașului. Filtrul acționează la alegere: un contract ales înainte rămâne pe clădire și după
+schimbarea chiriașului.
 
 Date demo folosite în capturi: compania **Demo Administrare Imobile SRL**; proprietarul **Imobiliara Centru
 SA**; chiriașii **Clinica Medica Plus SRL** (contractul **CTR-2026-014**, „Închiriere parter, Str. Lungă 12”)
@@ -86,14 +87,10 @@ Verificați că:
 
 ### Pasul 2 — Alegerea contractului
 
-Dați clic în câmpul **Contract**: lista derulantă propune contractele de service ale companiilor active, cu
-numărul, partenerul și data, inclusiv contractele în ciornă sau închise. Alegeți contractul *În curs* al cărui
-partener este chiriașul.
+Dați clic în câmpul **Contract**: lista derulantă propune contractele *În curs* ale chiriașului, cu numărul,
+partenerul și data. Fără chiriaș completat, propune toate contractele *În curs*.
 
-![Câmpul Contract deschis pe fișa clădirii: lista propune CTR-2026-014 pentru Clinica Medica Plus SRL și CTR-2026-021 pentru Birou Notarial Ionescu, ambele din 04.12.2026, plus Caută mai mult](../static/description/03_alegere_contract.png)
-
-Lista **nu este filtrată după chiriaș**: în captură apare și contractul altui partener (CTR-2026-021, Birou
-Notarial Ionescu). Verificați vizual partenerul afișat lângă numărul contractului înainte de a-l alege.
+![Câmpul Contract deschis pe fișa clădirii cu chiriașul Clinica Medica Plus SRL: lista propune doar contractul CTR-2026-014 al chiriașului, plus Caută mai mult](../static/description/03_alegere_contract.png)
 
 ### Pasul 3 — Contoarele
 
@@ -124,7 +121,8 @@ chiriei, cu notele lor, se generează din contract, în `deltatech_service_agree
 **Ce e automat:** nimic; modulul nu calculează și nu sincronizează date.
 
 **Ce rămâne manual:** alegerea chiriașului și a contractului pe fiecare clădire, actualizarea lor la
-schimbarea chiriașului, filtrarea listei de contoare. Contractul nu primește înapoi o legătură spre
+schimbarea chiriașului (lista de contracte se filtrează, dar contractul deja ales nu se schimbă singur),
+filtrarea listei de contoare. Contractul nu primește înapoi o legătură spre
 clădire. Nu are declarații ANAF.
 
 ## 8. Verificări pentru consultant
@@ -132,8 +130,8 @@ clădire. Nu are declarații ANAF.
 - [ ] Pe fișa clădirii, în grupul *Identificare*, apar câmpurile *Chiriaș* și *Contract*, sub *Proprietar*.
 - [ ] După alegerea chiriașului Clinica Medica Plus SRL și a contractului CTR-2026-014 și salvare, valorile
       rămân la redeschiderea clădirii.
-- [ ] Lista din câmpul *Contract* arată contractele companiilor active (inclusiv ciorne și închise) cu partenerul lor (pe demo CTR-2026-014 și
-      CTR-2026-021).
+- [ ] Lista din câmpul *Contract* arată doar contractele *În curs* ale chiriașului ales (pe demo doar
+      CTR-2026-014); fără chiriaș, toate contractele *În curs*.
 - [ ] Butonul *Contoare* deschide lista *Contor*; pe demo arată toate cele 3 contoare (lista nu e filtrată
       pe clădire).
 - [ ] Un utilizator fără grup de service poate completa *Chiriaș* și *Contract*, dar nu poate crea contracte.
@@ -142,8 +140,7 @@ clădire. Nu are declarații ANAF.
 
 | Mesaj / simptom | Cauză probabilă | Remediere |
 |---|---|---|
-| Contractul căutat nu apare în câmpul *Contract* | Contractul nu există sau e în altă companie | Creați contractul în *Serviciu → Contract → Contracte*, într-o companie activă în selectorul de companii al utilizatorului |
-| Pe clădire e ales contractul altui partener | Lista de contracte nu se filtrează după chiriaș | Verificați partenerul afișat lângă număr și alegeți contractul corect |
+| Contractul căutat nu apare în câmpul *Contract* | Contractul nu există, e în altă companie, nu este *În curs* sau partenerul lui nu este chiriașul ales (ori un contact al acestuia) | Creați contractul în *Serviciu → Contract → Contracte*, într-o companie activă în selectorul de companii al utilizatorului; puneți-l *În curs* și verificați partenerul și *Chiriaș* |
 | Butonul *Contoare* arată contoarele tuturor echipamentelor | Legătura clădire → echipament de service nu se poate completa din interfață | Filtrați lista după *Echipament* (limitare cunoscută, vezi secțiunea 11) |
 | Nu puteți crea contractul din meniul *Serviciu* | Utilizatorul nu are grupul *Serviciu / Manager* | Adăugați grupul pe utilizator |
 
@@ -172,7 +169,8 @@ Regenerare:
 ## 11. Observații pentru manual
 
 Prezentați modulul după fișa clădirii (`deltatech_property`) și după contractele de service: aici se arată
-doar legătura dintre ele. Subliniați că *Chiriaș* și *Contract* se aleg de mână și nu se verifică între ele.
+doar legătura dintre ele. Subliniați că *Chiriaș* și *Contract* se aleg de mână: lista de contracte se filtrează după chiriaș și stare,
+dar un contract ales înainte rămâne pe clădire și după schimbarea chiriașului.
 
 ### Limitări cunoscute
 
@@ -181,7 +179,7 @@ doar legătura dintre ele. Subliniați că *Chiriaș* și *Contract* se aleg de 
   se completează automat; lista arată toate contoarele.
 - **Opțiunea „Clădire” pentru tipul intern al echipamentului** este adăugată în model, dar câmpul *Tip
   intern* nu apare în niciun formular sau listă și nu e folosit de alt cod; nu are efect vizibil.
-- **Contractul nu se filtrează după chiriaș** și nici nu arată, la rândul lui, clădirea.
+- **Contractul nu arată**, la rândul lui, clădirea.
 
 ---
 
