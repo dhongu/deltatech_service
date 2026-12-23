@@ -93,10 +93,9 @@ and Description|
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 On the partner form, click **⚙ Actions → Add history**, fill in **Name**
-(required) and **Description**, then click **Add**. A row added this way
-has no **Related partner** and no **Parent name**; to get them, use
-**New** from the **History** button instead. This action exists only on
-partners.
+(required) and **Description**, then click **Add**. The row gets the
+**Related partner** and the **Parent name** of the partner. This action
+exists only on partners.
 
 |Add history dialog over the partner form: the Name and Description
 fields and the Add button are highlighted; Resource Model res.partner
@@ -146,6 +145,13 @@ delete a row; **Object history admin** can archive rows from the list
 
 Changelog
 =========
+
+20.0.0.0.7 (2026-12-24)
+-----------------------
+
+- A row added with *Actions → Add history* has the *Related partner* and
+  the *Parent name* filled in, as one added from the *History* button;
+  *Resource Model* and *Resource ID* are read-only in that window.
 
 20.0.0.0.6 (2026-12-04)
 -----------------------
