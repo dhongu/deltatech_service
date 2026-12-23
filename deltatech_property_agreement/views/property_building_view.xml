@@ -19,7 +19,10 @@
             </div>
             <field name="owner_id" position="after">
                 <field name="tenant_id" />
-                <field name="agreement_id" />
+                <field
+                    name="agreement_id"
+                    domain="[('state', '=', 'open')] + ([('partner_id', 'child_of', tenant_id)] if tenant_id else [])"
+                />
                 <field name="service_equipment_id" invisible="1" required="0" />
             </field>
         </field>
