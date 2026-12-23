@@ -1,3 +1,9 @@
+## 19.0.2.0.12 (2026-12-23)
+
+- Fixed SERVICECYCLE-001: a cycle without a unit of measure caused a `TypeError` when the next
+  invoice date of an agreement was computed (#192). The unit is now required; a cycle already
+  saved without it gives a message that names the cycle to complete.
+
 ## 19.0.2.0.11 (2026-12-05)
 
 - Fixed SERVICEBASE-001: *Generate Date Range* created again the monthly ranges archived by the

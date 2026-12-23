@@ -125,6 +125,12 @@ msgid "Value"
 msgstr "Valoare"
 
 #. module: deltatech_service_base
+#. odoo-python
+#: code:addons/deltatech_service_base/models/service_cycle.py:0
+msgid "The cycle %s has no unit of measure. Set it in Service / Configuration / Cycle."
+msgstr "Ciclul %s nu are unitate de măsură. Completați-o în Serviciu / Configurare / Ciclu."
+
+#. module: deltatech_service_base
 #: model:ir.model.fields.selection,name:deltatech_service_base.selection__service_cycle__unit__week
 msgid "Week"
 msgstr "Săptămana"
