@@ -56,7 +56,7 @@ Modulul **nu folosește conturi contabile** și nu modifică documentele la care
 | Câmp pe rândul de istoric | Rol |
 |---|---|
 | **Nume** (obligatoriu) | titlul notiței |
-| **Partener asociat** | partenerul la care se referă notița; completat automat doar când rândul se creează din butonul **Istoric** al unui partener |
+| **Partener asociat** | partenerul la care se referă notița; completat automat când rândul se creează pe un partener, din butonul **Istoric** sau din **Acțiuni → Adaugă istoric** |
 | **Descriere** | text formatat (liste, îngroșat, tabele) |
 | **Model document**, **ID document** | documentul de care e legat rândul (de ex. `res.partner`, `account.move`, `stock.picking`) |
 | **Nume document** | numele documentului la momentul creării (ex. „Ferma Verde SRL”, „INV/2026/00001”) |
@@ -92,9 +92,7 @@ rândul primește și *Partener asociat* și *Nume document*.
 
 ![Fereastra Adaugă istoric deschisă peste fișa partenerului: câmpurile Nume și Descriere goale și butonul Adaugă evidențiate; în dreapta, Model document res.partner și ID document Ferma Verde SRL](../static/description/02_adaugare_istoric.png)
 
-Un rând adăugat așa **nu are completat** *Partener asociat* și *Nume document*: apare cu aceste coloane
-goale în listă. Pentru un rând complet, folosiți varianta din pasul 3 (**Nou(ă)** din lista deschisă de
-butonul **Istoric**). Acțiunea *Adaugă istoric* există doar pe partener, nu și pe facturi sau transferuri.
+Acțiunea *Adaugă istoric* există doar pe partener, nu și pe facturi sau transferuri.
 
 ### Pasul 3 — Istoricul partenerului
 
@@ -151,18 +149,19 @@ Modulul **nu generează note contabile** și nu intră în nicio raportare conta
 | `mail` | chatter-ul de pe fiecare rând de istoric |
 | `deltatech_object_history_service` | adaugă istoricul pe contractele de service și pe echipamente, plus filtrele *Contracte* și *Echipamente* |
 
-**Ce e automat:** autorul și data rândului, legătura cu documentul și *Nume document* (când rândul se
-creează din butonul **Istoric**), *Partener asociat* pe parteneri, compania rândului (a documentului; pe partenerii comuni, compania activă),
+**Ce e automat:** autorul și data rândului, legătura cu documentul și *Nume document* (din butonul
+**Istoric** și din **Acțiuni → Adaugă istoric**), *Partener asociat* pe parteneri, compania rândului (a documentului; pe partenerii comuni, compania activă),
 numărul de pe buton, ascunderea rândurilor ale căror documente nu le puteți citi.
 
-**Ce rămâne manual:** titlul și descrierea, *Partener asociat* pe facturi și transferuri și pe rândurile
-adăugate din *Acțiuni*. Modulul nu are declarații ANAF.
+**Ce rămâne manual:** titlul și descrierea, *Partener asociat* pe facturi și transferuri. Modulul nu are declarații ANAF.
 
 ## 8. Verificări pentru consultant
 
 - [ ] Butonul **Istoric** și meniul *Contacte → Istoric* apar doar pentru *Admin istoric obiect*.
 - [ ] Pe demo, butonul arată **2** pe Ferma Verde SRL și **1** pe INV/2026/00001.
 - [ ] **Nou(ă)** din lista deschisă de buton pe partener completează *Partener asociat* și *Nume document*.
+- [ ] **Acțiuni → Adaugă istoric** pe partener: *Model document* și *ID document* sunt doar pentru citire, iar
+      rândul primește *Partener asociat* și *Nume document*.
 - [ ] Pe factură, *Nume document* se completează cu numărul facturii, iar *Partener asociat* trebuie ales.
 - [ ] **Deschide document** duce la documentul de origine.
 - [ ] Un utilizator fără drept de citire pe facturi nu vede rândurile facturilor în *Linii istoric*.
