@@ -1,3 +1,8 @@
+## 19.0.1.0.2 (2026-12-23)
+
+- A service order gets the agreement of its equipment also when it is created from the *Orders* menu,
+  directly or by choosing a notification.
+
 ## 19.0.1.0.1 (2026-12-04)
 
 - Consultant sheet, RO + EN screenshots and the Apps demo GIF (tests/test_screenshots.py);

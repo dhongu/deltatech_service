@@ -165,7 +165,7 @@ transferul pieselor între depozite.
 
 ### Pasul 3 — Comanda de service
 
-**Comandă Service** deschide comanda nouă, cu echipamentul, clientul, responsabilul, formația de
+**Comandă Service** deschide comanda nouă, cu echipamentul, clientul, adresa, responsabilul, formația de
 lucru, componentele și operațiile preluate din notificare. Alegeți **Tip** (obligatoriu) și
 **Motiv**, salvați și apăsați **Preluată**. Pe comanda preluată apar **Start deplasare** ① (dacă
 tipul are *Cu deplasare*), **Start lucru**, **Verifică disponibilitatea** și **Ofertă** ②. **Stare
@@ -311,7 +311,7 @@ e-Factura. Modulul nu modifică aceste fluxuri.
 - [ ] Operațiile au produsul-serviciu, cu cont de venit 704 și taxa corectă.
 - [ ] O notificare nouă pe MF-0231 preia clientul, locul funcțional, responsabilul și formația.
 - [ ] Iconițele de stoc din *Componente*: roșu pentru cuptor (stoc 0), verde pentru toner.
-- [ ] *Comandă Service* creează comanda cu aceleași componente și operații; pe comandă, *Stare
+- [ ] *Comandă Service* creează comanda cu aceleași componente și operații, cu *Adresă* preluată de pe notificare; pe comandă, *Stare
       disponibilitate* = *Disponibil parțial*.
 - [ ] Oferta: 1.570,00 lei fără TVA, 329,70 TVA, 1.899,70 total; manopera pe linii separate, cu
       durata operației ca și cantitate.

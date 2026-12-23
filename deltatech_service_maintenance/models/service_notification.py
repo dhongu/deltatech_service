@@ -293,6 +293,7 @@ class ServiceNotification(models.Model):
             "default_service_location_id": self.service_location_id.id,
             "default_equipment_id": self.equipment_id.id,
             "default_partner_id": self.partner_id.id,
+            "default_address_id": self.address_id.id,
             "default_client_order_ref": self.name,
             "default_contact_id": self.contact_id.id,
             "default_user_id": self.user_id.id,

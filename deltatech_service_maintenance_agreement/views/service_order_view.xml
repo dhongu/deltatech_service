@@ -8,7 +8,7 @@
         <field name="inherit_id" ref="deltatech_service_maintenance.view_service_order_form" />
         <field name="arch" type="xml">
             <field name="partner_id" position="after">
-                <field name="agreement_id" optional="hide" />
+                <field name="agreement_id" optional="hide" force_save="1" />
             </field>
         </field>
     </record>

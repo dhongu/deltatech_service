@@ -1,3 +1,7 @@
+## 19.0.1.3.2 (2026-12-23)
+
+- A service order created from a notification gets the address of the notification.
+
 ## 19.0.1.3.1 (2026-12-22)
 
 - A backorder or a return of a transfer created from a warranty keeps the warranty, also when
