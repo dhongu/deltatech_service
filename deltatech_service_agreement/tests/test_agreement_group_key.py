@@ -14,6 +14,14 @@ class TestAgreementGroupKey(AgreementBillingCommon):
     """AGREEMENT-015: cheile de grupare nu se ciocnesc intre tabele diferite."""
 
     def _set_sequence(self, table, next_id):
+        # secventele nu se anuleaza la rollback: fara restaurare, urmatoarele teste
+        # primesc ID-uri deja folosite (res_partner_pkey)
+        self.env.cr.execute(f"SELECT last_value, is_called FROM {table}_id_seq")  # noqa: S608
+        self.addCleanup(
+            self.env.cr.execute,
+            f"SELECT setval('{table}_id_seq', %s, %s)",  # noqa: S608
+            self.env.cr.fetchone(),
+        )
         self.env.cr.execute(f"SELECT setval('{table}_id_seq', %s, false)", (next_id,))  # noqa: S608
 
     def _agreement_for(self, name, partner, invoice_mode="none", quantity_free=0.0):
@@ -89,10 +97,14 @@ class TestAgreementGroupKey(AgreementBillingCommon):
                 self.assertEqual(len(move.invoice_line_ids), 1)
 
     def test_free_consumption_not_attached_to_other_agreement_line(self):
+        # un ID liber in ambele tabele, ca linia facturabila si clientul C sa il primeasca pe acelasi
+        self.env.cr.execute("SELECT GREATEST(MAX(id), 0) + 1000 FROM res_partner")
+        shared_id = self.env.cr.fetchone()[0]
+        self._set_sequence("service_agreement_line", shared_id)
         agreement_a = self._agreement_for("FREE-A", self.partner)
         billable = self._consumption_for(agreement_a)
         # clientul C primeste ID-ul liniei facturabile
-        self._set_sequence("res_partner", agreement_a.agreement_line.id)
+        self._set_sequence("res_partner", shared_id)
         partner_c = self.env["res.partner"].create({"name": "Client C"})
         self.assertEqual(partner_c.id, agreement_a.agreement_line.id)
         agreement_c = self._agreement_for("FREE-C", partner_c, quantity_free=5.0)

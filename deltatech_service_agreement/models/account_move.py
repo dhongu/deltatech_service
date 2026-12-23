@@ -17,6 +17,12 @@ class AccountInvoice(models.Model):
     def button_cancel(self):
         # Odoo 19 nu are action_cancel pe account.move: butonul nativ apeleaza button_cancel
         res = super().button_cancel()
+        # factura anulata nu mai e "ultima factura": next_date_invoice se recalculeaza din ultima
+        # factura postata ramasa (sau din data contractului)
+        agreements = self.env["service.agreement"].sudo().search([("last_invoice_id", "in", self.ids)])
+        agreements.write({"last_invoice_id": False})
+        # citirea ruleaza acum compute-ul, care completeaza si last_invoice_id
+        agreements.mapped("next_date_invoice")
         consumptions = self._get_service_consumptions()
         if consumptions:
             consumptions.write({"state": "draft", "invoice_id": False})
