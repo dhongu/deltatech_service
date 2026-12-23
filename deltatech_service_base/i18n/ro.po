@@ -85,7 +85,7 @@ msgstr "Date de bază"
 #. module: deltatech_service_base
 #: model:ir.model.fields.selection,name:deltatech_service_base.selection__service_cycle__unit__month
 msgid "Month"
-msgstr "Luna"
+msgstr "Lună"
 
 #. module: deltatech_service_base
 #: model:ir.ui.menu,name:deltatech_service_base.menu_service_report
@@ -133,9 +133,51 @@ msgstr "Ciclul %s nu are unitate de măsură. Completați-o în Serviciu / Confi
 #. module: deltatech_service_base
 #: model:ir.model.fields.selection,name:deltatech_service_base.selection__service_cycle__unit__week
 msgid "Week"
-msgstr "Săptămana"
+msgstr "Săptămână"
 
 #. module: deltatech_service_base
 #: model:ir.model.fields.selection,name:deltatech_service_base.selection__service_cycle__unit__year
 msgid "Year"
 msgstr "An"
+
+#. module: deltatech_service_base
+#: model:ir.actions.act_window,name:deltatech_service_base.action_service_data_range
+#: model:ir.ui.menu,name:deltatech_service_base.menu_service_data_range
+msgid "Date Ranges"
+msgstr "Intervale de date"
+
+#. module: deltatech_service_base
+#: model:ir.model,name:deltatech_service_base.model_service_date_range
+#: model:ir.model.fields,field_description:deltatech_service_base.field_service_date_range__name
+msgid "Date Range"
+msgstr "Interval de date"
+
+#. module: deltatech_service_base
+#: model:ir.model.fields,field_description:deltatech_service_base.field_service_date_range__date_start
+msgid "Start date"
+msgstr "Început"
+
+#. module: deltatech_service_base
+#: model:ir.model.fields,field_description:deltatech_service_base.field_service_date_range__date_end
+msgid "End date"
+msgstr "Sfârșit"
+
+#. module: deltatech_service_base
+#: model:ir.model.fields,field_description:deltatech_service_base.field_service_date_range__active
+msgid "Active"
+msgstr "Activ"
+
+#. module: deltatech_service_base
+#: model:ir.model.fields,help:deltatech_service_base.field_service_date_range__active
+msgid "The active field allows you to hide the date range without removing it."
+msgstr "Câmpul permite să ascundeți intervalul de date fără să îl ștergeți."
+
+#. module: deltatech_service_base
+#: model:ir.actions.server,name:deltatech_service_base.action_generate_date_range
+msgid "Generate Date Range"
+msgstr "Generează intervale de date"
+
+#. module: deltatech_service_base
+#: model:ir.model.constraint,message:deltatech_service_base.constraint_service_date_range_date_range_uniq
+msgid "A date range must be unique!"
+msgstr "Intervalul de date trebuie să fie unic!"

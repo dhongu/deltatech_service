@@ -3,6 +3,8 @@
 - Fixed SERVICECYCLE-001: a cycle without a unit of measure caused a `TypeError` when the next
   invoice date of an agreement was computed (#192). The unit is now required; a cycle already
   saved without it gives a message that names the cycle to complete.
+- Added the consultant sheet and the usage page with screenshots; completed the Romanian
+  translation of the date ranges.
 
 ## 19.0.2.0.11 (2026-12-05)
 
