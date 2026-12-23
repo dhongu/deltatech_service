@@ -22,7 +22,7 @@ Modulul leagă fluxul de service la client (`deltatech_service_maintenance`) de 
 (`deltatech_service_agreement`, `deltatech_service_equipment`):
 - **notificarea** arată contractul de service al echipamentului, în formular și ca o coloană opțională
   în listă;
-- **comanda de service** primește contractul când e creată din notificare sau din echipament;
+- **comanda de service** primește contractul echipamentului, oricum ar fi creată;
 - butonul de **livrare nefacturabilă** de pe notificările de livrare apare doar dacă tipul contractului
   permite livrări nefacturabile și livrarea nu a fost încă creată;
 - documentele deschise din echipament primesc ca valori implicite contractul, adresa și persoana de
@@ -62,7 +62,7 @@ stocul e evaluat permanent, nota contabilă o face fluxul de stoc al Odoo, nu ac
 | **Permite livrări nefacturabile** | tipul de contract de servicii (din `deltatech_service_equipment`) | arată sau ascunde butonul de livrare de pe notificare |
 | **Contract servicii** | echipament (din `deltatech_service_equipment`) | contractul care acoperă echipamentul |
 | **Contract servicii** | notificare | contractul echipamentului de pe notificare, doar pentru citire; urmează mereu echipamentul |
-| **Contract servicii** | comandă de service | contractul primit la creare, din notificare sau din echipament; doar pentru citire |
+| **Contract servicii** | comandă de service | contractul echipamentului de pe comandă (din notificare, din echipament sau din meniul *Comenzi*); doar pentru citire |
 
 Date demo folosite în capturi: compania **Demo Service Imprimante SRL**; tipurile de contract
 **Închiriere cu consumabile** (permite livrări nefacturabile) și **Service la cerere** (nu permite);
@@ -169,7 +169,8 @@ nu din notificare.
 Pe notificarea de defect (Pasul 1), după **Alocare** și **Start**, apăsați **Comandă Service**
 (fluxul din `deltatech_service_maintenance`). Comanda nouă are **Notificare** ① și **Contract
 servicii** ② completate din notificare. La fel, o comandă creată din fișa echipamentului (butonul
-**Comenzi** → **Nou(ă)**) primește contractul, adresa și persoana de contact ale echipamentului.
+**Comenzi** → **Nou(ă)**) primește contractul, adresa și persoana de contact ale echipamentului. O comandă creată din
+*Serviciu → Serviciu → Comandă* primește contractul când alegeți notificarea sau echipamentul.
 Contractul nu se poate modifica pe comandă.
 
 ![Comanda de service ORD/00001 în stadiul Ciornă, tip Intervenție la client: Notificare NO/00001 și Contract servicii CTR/0012 evidențiate, pe echipamentul MF-0231 al clientului Tipografia Nord SRL](../static/description/09_comanda_contract.png)
@@ -195,8 +196,8 @@ prețul de cost de pe liniile avizului este orientativ, valoarea contabilă o d�
 | `deltatech_service_equipment` (dependență) | contractul pe echipament, bifa *Permite livrări nefacturabile* pe tipul de contract, butoanele *Adaugă la contract* / *Elimină din contract* |
 | `deltatech_service_agreement` (dependență) | contractele de service, tipurile lor și facturarea contractului |
 
-**Ce e automat:** contractul pe notificare (din echipament); contractul pe comanda creată din
-notificare sau din echipament; adresa și persoana de contact pe documentele create din echipament;
+**Ce e automat:** contractul pe notificare (din echipament); contractul pe comanda de service, oricum ar fi
+creată (și din meniul *Comenzi*); adresa notificării pe comanda creată din notificare; adresa și persoana de contact pe documentele create din echipament;
 afișarea sau ascunderea butonului de livrare după tipul contractului.
 
 **Ce rămâne manual:** bifa pe tipul de contract, punerea echipamentului pe contract, crearea și
@@ -221,7 +222,7 @@ validarea avizului de livrare. Nu are declarații ANAF.
 |---|---|---|
 | Butonul *Aviz nefacturabil service* nu apare | categoria nu e cea de livrare, tipul contractului nu are bifa sau există deja o livrare (*Consumabile* completat) | verificați categoria, bifa pe tipul contractului și câmpul *Consumabile* |
 | *Contract servicii* gol pe notificare | echipamentul nu e pe contract sau notificarea nu are echipament | puneți echipamentul pe contract (*Adaugă la contract*) |
-| Contractul nu se poate schimba pe notificare sau pe comandă | câmpurile sunt doar pentru citire | schimbați contractul pe echipament; pentru comandă, creați-o din nou din notificare sau din echipament |
+| Contractul nu se poate schimba pe notificare sau pe comandă | câmpurile sunt doar pentru citire | schimbați contractul pe echipament; pe comandă, alegeți din nou echipamentul, care își aduce contractul |
 | Coloana *Contract servicii* nu apare în listă | este opțională și ascunsă implicit | afișați-o din butonul de coloane opționale |
 | Avizul nu are operația de livrare corectă | tipul de operație pentru livrările de service nu e setat | setați-l în *Inventar → Configurare → Setări* (fișa `deltatech_service_maintenance`) |
 

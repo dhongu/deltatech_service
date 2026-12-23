@@ -165,7 +165,7 @@ transferul pieselor între depozite.
 
 ### Pasul 3 — Comanda de service
 
-**Comandă Service** deschide comanda nouă, cu echipamentul, clientul, responsabilul, formația de
+**Comandă Service** deschide comanda nouă, cu echipamentul, clientul, adresa, responsabilul, formația de
 lucru, componentele și operațiile preluate din notificare. Alegeți **Tip** (obligatoriu) și
 **Motiv**, salvați și apăsați **Preluată**. Pe comanda preluată apar **Start deplasare** ① (dacă
 tipul are *Cu deplasare*), **Start lucru**, **Verifică disponibilitatea** și **Ofertă** ②. **Stare
