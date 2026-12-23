@@ -10,7 +10,7 @@
 import unittest
 
 from odoo import fields
-from odoo.tests import tagged
+from odoo.tests import HttpCase, tagged
 
 try:
     from odoo.addons.deltatech_doc_screenshots.tests.screenshot_case import ScreenshotCase
@@ -19,7 +19,7 @@ except ImportError:
 
 
 @tagged("-at_install", "post_install", "fise_screenshots")
-class TestServiceBaseScreenshots(ScreenshotCase or unittest.TestCase):
+class TestServiceBaseScreenshots(ScreenshotCase or HttpCase):
     screenshots_module = "deltatech_service_base"
 
     @classmethod
