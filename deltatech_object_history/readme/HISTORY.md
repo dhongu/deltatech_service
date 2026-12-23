@@ -1,3 +1,9 @@
+## 19.0.0.0.6 (2026-12-23)
+
+- A row added with *Actions → Add history* has the *Related partner* and the *Parent name* filled in,
+  as one added from the *History* button; *Resource Model* and *Resource ID* are read-only in that
+  window.
+
 ## 19.0.0.0.5 (2026-11-28)
 
 - Consultant sheet, USAGE.md, RO + EN screenshots and the Apps demo GIF (tests/test_screenshots.py); description corrected after the code; Romanian translation completed.

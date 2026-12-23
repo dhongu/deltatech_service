@@ -87,7 +87,8 @@ legate de partener (doar pentru *Admin istoric obiect*).
 ### Pasul 2 — Adăugarea unui rând din meniul „Acțiuni”
 
 Pe fișa partenerului, **⚙ Acțiuni → Adaugă istoric**. Completați **Nume** (obligatoriu) și **Descriere**,
-apoi **Adaugă**. *Model document* și *ID document* sunt completate cu partenerul curent.
+apoi **Adaugă**. *Model document* și *ID document* sunt completate cu partenerul curent și nu se pot modifica;
+rândul primește și *Partener asociat* și *Nume document*.
 
 ![Fereastra Adaugă istoric deschisă peste fișa partenerului: câmpurile Nume și Descriere goale și butonul Adaugă evidențiate; în dreapta, Model document res.partner și ID document Ferma Verde SRL](../static/description/02_adaugare_istoric.png)
 
@@ -134,8 +135,7 @@ completat (numărul facturii sau al transferului). *Partener asociat* nu se comp
 2. **filtrați** după tipul documentului: **Parteneri**, **Documente contabile**, **Transferuri**;
 3. **grupați** după **Partener** sau după **Document părinte**, care grupează pe **tipul** documentului
    (parteneri, documente contabile, transferuri), nu pe fiecare document;
-4. **verificați** că fiecare rând are *Partener asociat* și *Nume document*: rândurile adăugate din
-   *Acțiuni → Adaugă istoric* le au goale și se regăsesc prin *Nume*, prin filtrul **Parteneri** sau prin butonul **Istoric**.
+4. **verificați** că rândurile de pe parteneri au *Partener asociat* și *Nume document*.
 
 ### Note de monografie și raportare
 
@@ -176,8 +176,7 @@ adăugate din *Acțiuni*. Modulul nu are declarații ANAF.
 |---|---|---|
 | „Nu puteți accesa acest istoric (…) deoarece nu aveți acces la documentul căruia îi aparține.” | Utilizatorul nu poate citi documentul legat (factură, transfer, partener) | Dați drepturile pe documentul respectiv sau lăsați istoricul la cine le are |
 | Lipsește butonul **Istoric** sau meniul *Contacte → Istoric* | Utilizatorul nu are grupul *Admin istoric obiect* | Adăugați grupul pe utilizator |
-| Câmpul *Partener asociat* e marcat obligatoriu la salvare | Rândul s-a creat de pe o factură, un transfer sau din *Acțiuni → Adaugă istoric* | Alegeți partenerul înainte de salvare |
-| Rând fără *Nume document* și *Partener asociat* în listă | A fost adăugat din *Acțiuni → Adaugă istoric* | Alegeți *Partener asociat* pe formularul rândului (cu *Admin istoric obiect*). *Nume document* nu se mai poate completa: pentru un rând complet, adăugați-l din butonul **Istoric** |
+| Câmpul *Partener asociat* e marcat obligatoriu la salvare | Rândul s-a creat de pe o factură sau un transfer | Alegeți partenerul înainte de salvare |
 | Nu se poate modifica un rând | Utilizatorul intern obișnuit are doar citire și creare | Modificările le face *Admin istoric obiect* |
 
 ## 10. Capturi de ecran
@@ -207,16 +206,12 @@ Regenerare:
 ## 11. Observații pentru manual
 
 Păstrați ordinea: grupul *Admin istoric obiect* → butonul **Istoric** pe document → **Nou(ă)** din lista
-deschisă de buton → lista generală cu filtre. Recomandați adăugarea din butonul **Istoric**, nu din
-*Acțiuni*, pentru că doar așa rândul primește documentul și (pe partener) partenerul.
+deschisă de buton → lista generală cu filtre. *Acțiuni → Adaugă istoric* este varianta rapidă de pe partener,
+și pentru utilizatorii fără grup.
 
 ### Limitări cunoscute
 
-- **Acțiunea „Adaugă istoric” nu completează *Partener asociat* și *Nume document*.** Rândul apare cu
-  aceste coloane goale, iar la prima modificare formularul cere partenerul. *Nume document* e doar
-  pentru citire pe formular, deci nu se mai poate completa.
-- **În fereastra „Adaugă istoric”, *Model document* și *ID document* sunt editabile** și arată numele
-  tehnic al modelului (ex. `res.partner`).
+- **Fereastra „Adaugă istoric” arată numele tehnic al modelului** (ex. `res.partner`).
 - **Acțiunea „Adaugă istoric” există doar pe parteneri**; pe facturi și transferuri rândurile se adaugă
   din butonul **Istoric**.
 - **Utilizatorii fără grupul *Admin istoric obiect*** pot adăuga rânduri din *Acțiuni*, dar nu au
