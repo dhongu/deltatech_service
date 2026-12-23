@@ -100,9 +100,26 @@ class PropertyProperty(models.AbstractModel):
             domain = [("res_model", "=", self._name), ("res_id", "=", record.id)]
             record.doc_count = self.env["ir.attachment"].search_count(domain)
 
+    @api.depends("price", "surface")
     def _compute_total_price(self):
         for record in self:
             record.total_price = record.price * record.surface
+
+    # Land and building delegate to maintenance.equipment, so the equipment record rules
+    # apply to them and read the followers of the equipment, not the ones of the property.
+    # Keep the two lists in step: following a property gives access to it.
+    def _message_subscribe(self, partner_ids=None, subtype_ids=None, customer_ids=None):
+        res = super()._message_subscribe(partner_ids=partner_ids, subtype_ids=subtype_ids, customer_ids=customer_ids)
+        if self and partner_ids:
+            self.sudo().base_equipment_id._message_subscribe(partner_ids=partner_ids)
+        return res
+
+    def message_unsubscribe(self, partner_ids=None):
+        equipment = self.sudo().base_equipment_id
+        res = super().message_unsubscribe(partner_ids=partner_ids)
+        if partner_ids:
+            equipment.message_unsubscribe(partner_ids=partner_ids)
+        return res
 
     def attachment_tree_view(self):
         domain = [("res_model", "=", self._name), ("res_id", "in", self.ids)]

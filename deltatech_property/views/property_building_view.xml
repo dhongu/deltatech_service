@@ -297,7 +297,7 @@
         name="Buildings"
         id="menu_property_building"
         action="action_property_building"
-        parent="base.menu_property_info"
+        parent="menu_property_info"
         sequence="10"
     />
 

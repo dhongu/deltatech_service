@@ -78,7 +78,7 @@ code.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Building Purpose list with codes 10 Birouri, 1001 Sediu administrativ, 1002 Birouri &#238;nchiriate, 20 Depozitare and 2001 Depozit logistic</span>
   </div>
 </div>
-<p>Land and building categories have no menu: create them from the field itself. Room usage types are in <strong>Configuration &#8594; Room Usage</strong>: set the <strong>Category</strong> of each type, it decides which building area total the room adds to.</p>
+<p><strong>Land Category</strong> and <strong>Building Category</strong> have their own menus in the same place. Room usage types are in <strong>Configuration &#8594; Room Usage</strong>: set the <strong>Category</strong> of each type, it decides which building area total the room adds to; without it the room adds to none.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Usage</span></h2>
 <h3 class="fw-bold mt-4 mb-3" style="border:none;border-left-width:4px;border-left-style:solid;border-left-color:#57B952;padding-left:16px;font-size:19px;letter-spacing:-0.3px;line-height:1.2;">1. Register the land</h3>
 <p>Open <strong>Property &#8594; Information &#8594; Lands</strong> and create a land. Fill in the region, owner, responsible, asset
@@ -212,6 +212,19 @@ area of each usage type.</p>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.9 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-23)</span></h2>
+<ul>
+<li>Following a land or a building now gives access to it: its followers are copied to the
+  maintenance equipment, which the access rules read. Existing followers are copied at upgrade.</li>
+<li>A room without a usage category no longer counts as <em>Bedroom</em>; it adds to no usage total
+  until its usage type gets a <em>Category</em>. Existing rooms keep their value. The usage type list
+  now shows the <em>Category</em>.</li>
+<li>The main menus moved from the <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">base</code> namespace to the module (migration script), so their
+  translations are exported.</li>
+<li>New configuration menus <em>Land Category</em> and <em>Building Category</em>. The <em>Parent</em> field is shown
+  only for building purposes.</li>
+<li>The total price is recomputed as soon as the price or the surface changes.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.1.0.8 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-22)</span></h2>
 <ul>
 <li>The usage type chosen on a room (<em>Room usage type</em>) now drives the area totals of the building.

@@ -170,7 +170,7 @@ class TestRoomUsageType(TransactionCase):
         )
         self.assertRecordValues(
             building,
-            [{"surface_office": 20.0, "surface_lobby": 6.0, "surface_bedroom": 5.0, "surface_common": 6.0}],
+            [{"surface_office": 20.0, "surface_lobby": 6.0, "surface_bedroom": 0.0, "surface_common": 6.0}],
         )
         room = building.room_ids[0]
         room.usage_id = lobby
@@ -186,6 +186,17 @@ class TestRoomUsageType(TransactionCase):
         )
         self.assertEqual(building.room_ids.usage, "garage")
         self.assertEqual(building.surface_garage, 9.0)
+
+    def test_unclassified_room_adds_to_no_total(self):
+        """#284: rooms without a usage category are not counted as bedrooms."""
+        office = self.env["room.usage"].create({"name": "Birou"})
+        building = self.env["property.building"].create(
+            {"name": "B3", "room_ids": [Command.create({"name": "1", "usage_id": office.id, "surface": 12.0})]}
+        )
+        self.assertFalse(building.room_ids.usage)
+        self.assertRecordValues(building, [{"surface_bedroom": 0.0, "surface_office": 0.0}])
+        office.categ = "office"
+        self.assertRecordValues(building, [{"surface_bedroom": 0.0, "surface_office": 12.0}])
 
     def test_room_usage_menu_edits_room_usage(self):
         action = self.env.ref("deltatech_property.action_property_room_usage")

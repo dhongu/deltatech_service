@@ -214,7 +214,7 @@
         name="Lands"
         id="menu_property_land"
         action="action_property_land"
-        parent="base.menu_property_info"
+        parent="menu_property_info"
         sequence="10"
     />
 

@@ -1,3 +1,16 @@
+## 19.0.1.0.9 (2026-12-23)
+
+- Following a land or a building now gives access to it: its followers are copied to the
+  maintenance equipment, which the access rules read. Existing followers are copied at upgrade.
+- A room without a usage category no longer counts as *Bedroom*; it adds to no usage total
+  until its usage type gets a *Category*. Existing rooms keep their value. The usage type list
+  now shows the *Category*.
+- The main menus moved from the `base` namespace to the module (migration script), so their
+  translations are exported.
+- New configuration menus *Land Category* and *Building Category*. The *Parent* field is shown
+  only for building purposes.
+- The total price is recomputed as soon as the price or the surface changes.
+
 ## 19.0.1.0.8 (2026-12-22)
 
 - The usage type chosen on a room (*Room usage type*) now drives the area totals of the building.
