@@ -69,12 +69,12 @@ header|
 2. Pick the agreement
 ~~~~~~~~~~~~~~~~~~~~~
 
-The **Agreement** field lists the company's service agreements with
-their number, partner and date. The list is not filtered by tenant:
-check the partner shown next to the number before you pick it.
+The **Agreement** field lists the agreements *In Progress* with their
+number, partner and date. When a **Tenant** is set, it lists only the
+agreements of that tenant.
 
-|Agreement drop-down on the building: CTR-2026-014 for Clinica Medica
-Plus SRL and CTR-2026-021 for Birou Notarial Ionescu|
+|Agreement drop-down on the building: only CTR-2026-014, the agreement
+of the tenant Clinica Medica Plus SRL|
 
 3. Open the meters
 ~~~~~~~~~~~~~~~~~~
@@ -88,11 +88,17 @@ category, each on its own equipment|
 
 .. |Service agreement CTR-2026-014 in progress, type Închiriere spații, monthly billing cycle; the Partner field with the tenant Clinica Medica Plus SRL is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/01_contract_chirias.png
 .. |Building form: Partner Owner Imobiliara Centru SA, the Tenant and Agreement fields highlighted, and the Meters button highlighted in the header| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/02_cladire_chirias_contract.png
-.. |Agreement drop-down on the building: CTR-2026-014 for Clinica Medica Plus SRL and CTR-2026-021 for Birou Notarial Ionescu| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/03_alegere_contract.png
+.. |Agreement drop-down on the building: only CTR-2026-014, the agreement of the tenant Clinica Medica Plus SRL| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/03_alegere_contract.png
 .. |Meter list opened from the building: three meters of the Utilități category, each on its own equipment| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_property_agreement/static/description/en/04_contoare.png
 
 Changelog
 =========
+
+19.0.1.0.3 (2026-12-23)
+-----------------------
+
+- The *Agreement* list on a building offers only agreements in progress
+  and, when a tenant is set, only those of the tenant.
 
 19.0.1.0.2 (2026-12-04)
 -----------------------
