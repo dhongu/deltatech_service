@@ -304,7 +304,7 @@ class ServiceBilling(models.TransientModel):
                     comment += self.env._(
                         "%(agreement_name)s from %(agreement_date)s \n",
                         agreement_name=agreement.name or "____",
-                        agreement_date=agreement.date_agreement or "____",
+                        agreement_date=format_date(self.env, agreement.date_agreement) or "____",
                     )
                 if len(pre_invoice[date_invoice][key]["agreement_ids"]) > 1:
                     payment_term_id = False

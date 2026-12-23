@@ -40,11 +40,6 @@
                     string="Agreement"
                     filter_domain="[('invoice_line_ids.agreement_id', 'ilike', self)]"
                 />
-                <filter
-                    name="service"
-                    string="Services Agreements"
-                    domain="[('journal_id.service_invoice','=',True)]"
-                />
             </field>
         </field>
     </record>
