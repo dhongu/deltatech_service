@@ -172,6 +172,7 @@ servicii** ② completate din notificare. La fel, o comandă creată din fișa e
 **Comenzi** → **Nou(ă)**) primește contractul, adresa și persoana de contact ale echipamentului. O comandă creată din
 *Serviciu → Serviciu → Comandă* primește contractul când alegeți notificarea sau echipamentul.
 Contractul nu se poate modifica pe comandă.
+Comanda creată din notificare primește și **Adresa** notificării.
 
 ![Comanda de service ORD/00001 în stadiul Ciornă, tip Intervenție la client: Notificare NO/00001 și Contract servicii CTR/0012 evidențiate, pe echipamentul MF-0231 al clientului Tipografia Nord SRL](../static/description/09_comanda_contract.png)
 
@@ -212,7 +213,9 @@ validarea avizului de livrare. Nu are declarații ANAF.
 - [ ] Pe notificarea de livrare a MF-0231 apare butonul *Aviz nefacturabil service*; pe cea a PR-0115, nu.
 - [ ] Avizul creat din buton are *Document sursă* și *Notificare* egale cu numărul notificării, iar după
       salvare butonul dispare și câmpul *Consumabile* arată avizul.
-- [ ] Comanda de service creată din notificare are același *Contract servicii*.
+- [ ] Comanda de service creată din notificare are același *Contract servicii* și aceeași *Adresă* ca notificarea.
+- [ ] O comandă creată din *Serviciu → Serviciu → Comandă* primește *Contract servicii* când alegeți
+      echipamentul sau notificarea și îl păstrează după salvare.
 - [ ] După mutarea echipamentului pe alt contract, notificările lui arată noul contract (câmpul urmează
       echipamentul), iar comenzile deja create păstrează contractul de la creare.
 
