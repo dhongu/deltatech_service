@@ -81,3 +81,9 @@ class TestServiceNotification(TestServiceBase):
         notification.user_id = self.user_demo
         notification = notification.save()
         notification.rec_state = "done"
+
+    def test_order_gets_the_address(self):
+        notification = self.env["service.notification"].create(
+            {"partner_id": self.partner.id, "address_id": self.partner.id}
+        )
+        self.assertEqual(notification.action_order()["context"]["default_address_id"], self.partner.id)

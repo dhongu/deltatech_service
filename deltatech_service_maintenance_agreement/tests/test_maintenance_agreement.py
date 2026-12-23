@@ -62,3 +62,13 @@ class TestMaintenanceAgreement(TransactionCase):
             }
         )
         self.assertEqual(order.agreement_id, self.agreement)
+
+    def test_order_created_from_menu_gets_the_agreement(self):
+        order = self.env["service.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "equipment_id": self.equipment.id,
+                "type_id": self.env["service.order.type"].create({"name": "Menu Order Type"}).id,
+            }
+        )
+        self.assertEqual(order.agreement_id, self.agreement)

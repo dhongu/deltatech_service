@@ -265,12 +265,6 @@ echipament, apoi notificarea care îl arată, livrarea nefacturabilă și comand
   alt contract, și notificările vechi arată noul contract. Pe comanda de service, contractul se
   memorează la creare.
 - **Coloana din listă nu se poate folosi la grupare sau sortare**, fiind preluată din echipament.
-- **Comanda creată din meniu rămâne fără contract:** contractul se completează doar când comanda e
-  creată din notificare (*Comandă Service*) sau din fișa echipamentului. O comandă creată din
-  *Serviciu → Serviciu → Comandă*, chiar dacă i se alege apoi notificarea, nu primește contractul și
-  nu îl mai poate primi (câmpul e doar pentru citire).
-- **Comanda creată din notificare primește contractul, nu și adresa:** adresa, contractul și persoana
-  de contact se transmit împreună doar pe comenzile create din fișa echipamentului.
 - **Butonul nu verifică starea notificării:** apare și pe notificările noi, nealocate.
 - **Eticheta butonului** în română este „Aviz nefacturabil service”, aceeași cu numele categoriei
   de livrare.
