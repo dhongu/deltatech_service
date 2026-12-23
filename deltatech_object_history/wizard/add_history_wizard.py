@@ -43,6 +43,11 @@ class HistoryAddRecord(models.TransientModel):
                 "res_model": self.res_model,
                 "res_id": self.res_id,
             }
+            # the same partner and parent name as a row added from the History button
+            history = self.env["object.history"].with_context(
+                default_res_model=self.res_model, default_res_id=self.res_id
+            )
+            values.update(history.default_get(["res_model", "res_id", "partner_id", "object_name"]))
             res = self.env["object.history"].create(values)
             return res
         return False
