@@ -23,7 +23,6 @@
                         </group>
                         <group>
                             <field name="categ" />
-                            <field name="parent_id" />
                         </group>
                     </group>
                 </form>
@@ -44,9 +43,27 @@
         name="Acquisition Mode"
         id="menu_property_acquisition"
         action="action_property_acquisition"
-        parent="base.menu_property_config"
+        parent="menu_property_config"
         sequence="101"
     />
+        <record id="view_property_building_purpose_form" model="ir.ui.view">
+            <field name="name">Building Purpose</field>
+            <field name="model">property.building.purpose</field>
+            <field name="arch" type="xml">
+                <form>
+                    <group>
+                        <group>
+                            <field name="cod" />
+                            <field name="name" />
+                        </group>
+                        <group>
+                            <field name="categ" />
+                            <field name="parent_id" />
+                        </group>
+                    </group>
+                </form>
+            </field>
+        </record>
         <record id="action_property_building_purpose" model="ir.actions.act_window">
             <field name="name">Building Purpose</field>
             <field name="res_model">property.building.purpose</field>
@@ -55,14 +72,14 @@
             name="view_ids"
             eval="[(5, 0, 0),
                 (0, 0, {'view_mode': 'list', 'view_id': ref('view_property_nomenclature_list')}),
-                (0, 0, {'view_mode': 'form', 'view_id': ref('view_property_nomenclature_form')})]"
+                (0, 0, {'view_mode': 'form', 'view_id': ref('view_property_building_purpose_form')})]"
         />
         </record>
         <menuitem
         name="Building Purpose"
         id="menu_property_building_purpose"
         action="action_property_building_purpose"
-        parent="base.menu_property_config"
+        parent="menu_property_config"
         sequence="102"
     />
         <record id="action_property_region" model="ir.actions.act_window">
@@ -81,9 +98,55 @@
         name="Region"
         id="menu_property_region"
         action="action_property_region"
-        parent="base.menu_property_config"
+        parent="menu_property_config"
         sequence="103"
     />
+        <record id="action_property_land_categ" model="ir.actions.act_window">
+            <field name="name">Land Category</field>
+            <field name="res_model">property.land.categ</field>
+            <field name="view_mode">list,form</field>
+            <field
+            name="view_ids"
+            eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('view_property_nomenclature_list')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('view_property_nomenclature_form')})]"
+        />
+        </record>
+        <menuitem
+        name="Land Category"
+        id="menu_property_land_categ"
+        action="action_property_land_categ"
+        parent="menu_property_config"
+        sequence="104"
+    />
+        <record id="action_property_building_categ" model="ir.actions.act_window">
+            <field name="name">Building Category</field>
+            <field name="res_model">property.building.categ</field>
+            <field name="view_mode">list,form</field>
+            <field
+            name="view_ids"
+            eval="[(5, 0, 0),
+                (0, 0, {'view_mode': 'list', 'view_id': ref('view_property_nomenclature_list')}),
+                (0, 0, {'view_mode': 'form', 'view_id': ref('view_property_nomenclature_form')})]"
+        />
+        </record>
+        <menuitem
+        name="Building Category"
+        id="menu_property_building_categ"
+        action="action_property_building_categ"
+        parent="menu_property_config"
+        sequence="105"
+    />
+        <record id="view_room_usage_list" model="ir.ui.view">
+            <field name="name">Room Usage</field>
+            <field name="model">room.usage</field>
+            <field name="arch" type="xml">
+                <list editable="bottom">
+                    <field name="name" />
+                    <field name="categ" />
+                </list>
+            </field>
+        </record>
         <record id="action_property_room_usage" model="ir.actions.act_window">
             <field name="name">Room Usage</field>
             <field name="res_model">room.usage</field>
@@ -94,7 +157,7 @@
         name="Room Usage"
         id="menu_property_room_usage"
         action="action_property_room_usage"
-        parent="base.menu_property_config"
+        parent="menu_property_config"
         sequence="301"
     />
 

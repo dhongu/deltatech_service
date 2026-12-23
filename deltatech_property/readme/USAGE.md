@@ -7,7 +7,7 @@ code.
 
 ![Building Purpose list with codes 10 Birouri, 1001 Sediu administrativ, 1002 Birouri închiriate, 20 Depozitare and 2001 Depozit logistic](../static/description/en/01_destinatii_cladire.png)
 
-Land and building categories have no menu: create them from the field itself. Room usage types are in **Configuration → Room Usage**: set the **Category** of each type, it decides which building area total the room adds to.
+**Land Category** and **Building Category** have their own menus in the same place. Room usage types are in **Configuration → Room Usage**: set the **Category** of each type, it decides which building area total the room adds to; without it the room adds to none.
 
 ## Usage
 

@@ -316,7 +316,7 @@ msgid "Concession"
 msgstr "Concesiune"
 
 #. module: deltatech_property
-#: model:ir.ui.menu,name:base.menu_property_config
+#: model:ir.ui.menu,name:deltatech_property.menu_property_config
 msgid "Configurations"
 msgstr "Configurări"
 
@@ -656,7 +656,7 @@ msgid "Image"
 msgstr "Imagine"
 
 #. module: deltatech_property
-#: model:ir.ui.menu,name:base.menu_property_info
+#: model:ir.ui.menu,name:deltatech_property.menu_property_info
 msgid "Information"
 msgstr "Informații"
 
@@ -1132,8 +1132,8 @@ msgstr "Proprietăți"
 
 #. module: deltatech_property
 #: model:ir.model,name:deltatech_property.model_property_property
-#: model:ir.ui.menu,name:base.menu_property_app
-#: model:ir.ui.menu,name:base.menu_property
+#: model:ir.ui.menu,name:deltatech_property.menu_property_app
+#: model:ir.ui.menu,name:deltatech_property.menu_property
 msgid "Property"
 msgstr "Proprietate"
 
@@ -1219,7 +1219,7 @@ msgid "Rented Room"
 msgstr "Încăpere închiriată"
 
 #. module: deltatech_property
-#: model:ir.ui.menu,name:base.menu_property_reports
+#: model:ir.ui.menu,name:deltatech_property.menu_property_reports
 msgid "Reports"
 msgstr "Rapoarte"
 
@@ -1841,3 +1841,15 @@ msgstr "structură șarpantă lemn, învelitoare tablă"
 #: model:ir.model.fields,help:deltatech_property.field_property_building__surface_useful
 msgid "∑ Sbir + Scc +  Slb + Sit + Sgar + Smag + Slog + Sarh + Sves + Steh "
 msgstr "∑ Sbir + Scc +  Slb + Sit + Sgar + Smag + Slog + Sarh + Sves + Steh "
+
+#. module: deltatech_property
+#: model:ir.actions.act_window,name:deltatech_property.action_property_land_categ
+#: model:ir.ui.menu,name:deltatech_property.menu_property_land_categ
+msgid "Land Category"
+msgstr "Categorie teren"
+
+#. module: deltatech_property
+#: model:ir.actions.act_window,name:deltatech_property.action_property_building_categ
+#: model:ir.ui.menu,name:deltatech_property.menu_property_building_categ
+msgid "Building Category"
+msgstr "Categorie clădire"

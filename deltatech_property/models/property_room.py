@@ -81,8 +81,8 @@ class PropertyRoom(models.Model):
     @api.depends("usage_id.categ")
     def _compute_usage(self):
         for room in self:
-            # no default is guessed from the (translatable) name of the usage type
-            room.usage = room.usage_id.categ or room.usage or "bedroom"
+            # no default is guessed: a room without a category counts in no usage total
+            room.usage = room.usage_id.categ or room.usage
 
     @api.depends("surface", "height", "perimeter")
     def _compute_surface_disinsection(self):
