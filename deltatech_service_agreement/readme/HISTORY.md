@@ -1,3 +1,11 @@
+## 20.0.2.0.20 (2026-12-24)
+
+- **Fixed**: the note on the service invoice showed the agreement date in ISO format. It now uses the date
+  format of the user's language.
+- **Fixed**: the "Services Agreements" filter was listed twice in the invoice search.
+- **Fixed**: the agreement status bar referred to a status that does not exist ("quote"). It now shows
+  "Draft" and "In Progress" (and "Terminated" for a terminated agreement).
+
 ## 20.0.2.0.18 (2026-11-20)
 
 - **Added**: consultant sheet (`readme/FISA_CONSULTANT.md`) with screenshots, the usage guide
