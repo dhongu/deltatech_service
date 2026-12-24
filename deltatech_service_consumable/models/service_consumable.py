@@ -2,7 +2,7 @@
 # See README.rst file on addons root folder for license details
 
 
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.exceptions import RedirectWarning
 from odoo.tools.safe_eval import safe_eval
 
@@ -43,12 +43,14 @@ class ServiceConsumableItem(models.Model):
         help="Maximum Quantity allowed",
     )
 
+    @api.depends_context("equipment_id")
     def _compute_equipment_id_view(self):
         eq_id = self.env.context.get("equipment_id")
         equipment = self.env["service.equipment"].browse(eq_id) if eq_id else self.env["service.equipment"]
         for rec in self:
             rec.equipment_id = equipment
 
+    @api.depends_context("equipment_id")
     def _compute_quantity(self):
         get_str = self.env["ir.config_parameter"].sudo().get_str
         # todo: se pus acest tip intr-un camp din companie
@@ -65,12 +67,8 @@ class ServiceConsumableItem(models.Model):
             pickings = (
                 self.env["stock.picking"]
                 .sudo()
-                .search(
-                    [
-                        ("equipment_id", "=", equipment_id),
-                        ("picking_type_id", "=", picking_type_id),
-                        ("state", "=", "done"),
-                    ]
+                ._search_service_pickings(
+                    picking_type_id, [("equipment_id", "=", equipment_id), ("state", "=", "done")]
                 )
             )
 
@@ -83,15 +81,19 @@ class ServiceConsumableItem(models.Model):
                         [
                             ("picking_id", "in", pickings.ids),
                             ("product_id", "=", item.product_id.id),
+                            # a done transfer may keep cancelled moves
+                            ("state", "=", "done"),
                         ]
                     )
                 )
                 move_qtys = 0.0
                 for move in move_lines:
+                    # delivered quantity, in the uom of the product: shelf_life is per product uom
+                    qty = move.uom_id._compute_quantity(move.quantity, move.product_id.uom_id, round=False)
                     if move.location_dest_id.usage == "internal":
-                        move_qtys += -move.product_id.shelf_life * move.product_uom_qty
+                        move_qtys += -move.product_id.shelf_life * qty
                     else:
-                        move_qtys += move.product_id.shelf_life * move.product_uom_qty
+                        move_qtys += move.product_id.shelf_life * qty
 
                 eff = self.env["service.efficiency.report"]
                 res = eff.formatted_read_group(

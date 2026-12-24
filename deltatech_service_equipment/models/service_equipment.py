@@ -163,12 +163,8 @@ class ServiceEquipment(models.Model):
             # `stock.picking.equipment_id` vine din deltatech_service_consumable, iar valoarea
             # mișcării (`stock.move.value`, fostul `stock.valuation.layer`) din stock_account
             if picking_type_id and "equipment_id" in self.env["stock.picking"]._fields:
-                pickings = self.env["stock.picking"].search(
-                    [
-                        ("equipment_id", "=", equipment.id),
-                        ("picking_type_id", "=", picking_type_id),
-                        ("state", "=", "done"),
-                    ]
+                pickings = self.env["stock.picking"]._search_service_pickings(
+                    picking_type_id, [("equipment_id", "=", equipment.id), ("state", "=", "done")]
                 )
                 total_consumables = pickings.move_ids._get_service_signed_value()
             equipment.write(
