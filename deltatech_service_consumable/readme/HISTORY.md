@@ -9,6 +9,10 @@
   shelf life of 1,000 pages per unit now gives 12,000 pages, not 1,000 (CONSUMABLE-006).
   A partial delivery without backorder counts only what was delivered, and the cancelled
   moves of a done transfer no longer count.
+- The consumable quantity declares `@api.depends_context("equipment_id")`: the value of the
+  first equipment was reused for the next equipment of the same type (CONSUMABLE-005,
+  port of 19.0.1.1.12).
+- Consultant sheet added.
 - The maximum quantity check (`check_consumable`) converts the demand to the unit of
   measure of the product.
 - Port of 19.0.1.1.13 and 19.0.1.1.14 (dhongu/deltatech_service#324, #325). Adapted for

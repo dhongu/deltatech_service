@@ -16,11 +16,14 @@ Services Consumable
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_service_consumable
     :alt: dhongu/deltatech_service
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech_service/blob/20.0/deltatech_service_consumable/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-15%20automated%20tests%20%C2%B7%2078%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/20.0/deltatech_service_consumable
     :alt: 15 automated tests · 78% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 - Features:
 
@@ -53,6 +56,11 @@ Changelog
   per unit now gives 12,000 pages, not 1,000 (CONSUMABLE-006). A partial
   delivery without backorder counts only what was delivered, and the
   cancelled moves of a done transfer no longer count.
+- The consumable quantity declares
+  ``@api.depends_context("equipment_id")``: the value of the first
+  equipment was reused for the next equipment of the same type
+  (CONSUMABLE-005, port of 19.0.1.1.12).
+- Consultant sheet added.
 - The maximum quantity check (``check_consumable``) converts the demand
   to the unit of measure of the product.
 - Port of 19.0.1.1.13 and 19.0.1.1.14 (dhongu/deltatech_service#324,

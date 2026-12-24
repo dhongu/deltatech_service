@@ -198,6 +198,8 @@ modulul de bază. Asistentul propune valoarea estimată la data aleasă și aver
 mică decât ultima citire sau la citiri ulterioare datei. Citirile se pot introduce și direct din
 *Citiri contoare* (vezi fișa `deltatech_service_equipment_base`).
 
+![Asistentul de introducere a citirilor](screenshots/12_citiri.png)
+
 Pe echipamentele cu piese, verificări sau măsurători, un *Utilizator* nu poate deschide fișa (vezi
 fișa modulului de bază). Tehnicianul introduce atunci citirile din *Serviciu → Serviciu → Citiri
 contoare*.
@@ -262,6 +264,14 @@ Alegeți **Perioada** de facturare a consumului rămas și introduceți indexul 
 
 Alegeți o perioadă **încă nepregătită** pentru acel contract (vezi limitările).
 
+![Asistentul de dezinstalare, cu perioada aleasă](screenshots/13_dezinstalare.png)
+
+Cu modulul `deltatech_service_consumable` instalat, din lista **Acțiuni** a fișei echipamentului,
+**Actualizează veniturile** recalculează veniturile, sumele facturate și costul consumabilelor.
+Costul adună valoarea de stoc a transferurilor de service terminate ale echipamentului și a
+retururilor lor (inclusiv retururile de retur): o livrare apare cu minus, iar un retur o reduce.
+Odoo face același calcul și la validarea unui transfer al echipamentului.
+
 ### Pasul 8 — Istoricul
 
 *Serviciu → Serviciu → Istoric echipament/contract* sau butonul **Istoric amplasare** din fișa
@@ -301,6 +311,8 @@ echipamentului arată operațiile: instalare, adăugare în contract, dezinstala
       efectuate*.
 - [ ] Pe demo: consum 5.600 × 0,05 = 280,00 lei, TVA 58,80, total 338,80; nota 4111 = 704 + 4427;
       factura datată 31 a lunii citirii, nu 1.
+- [ ] După livrarea unor consumabile și returul unei părți, **Actualizează veniturile** arată pe
+      echipament costul livrării minus costul returului.
 - [ ] O a doua pregătire a facturării nu refacturează citirile deja legate de un consum.
 - [ ] Anexa XLS a facturii arată indexul vechi, indexul nou și diferența.
 
@@ -319,7 +331,6 @@ echipamentului arată operațiile: instalare, adăugare în contract, dezinstala
 | „Nu există un șablon de contor definit pentru acest tip de echipament.” | **Adaugă la contract** pe un echipament fără contoare, cu o categorie fără șabloane | Adăugați șabloane pe categoria echipamentului |
 | „Citirea de contor a fost înregistrată în consumul pregătit pentru facturare.” | Ștergerea unei citiri deja preluate într-un consum | Ștergeți întâi consumul (dacă nu e facturat) |
 | „Codul EAN există deja!” | Codul EAN e unic pe echipamente | Corectați codul |
-| Eroare „Invalid field stock.picking.equipment_id” la **Actualizează veniturile** | E setată *Ieșire nefacturabilă*, dar livrările nu au legătură cu echipamentul | Lăsați setarea goală (vezi limitările) |
 | Echipamentele noi se numesc „New” | Numerotarea automată e definită doar pentru compania principală a bazei | Dați numele manual în celelalte companii |
 
 ## 10. Capturi de ecran
@@ -341,6 +352,8 @@ compania **Demo Service Imprimante SRL**, cu planul de conturi RO și datele dem
 | 9 | `09_consumuri.png` | Consumul calculat din citiri |
 | 10 | `10_factura.png` | Factura client, cu **Exportă contoarele în XLS** |
 | 11 | `11_istoric.png` | Istoricul operațiilor |
+| 12 | `12_citiri.png` | Asistentul **Introducere citiri contoare** (Pasul 4) |
+| 13 | `13_dezinstalare.png` | Asistentul de dezinstalare, cu **Perioada** completată (Pasul 7) |
 
 Regenerare:
 
@@ -395,8 +408,8 @@ sau introdusă cu dată în trecut ajunge direct pe factură.
 - **Butonul „Adaugă citiri” apare și pe echipamentele fără contoare.**
 - **Eticheta liniei de factură lipește numele serviciului de echipament** fără spațiu (ex. „Pagină A4
   alb-negruMF-0231/…”); corectați-o manual dacă e nevoie.
-- **„Actualizează veniturile”** (Acțiuni pe echipament) dă eroare când e setată *Ieșire
-  nefacturabilă*; fără această setare, costurile consumabilelor rămân 0.
+- **Costul consumabilelor** se calculează doar cu `deltatech_service_consumable` instalat și cu
+  *Ieșire nefacturabilă* setată; altfel rămâne 0.
 - **Numerotarea automată a echipamentelor și a locurilor funcționale** e definită doar pentru
   compania principală a bazei; în celelalte companii, un echipament nou se numește „New”.
 - **Facturarea automată programată** sare orice contract fără *Citiri efectuate*, chiar dacă tipul
