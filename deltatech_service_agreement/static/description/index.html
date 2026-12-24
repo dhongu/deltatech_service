@@ -223,6 +223,10 @@ line</strong>) and optionally <strong>Group by service</strong>, then click <str
 consumptions become <em>With invoice</em>. Consumptions that do not exceed the free quantity become <em>Not Applicable</em>.
 A consumption with a negative quantity is invoiced as a correction that refers to the original invoice; if the
 net amount of the document is negative, a credit note is created.</p>
+<p>The tax and the income account of each line go through the <strong>Fiscal Position</strong> of the customer. A correction keeps
+the tax and the account of the original invoice line, and also its price if the agreed price is the same. The unit price keeps its decimals, also after a currency
+conversion; only the line amount is rounded. <strong>Group by service</strong> adds up only consumptions with exactly the same
+unit price.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Billing window with journal Sales, group by agreement, Group by service unticked and the list of the three consumptions; the journal and grouping fields are highlighted" src="en/11_facturare.png"/>
@@ -293,6 +297,22 @@ automation</em> setting is not shown on the agreement form; by default agreement
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.25 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-24)</span></h2>
+<ul>
+<li><strong>Fixed</strong> (#241): the invoice generated from an agreement had the fiscal position of the customer, but its lines
+  kept the tax and the income account of the product. Both now go through the fiscal position of the invoice, in
+  the company that invoices. If the tax of the product is included in the price and the fiscal position replaces
+  it, the price keeps its untaxed amount. A correction keeps the tax and, from now on, the income account of the
+  original invoice line. If the agreed price is the same, it also keeps the invoiced price, so a changed VAT rate or
+  currency rate does not change the corrected amount. On a foreign currency invoice, check the rate of the
+  correction: it must be the rate of the original invoice.</li>
+<li><strong>Fixed</strong> (#240): the unit price was rounded to the invoice currency before it was multiplied by the quantity
+  (1,000 x 1.001 was invoiced as 1,000.00). The unit price now keeps its decimals, also after a currency
+  conversion, and only the line amount is rounded. <strong>Group by service</strong> adds up only the consumptions with exactly
+  the same unit price.</li>
+<li><strong>Changed</strong>: the amounts of the next invoices can differ from the previous ones. Existing invoices are not
+  changed.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.24 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-23)</span></h2>
 <ul>
 <li><strong>Fixed</strong>: the note on the service invoice showed the agreement date in ISO format. It now uses the date
@@ -383,10 +403,6 @@ automation</em> setting is not shown on the agreement form; by default agreement
   line (VAT rate of the original operation); if that line cannot be identified, a warning is posted in the
   document chatter. A correction without a posted original invoice is refused in manual billing and its
   agreement is skipped (with a log entry) by automatic billing.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.15 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-09)</span></h2>
-<ul>
-<li>Apps Store banner (banner.json).</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>

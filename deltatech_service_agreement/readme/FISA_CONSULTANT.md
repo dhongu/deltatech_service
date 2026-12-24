@@ -35,11 +35,11 @@ Modulul nu are monografii contabile proprii: facturile rezultate sunt facturi de
 ## 2. Bază legală și context
 
 Modulul nu implementează o prevedere legală anume. Contextul legal este cel al facturii de client:
-- data facturii, cota de TVA și contul de venit vin din produsul de serviciu și din jurnalul de vânzări,
-  deci respectă regulile configurate în contabilitate (Codul fiscal, titlul VII);
+- data facturii vine din ciclul contractului, iar cota de TVA și contul de venit vin din produsul de serviciu,
+  trecute prin poziția fiscală a clientului, deci respectă regulile configurate în contabilitate (Codul fiscal, titlul VII);
 - **corecția** unei facturi deja emise se face prin document propriu, cu referința la factura corectată
   (art. 319 alin. (20) lit. r) din Codul fiscal): modulul pune numărul facturii corectate în câmpul
-  „Referință” și preia cota de TVA a operațiunii inițiale;
+  „Referință” și preia cota de TVA și contul de venit ale liniei inițiale;
 - alegerea exigibilității TVA și a regimului operațiunii se face în contabilitate (poziții fiscale, taxe pe produs), nu în acest
   modul: data facturii rezultă din ciclul contractului.
 
@@ -89,6 +89,9 @@ Datele minime pentru demonstrație:
 5. Pe produsele de serviciu setați **contul de venit** (704 pentru servicii; în planul RO standard produsele noi iau implicit 707, pentru mărfuri)
    și **cota de TVA**.
 6. Dacă lucrați în mai multe companii, contractele, liniile și consumurile urmează compania contractului.
+7. Pentru clienții cu alt regim de TVA, setați **Poziție fiscală** pe fișa clientului (tabul Vânzări & Achiziții),
+   cu taxele și conturile de înlocuire în Facturare → Configurare → Poziții fiscale. Poziția se setează separat în fiecare companie.
+8. Prețul de service are implicit **3 zecimale** (precizia „Service Price”). Prețul ajunge pe factură cu toate zecimalele.
 
 ## 6. Flux de utilizare
 
@@ -229,7 +232,7 @@ Data aleasă devine data facturii generate.
 3. Alegeți **Grupare factură**: *Grupare pe contract* (implicit, o factură per contract), *Grupare pe partener*
    (o factură per client, pentru contractele care nu sunt în modul *Detaliu*) sau *Separare pe linie de contract*.
 4. **Grupare pe serviciu** adună liniile cu același serviciu, aceeași unitate, același cont de venit, aceleași
-   taxe și același preț.
+   taxe și exact același preț: 1,001 și 1,004 rămân linii separate.
 5. Apăsați **Aplică**.
 
 Se creează facturile **în ciornă**, cu data = data facturii consumurilor, termenul de plată al contractului
@@ -242,7 +245,11 @@ gratuit produce o linie cu cantitatea 0).
 
 **Corecții.** Un consum cu **cantitate negativă** se facturează integral, cu referința facturii inițiale (ultimul consum
 pozitiv facturat pe aceeași linie, dintr-o perioadă anterioară, cu factura postată) în eticheta liniei și în câmpul
-„Referință”. Dacă nu există o factură inițială, facturarea se oprește cu mesaj. Dacă valoarea netă a documentului
+„Referință”. Linia preia taxa și contul de venit ale liniei din factura inițială, chiar dacă între timp s-a schimbat
+cota, contul produsului sau poziția fiscală a clientului. Dacă prețul din consum este cel facturat inițial, linia
+preia și prețul din factura inițială. La o corecție în valută verificați cursul de lângă monedă: trebuie să fie cel al
+facturii inițiale. Dacă schimbați prețul corecției într-o altă monedă, verificați
+cursul: prețul se convertește la data corecției. Contul liniei este cel potrivit pentru stornare; o reducere comercială acordată ulterior o verificați cu contabilul. Dacă nu există o factură inițială, facturarea se oprește cu mesaj. Dacă valoarea netă a documentului
 e negativă, se emite **notă de credit**.
 
 ### Pasul 12 — Facturile generate
@@ -282,6 +289,36 @@ Dacă totalurile nu par la zi (de exemplu după o modificare directă în baza d
 și rulați **Acțiune → Actualizează veniturile**.
 
 ![Contractul AG/00001 după facturare: Ultima factură INV/2026/00001, data ultimei facturi 30 nov., Data următoarei facturi luna viitoare și butonul Facturat cu 2.700 lei; primele două câmpuri și butonul sunt marcate](../static/description/14_contract_dupa_facturare.png)
+
+### Pasul 15 — Factura pentru un client cu poziție fiscală
+
+**Meniu:** Contacte → clientul → tabul Vânzări & Achiziții, apoi Serviciu → Contract → Facturare.
+
+1. Setați **Poziție fiscală** pe fișa clientului.
+2. Facturați consumurile ca la pasul 11.
+3. Deschideți factura și verificați **Poziție fiscală**, taxa și contul de venit de pe fiecare linie: sunt cele de
+   înlocuire, nu cele de pe produs. O taxă sau un cont fără înlocuire în poziția fiscală rămâne cel de pe produs. O
+   poziție fiscală fără nicio taxă scoate TVA-ul de pe linie.
+4. Dacă taxa produsului este inclusă în preț, verificați valoarea fără taxe: ea rămâne aceeași. Exemplu: 121 lei cu
+   TVA 21% inclus devin 100 lei la un client cu taxă 0%.
+5. Un serviciu fără taxe pe produs se facturează fără taxe. Pentru o operațiune scutită puneți pe produs o taxă 0% de
+   scutire: e-Factura cere o taxă pe fiecare linie.
+
+Modulul aplică poziția fiscală configurată; nu stabilește regimul de TVA al clientului. Regimul îl stabilește contabilul.
+
+### Pasul 16 — Prețuri cu trei zecimale și în altă monedă
+
+**Meniu:** Serviciu → Contract → Facturare.
+
+1. Introduceți prețul cu trei zecimale pe linia contractului sau pe consum.
+2. Facturați consumurile ca la pasul 11.
+3. Verificați factura: prețul unitar își păstrează zecimalele, iar rotunjirea la moneda facturii se face pe valoarea
+   liniei. Exemplu: 1.000 × 1,001 = 1.001,00, nu 1.000,00.
+4. Dacă moneda consumului diferă de moneda facturii, prețul convertit poate avea mai mult de trei zecimale. Exemplu:
+   1,001 EUR la cursul 4,9765 = 4,9814765 lei, iar 1.000 de bucăți = 4.981,48 lei.
+
+Facturile emise înainte nu se modifică. Totalul facturii urmează metoda de rotunjire a companiei (Facturare →
+Configurare → Setări): la **Rotunjire per taxă**, totalul poate diferi cu un ban de suma liniilor afișate.
 
 ### Note de monografie și raportare
 
@@ -335,7 +372,8 @@ se modifică numai din modul dezvoltator sau din import; implicit toate contract
 - [ ] Există o perioadă de serviciu pentru luna facturată.
 - [ ] După **Pregătire facturare** există câte un consum pentru fiecare linie de contract în derulare.
 - [ ] Cantitatea gratuită se scade din cantitatea facturată; un consum sub limita gratuită devine *Nu se aplică*.
-- [ ] Prețul din contract este cel de pe factură (cu conversie valutară, dacă moneda liniei diferă de a facturii).
+- [ ] Prețul din contract este cel de pe factură, cu toate zecimalele (cu conversie valutară, dacă moneda liniei diferă de a facturii).
+- [ ] La un client cu poziție fiscală, linia facturii are taxa și contul de înlocuire, iar totalul TVA este cel așteptat.
 - [ ] **Modificarea de preț** a schimbat și prețul de listă al produsului (dacă nu e dorit, corectați prețul produsului).
 - [ ] Gruparea facturii (contract / partener / linie) dă numărul de facturi așteptat.
 - [ ] Facturile conțin nota „Conform contractului …” și termenul de plată corect.

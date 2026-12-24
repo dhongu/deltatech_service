@@ -73,6 +73,11 @@ consumptions become *With invoice*. Consumptions that do not exceed the free qua
 A consumption with a negative quantity is invoiced as a correction that refers to the original invoice; if the
 net amount of the document is negative, a credit note is created.
 
+The tax and the income account of each line go through the **Fiscal Position** of the customer. A correction keeps
+the tax and the account of the original invoice line, and also its price if the agreed price is the same. The unit price keeps its decimals, also after a currency
+conversion; only the line amount is rounded. **Group by service** adds up only consumptions with exactly the same
+unit price.
+
 ![Billing window with journal Sales, group by agreement, Group by service unticked and the list of the three consumptions; the journal and grouping fields are highlighted](../static/description/en/11_facturare.png)
 
 ### 5. Check and post the invoices
