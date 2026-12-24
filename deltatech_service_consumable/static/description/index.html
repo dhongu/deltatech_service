@@ -64,6 +64,22 @@
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.14 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-24)</span></h2>
+<ul>
+<li>Returns of service deliveries are now subtracted. A return gets the return operation type
+  (for example <em>Receipts</em>), and only transfers of the service operation type were read. The
+  remaining quantity, the agreement cost recompute and <em>Products delivered</em> now also follow
+  the returns, including returns of returns (CONSUMABLE-007).</li>
+<li>The remaining consumable quantity is computed from the quantity actually delivered or
+  returned, converted to the unit of measure of the product: a delivery of 1 dozen with a
+  shelf life of 1,000 pages per unit now gives 12,000 pages, not 1,000 (CONSUMABLE-006).
+  A partial delivery without backorder counts only what was delivered, and the cancelled
+  moves of a done transfer no longer count.</li>
+<li>The maximum quantity check (<code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">check_consumable</code>) converts the demand to the unit of
+  measure of the product.</li>
+<li>Port of 19.0.1.1.13 and 19.0.1.1.14 (dhongu/deltatech_service#324, #325). Adapted for
+  20.0: the move unit is <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">uom_id</code>.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">20.0.1.1.10 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-10)</span></h2>
 <ul>
 <li>Service efficiency report: a global company restriction limits the rows to the user's

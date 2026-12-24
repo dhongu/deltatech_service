@@ -60,6 +60,15 @@ managers run the operations; service users enter readings.
 Changelog
 =========
 
+20.0.1.1.22 (2026-12-24)
+------------------------
+
+- The consumables cost of the equipment now includes the returns of the
+  service deliveries. A return gets the return operation type, so each
+  recompute of the totals left it out and showed the full cost of the
+  delivery.
+- Port of 19.0.1.1.22 (dhongu/deltatech_service#325).
+
 20.0.1.1.18 (2026-11-11)
 ------------------------
 

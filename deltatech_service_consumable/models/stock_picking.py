@@ -70,10 +70,14 @@ class StockPicking(models.Model):
                                 crt_consumable = consumable
                         crt_consumable = crt_consumable.with_context(equipment_id=self.equipment_id.id)
                         quantity = crt_consumable.quantity
+                        # demand in the uom of the product: shelf_life is per product uom
+                        line_qty = line.uom_id._compute_quantity(
+                            line.product_uom_qty, line.product_id.uom_id, round=False
+                        )
                         if line.location_dest_id.usage == "internal":
-                            total_qty = quantity - line.product_uom_qty * agreement_type_consumable.shelf_life
+                            total_qty = quantity - line_qty * agreement_type_consumable.shelf_life
                         else:
-                            total_qty = quantity + line.product_uom_qty * agreement_type_consumable.shelf_life
+                            total_qty = quantity + line_qty * agreement_type_consumable.shelf_life
                         if crt_consumable.max_qty < total_qty:
                             error += (
                                 "Cantitatea pentru consumabilul "

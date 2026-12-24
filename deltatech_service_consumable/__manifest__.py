@@ -5,7 +5,7 @@
 {
     "name": "Services Consumable",
     "summary": "Bill consumables from equipment counter readings, with estimates for missing ones",
-    "version": "20.0.1.1.10",
+    "version": "20.0.1.1.14",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
     "category": "Services/Equipment",

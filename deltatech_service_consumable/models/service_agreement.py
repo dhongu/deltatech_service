@@ -50,14 +50,13 @@ class ServiceAgreement(models.Model):
             if agreement.partner_id.child_ids:
                 for child in agreement.partner_id.child_ids:
                     partners |= child
-            pickings = self.env["stock.picking"].search(
+            pickings = self.env["stock.picking"]._search_service_pickings(
+                picking_type_id,
                 [
                     ("agreement_id", "=", agreement.id),
-                    ("picking_type_id", "=", picking_type_id),
-                    ("picking_type_code", "=", "outgoing"),
                     ("state", "=", "done"),
                     ("partner_id", "in", partners.ids),
-                ]
+                ],
             )
             value = pickings.move_ids._get_service_signed_value()
             agreement.write({"total_costs": value})

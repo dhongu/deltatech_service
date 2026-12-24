@@ -85,11 +85,11 @@ class ServiceEquipment(models.Model):
                 self.env._("Stock Settings"),
             )
 
-        domain = [
-            ("equipment_id", "in", self.ids),
-            ("picking_type_id", "=", picking_type_id),
-        ]
-        pickings = self.env["stock.picking"].sudo().search(domain)
+        pickings = (
+            self.env["stock.picking"]
+            .sudo()
+            ._search_service_pickings(picking_type_id, [("equipment_id", "in", self.ids)])
+        )
         move_lines = self.env["stock.move"].sudo().search([("picking_id", "in", pickings.ids)])
         # view_id = self.sudo().env.ref('terrabit_rsy.view_stock_move_tree_rsy').id
         return {
