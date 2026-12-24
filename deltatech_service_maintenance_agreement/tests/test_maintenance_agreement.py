@@ -1,7 +1,7 @@
 # ©  2026 Terrabit
 # See README.rst file on addons root folder for license details
 
-from odoo.tests import tagged
+from odoo.tests import Form, tagged
 from odoo.tests.common import TransactionCase
 
 
@@ -62,3 +62,25 @@ class TestMaintenanceAgreement(TransactionCase):
             }
         )
         self.assertEqual(order.agreement_id, self.agreement)
+
+    def test_order_created_from_menu_gets_the_agreement(self):
+        order = self.env["service.order"].create(
+            {
+                "partner_id": self.partner.id,
+                "equipment_id": self.equipment.id,
+                "type_id": self.env["service.order.type"].create({"name": "Menu Order Type"}).id,
+            }
+        )
+        self.assertEqual(order.agreement_id, self.agreement)
+
+    def test_order_gets_the_agreement_when_the_notification_is_chosen(self):
+        notification = self.env["service.notification"].create(
+            {"partner_id": self.partner.id, "equipment_id": self.equipment.id}
+        )
+        order_type = self.env["service.order.type"].create({"name": "Notification Order Type"})
+        with Form(self.env["service.order"]) as form:
+            form.partner_id = self.partner
+            form.type_id = order_type
+            form.notification_id = notification
+        self.assertEqual(form.record.equipment_id, self.equipment)
+        self.assertEqual(form.record.agreement_id, self.agreement)

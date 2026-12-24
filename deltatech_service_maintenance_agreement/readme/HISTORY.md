@@ -1,3 +1,8 @@
+## 20.0.1.0.2 (2026-12-24)
+
+- A service order gets the agreement of its equipment also when it is created from the *Orders* menu,
+  directly or by choosing a notification.
+
 ## 20.0.1.0.1 (2026-12-05)
 
 - Migration to 20.0. No functional change; companies in the screenshot test get a VAT
