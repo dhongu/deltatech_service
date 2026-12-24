@@ -45,7 +45,7 @@ Date minime pentru demo:
 
 ### Pasul 1 — Citiți cantitatea rămasă
 
-Deschideți echipamentul și fila **Consumable**. Fiecare consumabil apare ca indicator de progres. Cantitatea rămasă este cantitatea efectiv livrată (din transferurile terminate, minus retururile), convertită în unitatea de măsură a produsului și înmulțită cu durata de viață a produsului (de exemplu paginile unui toner), minus consumul citit de pe contorul echipamentului în aceeași unitate. De exemplu, 1 duzină de tonere cu durata de 1.000 de pagini pe bucată înseamnă 12.000 de pagini. La o livrare parțială contează doar cantitatea livrată, nu cea cerută. Valoarea se calculează separat pentru fiecare echipament, chiar dacă două echipamente de același tip au același consumabil.
+Deschideți echipamentul și fila **Consumable**. Fiecare consumabil apare ca indicator de progres. Cantitatea rămasă este cantitatea efectiv livrată (din transferurile terminate pentru service, minus retururile lor), convertită în unitatea de măsură a produsului și înmulțită cu durata de viață a produsului (de exemplu paginile unui toner), minus consumul citit de pe contorul echipamentului în aceeași unitate. De exemplu, 1 duzină de tonere cu durata de 1.000 de pagini pe bucată înseamnă 12.000 de pagini. La o livrare parțială contează doar cantitatea livrată, nu cea cerută. Valoarea se calculează separat pentru fiecare echipament, chiar dacă două echipamente de același tip au același consumabil.
 
 ### Pasul 2 — Pregătiți livrarea
 
@@ -53,8 +53,8 @@ Pe echipament apăsați **Aviz service** (Delivery for service). Odoo deschide u
 
 ### Pasul 3 — Verificați livrările și costul
 
-- Butonul **Produse livrate** (Products delivered) de pe echipament listează mișcările de stoc ale livrărilor pentru service.
-- Butonul **Costuri** (Costs) de pe echipament deschide livrările echipamentului, în orice stare.
+- Butonul **Produse livrate** (Products delivered) de pe echipament listează mișcările de stoc ale livrărilor pentru service și ale retururilor lor.
+- Butonul **Costuri** (Costs) de pe echipament deschide transferurile echipamentului, în orice stare.
 - Pe contract, butonul **Costuri** listează livrările terminate, iar indicatorul **Procent total** (Total percent) arată costul ca procent din facturat; nu deschide nimic.
 
 ### Pasul 4 — Costul contractului
@@ -89,7 +89,8 @@ Modulul nu generează note contabile proprii. Dacă categoria produsului folose�
 - [ ] După validarea unei livrări, costul contractului scade sub zero cu valoarea ei (semn negativ), iar procentul se afișează pozitiv.
 - [ ] Un retur reduce valoarea absolută a costului.
 - [ ] O livrare în altă unitate de măsură (de exemplu duzină) dă aceeași cantitate rămasă ca livrarea echivalentă în unitatea produsului.
-- [ ] Un retur scade cantitatea rămasă dacă folosește tipul de operațiune pentru service. Un retur validat pe alt tip de operațiune nu intră în calcul.
+- [ ] Un retur făcut cu butonul **Retur** (Return) din livrare scade cantitatea rămasă și costul, chiar dacă primește alt tip de operațiune (de exemplu recepție).
+- [ ] O recepție creată manual pe alt tip de operațiune, fără legătură cu o livrare pentru service, nu intră în calcul.
 - [ ] Verificarea cantității maxime (`check_consumable`) există ca metodă, dar nu blochează validarea livrării.
 
 ## 9. Mesaje de eroare frecvente

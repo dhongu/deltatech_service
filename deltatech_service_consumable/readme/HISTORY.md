@@ -1,3 +1,11 @@
+## 19.0.1.1.14 (2026-12-24)
+
+- Returns made with the return wizard are now subtracted. The wizard gives a return the return
+  operation type (for example *Receipts*), and only transfers of the service operation type
+  were read. The remaining quantity, the agreement cost recompute and *Products delivered* now
+  also follow the returns of the service deliveries, including returns of returns
+  (CONSUMABLE-007).
+
 ## 19.0.1.1.13 (2026-12-24)
 
 - The remaining consumable quantity is computed from the quantity actually delivered or

@@ -1,3 +1,9 @@
+## 19.0.1.1.22 (2026-12-24)
+
+- The consumables cost of the equipment now includes the returns made with the return wizard.
+  The wizard gives a return the return operation type, so each recompute of the totals left it
+  out and showed the full cost of the delivery.
+
 ## 19.0.1.1.21 (2026-12-22)
 
 - Uninstall: the check "You must bill consumption before uninstalling" now looks at the agreement

@@ -8,3 +8,4 @@ from . import test_delivery_costs
 from . import test_efficiency_report_company
 from . import test_quantity_context
 from . import test_quantity_uom
+from . import test_returns
