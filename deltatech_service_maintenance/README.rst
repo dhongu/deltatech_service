@@ -238,6 +238,14 @@ Usage
 Changelog
 =========
 
+20.0.1.3.3 (2026-12-24)
+-----------------------
+
+- *Assign Cancel* is offered only on an assigned notification. On a
+  notification in progress it raised "Notification is not assigned.";
+  once the work is started, the assignment is no longer cancelled.
+- Port of 19.0.1.3.3 (dhongu/deltatech_service#326).
+
 20.0.1.3.1 (2026-12-24)
 -----------------------
 
