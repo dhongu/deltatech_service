@@ -87,15 +87,19 @@ class ServiceConsumableItem(models.Model):
                         [
                             ("picking_id", "in", pickings.ids),
                             ("product_id", "=", item.product_id.id),
+                            # a done transfer may keep cancelled moves
+                            ("state", "=", "done"),
                         ]
                     )
                 )
                 move_qtys = 0.0
                 for move in move_lines:
+                    # delivered quantity, in the uom of the product: shelf_life is per product uom
+                    qty = move.product_uom._compute_quantity(move.quantity, move.product_id.uom_id, round=False)
                     if move.location_dest_id.usage == "internal":
-                        move_qtys += -move.product_id.shelf_life * move.product_uom_qty
+                        move_qtys += -move.product_id.shelf_life * qty
                     else:
-                        move_qtys += move.product_id.shelf_life * move.product_uom_qty
+                        move_qtys += move.product_id.shelf_life * qty
 
                 eff = self.env["service.efficiency.report"]
                 res = eff.read_group(
