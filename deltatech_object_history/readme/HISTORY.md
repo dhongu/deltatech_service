@@ -1,3 +1,9 @@
+## 20.0.0.0.7 (2026-12-24)
+
+- A row added with *Actions → Add history* has the *Related partner* and the *Parent name* filled in,
+  as one added from the *History* button; *Resource Model* and *Resource ID* are read-only in that
+  window.
+
 ## 20.0.0.0.6 (2026-12-04)
 
 - Migration to Odoo 20. The access to a history row follows its document through

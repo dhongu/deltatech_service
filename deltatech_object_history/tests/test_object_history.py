@@ -34,3 +34,5 @@ class TestObjectHistory(TransactionCase):
             [("res_id", "=", self.partner1.id), ("res_model", "=", "res.partner")]
         )
         self.assertEqual(len(histories), 2)
+        self.assertEqual(histories.partner_id, self.partner1)
+        self.assertEqual(histories.mapped("object_name"), ["Partner 1", "Partner 1"])
