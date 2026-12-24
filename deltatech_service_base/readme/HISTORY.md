@@ -1,3 +1,11 @@
+## 20.0.2.0.11 (2026-12-24)
+
+- Fixed SERVICECYCLE-001: a cycle without a unit of measure caused a `TypeError` when the next
+  invoice date of an agreement was computed (#192). The unit is now required. At upgrade, a cycle
+  saved without it is set to *Month* and listed in the server log: check its unit.
+- Added the consultant sheet and the usage page with screenshots; completed the Romanian
+  translation of the date ranges.
+
 ## 20.0.2.0.10 (2026-12-05)
 
 - Fixed SERVICEBASE-001: *Generate Date Range* created again the monthly ranges archived by the

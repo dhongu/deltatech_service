@@ -16,11 +16,14 @@ Services Base
 .. |badge2| image:: https://img.shields.io/badge/github-dhongu%2Fdeltatech_service-lightgray.png?logo=github
     :target: https://github.com/dhongu/deltatech_service/tree/20.0/deltatech_service_base
     :alt: dhongu/deltatech_service
+.. |badge_fisa| image:: https://img.shields.io/badge/-Fi%C8%99%C4%83%20consultant-2ea44f.png
+    :target: https://github.com/dhongu/deltatech_service/blob/20.0/deltatech_service_base/readme/FISA_CONSULTANT.md
+    :alt: Fișă consultant
 .. |badge_tests| image:: https://img.shields.io/badge/-5%20automated%20tests%20%C2%B7%2085%25%20code%20coverage-2ea44f.png
     :target: https://app.codecov.io/gh/dhongu/deltatech_service/tree/20.0/deltatech_service_base
     :alt: 5 automated tests · 85% code coverage
 
-|badge1| |badge2| |badge_tests|
+|badge1| |badge2| |badge_fisa| |badge_tests|
 
 This base module gives the service modules a common menu, access groups,
 cycles and date ranges. It has no business function on its own.
@@ -44,8 +47,59 @@ depend on it. Only service managers edit cycles and date ranges.
 .. contents::
    :local:
 
+Usage
+=====
+
+Only users with the *Service / Manager* role can create cycles and date
+ranges.
+
+**Step 1 — Open the cycles**
+
+Go to **Service → Configuration → Cycle** and click **New**.
+
+|Service Cycle list with the Monthly, Quarterly and Yearly cycles and
+the New button highlighted|
+
+**Step 2 — Fill in the cycle**
+
+Enter the **Cycle** name and the **Value**, choose the **Unit Of
+Measure** (*Day*, *Week*, *Month* or *Year*) and save. The unit is
+required: without it, Odoo does not save the cycle.
+
+|New cycle with a name and a value, the empty Unit Of Measure field
+marked as missing|
+
+**Step 3 — Generate the monthly date ranges**
+
+Go to **Service → Configuration → Date Ranges**. If the list is empty,
+create the range of the first month and name it like ``2026/01``. Select
+a row, then click **Actions → Generate Date Range**.
+
+|Date Ranges list with one row selected and the Actions menu showing
+Generate Date Range|
+
+The action creates the monthly ranges of the current year, named like
+``2026/01``. It skips names that already exist, including archived ones.
+
+|Date Ranges list with the twelve monthly ranges of the year|
+
+.. |Service Cycle list with the Monthly, Quarterly and Yearly cycles and the New button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_base/static/description/en/01_cicluri.png
+.. |New cycle with a name and a value, the empty Unit Of Measure field marked as missing| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_base/static/description/en/02_ciclu_fara_unitate.png
+.. |Date Ranges list with one row selected and the Actions menu showing Generate Date Range| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_base/static/description/en/03_actiune_generare.png
+.. |Date Ranges list with the twelve monthly ranges of the year| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_base/static/description/en/04_intervale_generate.png
+
 Changelog
 =========
+
+20.0.2.0.11 (2026-12-24)
+------------------------
+
+- Fixed SERVICECYCLE-001: a cycle without a unit of measure caused a
+  ``TypeError`` when the next invoice date of an agreement was computed
+  (#192). The unit is now required. At upgrade, a cycle saved without it
+  is set to *Month* and listed in the server log: check its unit.
+- Added the consultant sheet and the usage page with screenshots;
+  completed the Romanian translation of the date ranges.
 
 20.0.2.0.10 (2026-12-05)
 ------------------------

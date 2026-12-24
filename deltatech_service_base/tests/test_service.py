@@ -2,9 +2,13 @@
 # See README.rst file on addons root folder for license details
 
 
+from psycopg2 import IntegrityError
+
 from odoo import fields
+from odoo.exceptions import UserError
 from odoo.tests import Form
 from odoo.tests.common import TransactionCase
+from odoo.tools import mute_logger
 
 
 class TestServiceBase(TransactionCase):
@@ -42,3 +46,14 @@ class TestServiceBase(TransactionCase):
         ranges.generate_date_range()
         self.assertFalse(ranges.search([("name", "=", name)]))
         self.assertEqual(ranges.with_context(active_test=False).search_count([("name", "=", name)]), 1)
+
+    def test_cycle_unit_required(self):
+        """SERVICECYCLE-001: a cycle cannot be saved without a unit."""
+        with mute_logger("odoo.sql_db"), self.assertRaises(IntegrityError), self.cr.savepoint():
+            self.env["service.cycle"].create({"name": "No unit", "value": 1})
+
+    def test_get_cycle_without_unit(self):
+        """SERVICECYCLE-001: an incomplete old cycle gives a message, not a TypeError."""
+        cycle = self.env["service.cycle"].new({"name": "Old cycle", "value": 1})
+        with self.assertRaisesRegex(UserError, "Old cycle"):
+            cycle.get_cycle()
