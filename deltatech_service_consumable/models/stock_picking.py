@@ -25,7 +25,8 @@ class StockPicking(models.Model):
         not_done = self.filtered(lambda p: p.state != "done")
         res = super().button_validate()
         for picking in not_done.filtered(lambda p: p.state == "done"):
-            if picking.agreement_id:
+            # same transfers as in compute_costs(): service deliveries and their returns
+            if picking.agreement_id and picking in picking.agreement_id._get_cost_pickings():
                 value = picking.move_ids._get_service_signed_value()
                 cons_value = picking.agreement_id.total_costs + value
                 picking.agreement_id.sudo().write({"total_costs": cons_value})

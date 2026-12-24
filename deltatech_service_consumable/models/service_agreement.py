@@ -35,30 +35,31 @@ class ServiceAgreement(models.Model):
             "type": "ir.actions.act_window",
         }
 
+    def _get_cost_pickings(self):
+        """Transfers that make up the cost of the agreement: the done deliveries of the
+        service operation type and their returns, whatever the delivery address.
+
+        The validation of a transfer and compute_costs() must use the same transfers,
+        otherwise a recompute changes the cost.
+        """
+        self.ensure_one()
+        get_param = self.env["ir.config_parameter"].sudo().get_param
+        picking_type_id = safe_eval(get_param("service.picking_type_for_service", "False"))
+        return (
+            self.env["stock.picking"]
+            .sudo()
+            ._search_service_pickings(picking_type_id, [("agreement_id", "=", self.id), ("state", "=", "done")])
+        )
+
     def compute_costs(self):
         """
         Used to recompute costs from pickings, if necessary.
-        The costs are added at each picking validation, if the picking has the
-        picking_type_for_service type (see button_validate function)
+        The costs are added at each validation of a picking from _get_cost_pickings()
+        (see button_validate function)
         :return: nothing
         """
-        get_param = self.env["ir.config_parameter"].sudo().get_param
-        picking_type_id = safe_eval(get_param("service.picking_type_for_service", "False"))
         for agreement in self:
-            partners = self.env["res.partner"]
-            partners |= agreement.partner_id
-            if agreement.partner_id.child_ids:
-                for child in agreement.partner_id.child_ids:
-                    partners |= child
-            pickings = self.env["stock.picking"]._search_service_pickings(
-                picking_type_id,
-                [
-                    ("agreement_id", "=", agreement.id),
-                    ("state", "=", "done"),
-                    ("partner_id", "in", partners.ids),
-                ],
-            )
-            value = pickings.move_ids._get_service_signed_value()
+            value = agreement._get_cost_pickings().move_ids._get_service_signed_value()
             agreement.write({"total_costs": value})
 
     def compute_percent(self):

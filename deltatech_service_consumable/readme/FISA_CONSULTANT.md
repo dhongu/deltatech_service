@@ -38,7 +38,8 @@ Date minime pentru demo:
 ## 5. Configurare inițială
 
 1. Deschideți **Inventar → Configurare → Setări** și setați tipul de operațiune pentru service (secțiunea Expediere). Fără el, modulul afișează mesajul „Definiți tipul de operație pentru service.”.
-2. Deschideți tipul de echipament și adăugați consumabilele în lista **Consumable**: produsul, culorile indicatorului, durata de viață, unitatea ei și cantitatea maximă.
+2. Deschideți tipul de echipament și adăugați consumabilele în lista **Consumable**: produsul, culorile indicatorului, durata de viață, unitatea ei și cantitatea maximă. Consumabilul adăugat apare și la echipamentele existente de acest tip; cel șters dispare de la ele. Celelalte consumabile ale echipamentelor nu se modifică.
+   - Consumabilele adăugate pe tip înainte de versiunea 19.0.1.1.15 pot lipsi de la echipamentele mai vechi. Odoo nu le completează singur, pentru că lipsa poate fi intenționată. Ca să le completați, ștergeți linia din tipul de echipament, salvați, apoi adăugați-o din nou cu aceleași valori. Linia nouă ajunge la toate echipamentele tipului.
 3. Pe tipul contractului (**Service → Configurare → Services Agreement Type**; calea de verificat în interfață) bifați **Permite livrări nefacturabile**. Echipamentul trebuie să aibă contract; fără bifă, butonul **Aviz service** nu apare pe echipament.
 
 ## 6. Flux de utilizare
@@ -59,7 +60,7 @@ Pe echipament apăsați **Aviz service** (Delivery for service). Odoo deschide u
 
 ### Pasul 4 — Costul contractului
 
-La validarea unei livrări pentru service, Odoo adaugă valoarea ei la costul contractului și reîmprospătează totalurile echipamentului. Dacă pasul a fost doar o etapă intermediară (de exemplu un asistent pentru restanță) sau transferul era deja terminat, costul nu se adaugă a doua oară. La postarea unei facturi către client, Odoo recalculează procentul. Modulul nu are buton pentru recalcularea costului din livrări; recalcularea se face doar tehnic, de un dezvoltator sau consultant.
+La validarea unei livrări pentru service sau a returului ei, Odoo adaugă valoarea la costul contractului, cu semn, și reîmprospătează totalurile echipamentului. Contează doar transferurile cu tipul de operațiune pentru service și retururile lor, indiferent de adresa de livrare. Un transfer cu alt tip de operațiune, legat de contract, nu intră în cost. Dacă pasul a fost doar o etapă intermediară (de exemplu un asistent pentru restanță) sau transferul era deja terminat, costul nu se adaugă a doua oară. La postarea unei facturi către client, Odoo recalculează procentul. Modulul nu are buton pentru recalcularea costului din livrări; recalcularea se face doar tehnic, de un dezvoltator sau consultant. Recalcularea folosește aceleași transferuri ca validarea, deci dă același cost, inclusiv după retururi.
 
 ### Pasul 5 — Raportul de eficiență
 
@@ -88,6 +89,9 @@ Modulul nu generează note contabile proprii. Dacă categoria produsului folose�
 - [ ] Două echipamente de același tip, cu livrări diferite, arată cantități diferite pentru același consumabil, chiar dacă le deschideți la rând.
 - [ ] După validarea unei livrări, costul contractului scade sub zero cu valoarea ei (semn negativ), iar procentul se afișează pozitiv.
 - [ ] Un retur reduce valoarea absolută a costului.
+- [ ] După o livrare de 3 bucăți și un retur de 1 bucată, costul contractului corespunde la 2 bucăți.
+- [ ] Un transfer cu alt tip de operațiune, legat de contract, nu schimbă costul contractului.
+- [ ] Un consumabil adăugat pe tipul de echipament apare la echipamentele existente de acest tip.
 - [ ] O livrare în altă unitate de măsură (de exemplu duzină) dă aceeași cantitate rămasă ca livrarea echivalentă în unitatea produsului.
 - [ ] Un retur făcut cu butonul **Retur** (Return) din livrare scade cantitatea rămasă și costul, chiar dacă primește alt tip de operațiune (de exemplu recepție).
 - [ ] O recepție creată manual pe alt tip de operațiune, fără legătură cu o livrare pentru service, nu intră în calcul.

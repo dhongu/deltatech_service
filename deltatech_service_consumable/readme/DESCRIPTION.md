@@ -4,7 +4,7 @@ how much is left and what the deliveries cost.
 **Consumables per equipment**
 
 - Define the consumables of each equipment type (storable products), with the maximum
-  quantity allowed.
+  quantity allowed. A consumable added to a type also appears on its existing equipment.
 - The equipment form shows its consumables as gauges: the quantity left is the delivered
   quantity multiplied by the product shelf life (for example the pages of a toner),
   minus the usage read from the equipment meter in the same unit.
