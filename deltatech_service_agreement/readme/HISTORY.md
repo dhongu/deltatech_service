@@ -1,3 +1,19 @@
+## 19.0.2.0.25 (2026-12-24)
+
+- **Fixed** (#241): the invoice generated from an agreement had the fiscal position of the customer, but its lines
+  kept the tax and the income account of the product. Both now go through the fiscal position of the invoice, in
+  the company that invoices. If the tax of the product is included in the price and the fiscal position replaces
+  it, the price keeps its untaxed amount. A correction keeps the tax and, from now on, the income account of the
+  original invoice line. If the agreed price is the same, it also keeps the invoiced price, so a changed VAT rate or
+  currency rate does not change the corrected amount. On a foreign currency invoice, check the rate of the
+  correction: it must be the rate of the original invoice.
+- **Fixed** (#240): the unit price was rounded to the invoice currency before it was multiplied by the quantity
+  (1,000 x 1.001 was invoiced as 1,000.00). The unit price now keeps its decimals, also after a currency
+  conversion, and only the line amount is rounded. **Group by service** adds up only the consumptions with exactly
+  the same unit price.
+- **Changed**: the amounts of the next invoices can differ from the previous ones. Existing invoices are not
+  changed.
+
 ## 19.0.2.0.24 (2026-12-23)
 
 - **Fixed**: the note on the service invoice showed the agreement date in ISO format. It now uses the date

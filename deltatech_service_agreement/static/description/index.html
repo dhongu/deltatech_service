@@ -267,6 +267,42 @@ smart button opens its consumptions.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Journal Items tab of the posted invoice: 411100 Customers debit 3,267 lei, 704000 credit 1,500 and 1,200 lei and 442700 VAT collected credit 567 lei</span>
   </div>
 </div>
+<p>The tax and the income account of each line go through the <strong>Fiscal Position</strong> of the customer (<strong>Sales &amp; Purchase</strong>
+tab of the contact). A tax or an account without a replacement stays as set on the product. A correction keeps the tax
+and the account of the original invoice line, and also its price if the agreed price is the same.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Customer form of Agrar Technik GmbH, Germany, on the Sales &amp; Purchase tab; the Fiscal Position field, set to Intra-Community Scheme (VAT), is highlighted" src="en/16_pozitie_fiscala_client.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">15</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Customer form of Agrar Technik GmbH, Germany, on the Sales &amp; Purchase tab; the Fiscal Position field, set to Intra-Community Scheme (VAT), is highlighted</span>
+  </div>
+</div>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Draft invoice for Agrar Technik GmbH with one service line of 1,000 lei on account 704000; the replaced tax 0% EU S is highlighted and the VAT is 0 lei" src="en/17_factura_pozitie_fiscala.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">16</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Draft invoice for Agrar Technik GmbH with one service line of 1,000 lei on account 704000; the replaced tax 0% EU S is highlighted and the VAT is 0 lei</span>
+  </div>
+</div>
+<p>The customer and the fiscal position above are only an example: your accountant decides which VAT treatment applies.</p>
+<p>The unit price keeps its decimals, also after a currency conversion; only the line amount is rounded. <strong>Group by
+service</strong> adds up only consumptions with exactly the same unit price.</p>
+<div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
+  <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
+    <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Draft invoice for Transport Rapid SRL with two lines of 1,000 units: price 1.001 with amount 1,001.00 lei, and price 4.981477, converted from EUR, with amount 4,981.48 lei; the quantity, price and amount columns are highlighted" src="en/18_factura_pret_zecimale.png"/>
+  </div>
+  <div class="d-flex align-items-center px-3 py-2 border-top">
+    <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">17</span>
+    <span style="font-size:14px;line-height:1.4;color:#3d4752;">Draft invoice for Transport Rapid SRL with two lines of 1,000 units: price 1.001 with amount 1,001.00 lei, and price 4.981477, converted from EUR, with amount 4,981.48 lei; the quantity, price and amount columns are highlighted</span>
+  </div>
+</div>
 <p>On posting, the agreement stores the <strong>Last Invoice</strong> and recomputes the <strong>Next Invoice Date</strong> and its totals.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
@@ -274,7 +310,7 @@ smart button opens its consumptions.</p>
   </div>
   <div class="d-flex align-items-center px-3 py-2 border-top">
     <span class="flex-shrink-0 text-center fw-bold rounded-circle d-inline-block me-2"
-          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">15</span>
+          style="background-color:#006F42;color:#ffffff;width:26px;height:26px;line-height:26px;font-size:13px;">18</span>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Agreement AG/00001 after billing: Last Invoice INV/2026/00001, Next Invoice Date next month and the Invoiced button showing 2,700 lei; these fields and the button are highlighted</span>
   </div>
 </div>
@@ -293,6 +329,22 @@ automation</em> setting is not shown on the agreement form; by default agreement
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.25 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-24)</span></h2>
+<ul>
+<li><strong>Fixed</strong> (#241): the invoice generated from an agreement had the fiscal position of the customer, but its lines
+  kept the tax and the income account of the product. Both now go through the fiscal position of the invoice, in
+  the company that invoices. If the tax of the product is included in the price and the fiscal position replaces
+  it, the price keeps its untaxed amount. A correction keeps the tax and, from now on, the income account of the
+  original invoice line. If the agreed price is the same, it also keeps the invoiced price, so a changed VAT rate or
+  currency rate does not change the corrected amount. On a foreign currency invoice, check the rate of the
+  correction: it must be the rate of the original invoice.</li>
+<li><strong>Fixed</strong> (#240): the unit price was rounded to the invoice currency before it was multiplied by the quantity
+  (1,000 x 1.001 was invoiced as 1,000.00). The unit price now keeps its decimals, also after a currency
+  conversion, and only the line amount is rounded. <strong>Group by service</strong> adds up only the consumptions with exactly
+  the same unit price.</li>
+<li><strong>Changed</strong>: the amounts of the next invoices can differ from the previous ones. Existing invoices are not
+  changed.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.24 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-23)</span></h2>
 <ul>
 <li><strong>Fixed</strong>: the note on the service invoice showed the agreement date in ISO format. It now uses the date
@@ -383,10 +435,6 @@ automation</em> setting is not shown on the agreement form; by default agreement
   line (VAT rate of the original operation); if that line cannot be identified, a warning is posted in the
   document chatter. A correction without a posted original invoice is refused in manual billing and its
   agreement is skipped (with a log entry) by automatic billing.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.15 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-09)</span></h2>
-<ul>
-<li>Apps Store banner (banner.json).</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>

@@ -8,10 +8,7 @@ from odoo.tests import new_test_user, tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 
-@tagged("post_install", "-at_install")
-class TestAgreementMultiCompany(AccountTestInvoicingCommon):
-    """AGREEMENT-001 (billing currency/company) and AGREEMENT-006 (agreement line company rules)."""
-
+class AgreementMultiCompanyCommon(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -125,6 +122,11 @@ class TestAgreementMultiCompany(AccountTestInvoicingCommon):
         self.assertEqual(wizard.consumption_ids, consumption)
         action = wizard.do_billing()
         return self.env["account.move"].search(action["domain"])
+
+
+@tagged("post_install", "-at_install")
+class TestAgreementMultiCompany(AgreementMultiCompanyCommon):
+    """AGREEMENT-001 (billing currency/company) and AGREEMENT-006 (agreement line company rules)."""
 
     # ------------------------------------------------------------------
     # AGREEMENT-001

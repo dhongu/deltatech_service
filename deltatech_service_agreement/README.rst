@@ -195,6 +195,32 @@ service lines at 21% VAT and the Consumption button highlighted|
 lei, 704000 credit 1,500 and 1,200 lei and 442700 VAT collected credit
 567 lei|
 
+The tax and the income account of each line go through the **Fiscal
+Position** of the customer (**Sales & Purchase** tab of the contact). A
+tax or an account without a replacement stays as set on the product. A
+correction keeps the tax and the account of the original invoice line,
+and also its price if the agreed price is the same.
+
+|Customer form of Agrar Technik GmbH, Germany, on the Sales & Purchase
+tab; the Fiscal Position field, set to Intra-Community Scheme (VAT), is
+highlighted|
+
+|Draft invoice for Agrar Technik GmbH with one service line of 1,000 lei
+on account 704000; the replaced tax 0% EU S is highlighted and the VAT
+is 0 lei|
+
+The customer and the fiscal position above are only an example: your
+accountant decides which VAT treatment applies.
+
+The unit price keeps its decimals, also after a currency conversion;
+only the line amount is rounded. **Group by service** adds up only
+consumptions with exactly the same unit price.
+
+|Draft invoice for Transport Rapid SRL with two lines of 1,000 units:
+price 1.001 with amount 1,001.00 lei, and price 4.981477, converted from
+EUR, with amount 4,981.48 lei; the quantity, price and amount columns
+are highlighted|
+
 On posting, the agreement stores the **Last Invoice** and recomputes the
 **Next Invoice Date** and its totals.
 
@@ -236,10 +262,36 @@ Limitations
 .. |List of service invoices: one posted invoice for Ferma Verde SRL and one draft for Transport Rapid SRL, both dated Nov 30| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_agreement/static/description/en/12_facturi_generate.png
 .. |Posted customer invoice INV/2026/00001 for Ferma Verde SRL with two service lines at 21% VAT and the Consumption button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_agreement/static/description/en/13_factura_servicii.png
 .. |Journal Items tab of the posted invoice: 411100 Customers debit 3,267 lei, 704000 credit 1,500 and 1,200 lei and 442700 VAT collected credit 567 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_agreement/static/description/en/15_nota_contabila.png
+.. |Customer form of Agrar Technik GmbH, Germany, on the Sales & Purchase tab; the Fiscal Position field, set to Intra-Community Scheme (VAT), is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_agreement/static/description/en/16_pozitie_fiscala_client.png
+.. |Draft invoice for Agrar Technik GmbH with one service line of 1,000 lei on account 704000; the replaced tax 0% EU S is highlighted and the VAT is 0 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_agreement/static/description/en/17_factura_pozitie_fiscala.png
+.. |Draft invoice for Transport Rapid SRL with two lines of 1,000 units: price 1.001 with amount 1,001.00 lei, and price 4.981477, converted from EUR, with amount 4,981.48 lei; the quantity, price and amount columns are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_agreement/static/description/en/18_factura_pret_zecimale.png
 .. |Agreement AG/00001 after billing: Last Invoice INV/2026/00001, Next Invoice Date next month and the Invoiced button showing 2,700 lei; these fields and the button are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_agreement/static/description/en/14_contract_dupa_facturare.png
 
 Changelog
 =========
+
+19.0.2.0.25 (2026-12-24)
+------------------------
+
+- **Fixed** (#241): the invoice generated from an agreement had the
+  fiscal position of the customer, but its lines kept the tax and the
+  income account of the product. Both now go through the fiscal position
+  of the invoice, in the company that invoices. If the tax of the
+  product is included in the price and the fiscal position replaces it,
+  the price keeps its untaxed amount. A correction keeps the tax and,
+  from now on, the income account of the original invoice line. If the
+  agreed price is the same, it also keeps the invoiced price, so a
+  changed VAT rate or currency rate does not change the corrected
+  amount. On a foreign currency invoice, check the rate of the
+  correction: it must be the rate of the original invoice.
+- **Fixed** (#240): the unit price was rounded to the invoice currency
+  before it was multiplied by the quantity (1,000 x 1.001 was invoiced
+  as 1,000.00). The unit price now keeps its decimals, also after a
+  currency conversion, and only the line amount is rounded. **Group by
+  service** adds up only the consumptions with exactly the same unit
+  price.
+- **Changed**: the amounts of the next invoices can differ from the
+  previous ones. Existing invoices are not changed.
 
 19.0.2.0.24 (2026-12-23)
 ------------------------

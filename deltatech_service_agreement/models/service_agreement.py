@@ -561,7 +561,10 @@ class ServiceAgreementLine(models.Model):
             product_price_currency = self.product_id.currency_id
             product_price = self.product_id.lst_price
             date = fields.Date.context_today(self)
-            price_unit = product_price_currency._convert(product_price, self.currency_id, self.env.company, date)
+            # fara rotunjire la moneda: pretul consumului pastreaza zecimalele "Service Price"
+            price_unit = product_price_currency._convert(
+                product_price, self.currency_id, self.env.company, date, round=False
+            )
         else:
             price_unit = self.price_unit
         quantity = self.quantity
