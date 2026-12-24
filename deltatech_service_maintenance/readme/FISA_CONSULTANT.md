@@ -142,7 +142,8 @@ unul dintre ele e obligatoriu): se completează clientul, locul funcțional, for
 estimate, în **Operații** operațiile estimate.
 
 Apoi **Alocare** ③ trimite notificarea responsabilului (primește un mesaj), iar **Alocă mie** ④ o
-preia pe utilizatorul curent. Ambele o trec în **Alocat**.
+preia pe utilizatorul curent. Ambele o trec în **Alocat**. Cât timp e *Alocat*, **Anulare alocare**
+o readuce în *Nouă*, de unde se poate alege alt responsabil.
 
 ![Notificarea NO/00001 în starea Nouă: echipamentul MF-0231 și responsabilul Mihai Ionescu evidențiate, butoanele Alocare și Alocă mie, componentele cuptor și toner](../static/description/05_sesizare_noua.png)
 
@@ -158,7 +159,10 @@ notificare de tip *Constatare*, **Ofertă** ② pregătește direct oferta pentr
 vizibil în orice stare a notificării, de la *Nouă* la *Efectuat*). Cuptorul are
 iconița roșie ③: nu e în stoc.
 
-![Notificarea în progres: butoanele Ofertă, Anulare alocare, Comandă Service și Efectuat; iconița roșie de stoc a cuptorului evidențiată](../static/description/06_sesizare_in_lucru.png)
+După **Start**, butonul **Anulare alocare** dispare: lucrul a început, iar *Dată start* și comanda
+de service rămân legate de notificare.
+
+![Notificarea în progres: butoanele Ofertă, Comandă Service și Efectuat; iconița roșie de stoc a cuptorului evidențiată](../static/description/06_sesizare_in_lucru.png)
 
 Pe o notificare de categorie *Transfer intern*, butonul **Creează transfer intern** pregătește
 transferul pieselor între depozite.
@@ -322,7 +326,7 @@ e-Factura. Modulul nu modifică aceste fluxuri.
 |---|---|---|
 | „Selectați un responsabil.” | **Alocare** pe o notificare fără *Responsabil* | Completați responsabilul sau folosiți **Alocă mie** |
 | „Notificarea este alocată.” | Schimbarea responsabilului pe o notificare deja alocată | **Anulare alocare** (doar în *Alocat*), apoi schimbați responsabilul |
-| „Notificarea nu este alocată.” | **Anulare alocare** pe o notificare *În progres* (butonul e vizibil, dar acțiunea o refuză) | Din *Acțiune → Resetează starea* notificarea revine în *Nouă* |
+| „Notificarea nu este alocată.” | **Anulare alocare** dintr-o pagină veche: între timp lucrul a fost pornit sau alocarea deja anulată | Reîncărcați pagina; butonul apare doar în *Alocat* |
 | „Notificarea este deja alocată.” | **Alocare** sau **Alocă mie** pe o notificare care nu mai e *Nouă* | — |
 | „Nu puteți șterge o comandă în starea …” | Ștergerea unei comenzi care nu e *Ciornă* sau *Anulată* | Anulați comanda (**Anulează comanda**) |
 | Avizul se deschide fără tip de operație | Nu e setată *Livrare service* | *Inventar → Configurare → Setări → Service* |
@@ -395,7 +399,8 @@ lucrarea.
   procesul-verbal se semnează pe hârtie.
 - **Pe o notificare de categorie *Aviz nefacturabil service* nu există buton de aviz**: avizul se
   pregătește din comanda de service.
-- **Anulare alocare** apare și pe notificările *În progres*, dar acțiunea le refuză.
+- **Acțiune → Resetează starea** readuce în *Nouă* o notificare din orice stare, dar nu șterge *Dată
+  start* sau *Dată efectuare* și nu anulează comanda de service.
 - **Disponibilitatea** pe notificare se calculează în locația locului funcțional (sau a formației de
   lucru), iar pe comandă doar în locația formației de lucru; *Stare disponibilitate* compară
   cantitățile fără conversie de unitate de măsură.
