@@ -67,6 +67,18 @@ The delivery operation type for service is set in the stock settings.
 Changelog
 =========
 
+19.0.1.1.13 (2026-12-24)
+------------------------
+
+- The remaining consumable quantity is computed from the quantity
+  actually delivered or returned, converted to the unit of measure of
+  the product: a delivery of 1 dozen with a shelf life of 1,000 pages
+  per unit now gives 12,000 pages, not 1,000 (CONSUMABLE-006). A partial
+  delivery without backorder counts only what was delivered, and the
+  cancelled moves of a done transfer no longer count.
+- The maximum quantity check (``check_consumable``) converts the demand
+  to the unit of measure of the product.
+
 19.0.1.1.12 (2026-12-22)
 ------------------------
 
