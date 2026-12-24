@@ -130,7 +130,8 @@ termenul de plată, ultima factură și datele de facturare calculate); bifa „
 
 Doar contractele **În curs** intră în pregătirea facturării. Pe formular, **Data următoarei facturi** se calculează
 din ultima factură postată (sau din data contractului, dacă nu există), ciclul și ziua de facturare, și se
-actualizează automat la schimbarea acestora. Butoanele din partea de sus arată **Facturat**, **Facturi neîncasate**
+actualizează automat la schimbarea acestora. Bara de stare din dreapta sus arată **Ciornă** și **În curs**
+(la un contract închis apare și **Terminat**). Butoanele din partea de sus arată **Facturat**, **Facturi neîncasate**
 (ale clientului), **Venituri** (consumurile facturate) și **Documente** (atașamente). **Închide contract** trece
 contractul în *Terminat*; **Setează ciornă** îl readuce în ciornă.
 
@@ -255,7 +256,7 @@ al meniului: se afișează doar jurnalele marcate „Factură servicii”.
 **Meniu:** Serviciu → Contract → Factură servicii → deschideți factura.
 
 Factura este una standard. În plus apare butonul **Consum**, care deschide consumurile asociate. Verificați liniile
-(serviciu, cont de venit, taxe, valoare), nota „Conform contractului …” și totalurile, apoi **Confirmă** (postează) factura.
+(serviciu, cont de venit, taxe, valoare), nota „Conform contractului …” și totalurile (nota afișează data contractului în formatul de dată al limbii utilizatorului), apoi **Confirmă** (postează) factura.
 La postare, contractul reține **Ultima factură** și își recalculează **Data următoarei facturi** și totalurile.
 Anularea sau ștergerea facturii readuce consumurile în starea *Fără factură*.
 
@@ -323,7 +324,7 @@ se modifică numai din modul dezvoltator sau din import; implicit toate contract
 - [ ] Prețul din contract este cel de pe factură (cu conversie valutară, dacă moneda liniei diferă de a facturii).
 - [ ] **Modificarea de preț** a schimbat și prețul de listă al produsului (dacă nu e dorit, corectați prețul produsului).
 - [ ] Gruparea facturii (contract / partener / linie) dă numărul de facturi așteptat.
-- [ ] Facturile conțin nota „Conform contractului …” și termenul de plată corect.
+- [ ] Facturile conțin nota „Conform contractului …”, cu data contractului în formatul limbii, și termenul de plată corect.
 - [ ] După postare, contractul afișează **Ultima factură** și o nouă **Data următoarei facturi**.
 - [ ] Corecția (cantitate negativă) trimite la factura inițială și folosește TVA-ul acesteia.
 - [ ] Facturarea nu amestecă clienți diferiți pe aceeași factură.
