@@ -22,6 +22,19 @@ try:
 except ImportError:
     ScreenshotCase = None
 
+# coloana Cantitate e optionala si ascunsa cat timp nu e instalat modulul Vanzari
+SHOW_QUANTITY_JS = """(async () => {
+    const pause = () => new Promise((resolve) => setTimeout(resolve, 500));
+    const lines = document.querySelector("div[name='invoice_line_ids']");
+    if (lines.querySelector("th[data-name='quantity']")) return;
+    lines.querySelector(".o_optional_columns_dropdown button").click();
+    await pause();
+    document.querySelector(".o-dropdown--menu input[name='quantity']").click();
+    await pause();
+    document.querySelector(".o_form_sheet").click();
+    await pause();
+})()"""
+
 
 @tagged("-at_install", "post_install", "fise_screenshots")
 class TestServiceAgreementScreenshots(AccountTestInvoicingCommon, ScreenshotCase or object):
@@ -316,6 +329,149 @@ class TestServiceAgreementScreenshots(AccountTestInvoicingCommon, ScreenshotCase
             },
         ]
 
+    # --- pasii 15 si 16: pozitie fiscala, preturi cu trei zecimale si in valuta ---------------------
+
+    def _bill_agreement(self, name, partner, lines, lang):
+        """Contract in derulare -> consumuri -> factura in ciorna. `lines`: (produs, cantitate, pret, moneda)."""
+        # sursa e contractul nefacturat: la copiere ramane „Ultima factura” a sursei
+        agreement = self.agr_3.copy(
+            {
+                "name": name,
+                "partner_id": partner.id,
+                "agreement_line": False,
+                "date_agreement": self.agr_1.date_agreement,
+            }
+        )
+        agreement.write(
+            {
+                "agreement_line": [
+                    Command.create(
+                        {
+                            "product_id": product.id,
+                            "quantity": quantity,
+                            "price_unit": price,
+                            "currency_id": currency.id,
+                            "uom_id": product.uom_id.id,
+                        }
+                    )
+                    for product, quantity, price, currency in lines
+                ]
+            }
+        )
+        agreement.contract_open()
+        self.env["service.billing.preparation"].create(
+            {
+                "service_period_id": self.period.id,
+                "company_id": self.env.company.id,
+                "agreement_ids": [Command.set(agreement.ids)],
+            }
+        ).do_billing_preparation()
+        consumptions = self.env["service.consumption"].search([("agreement_id", "=", agreement.id)])
+        return self._bill(consumptions, lang)
+
+    def _service_product(self, name, price):
+        """Serviciu pe 704, cu taxa de servicii din planul RO (cea pe care o inlocuiesc pozitiile fiscale)."""
+        tax = self.env["account.chart.template"].ref("tvac_21_s")
+        return self.env["product.product"].create(
+            {
+                "name": name,
+                "type": "service",
+                "list_price": price,
+                "taxes_id": [Command.set(tax.ids)],
+                "property_account_income_id": self.product_maint.property_account_income_id.id,
+            }
+        )
+
+    def _shots_fiscal_position(self, lang):
+        position = self.env["account.chart.template"].ref("fiscal_position_template_3")
+        partner = (
+            self.env["res.partner"]
+            .with_context(no_vat_validation=True)
+            .create(
+                {
+                    "name": "Agrar Technik GmbH",
+                    "is_company": True,
+                    "country_id": self.env.ref("base.de").id,
+                    "vat": "DE123456788",
+                    "property_account_position_id": position.id,
+                }
+            )
+        )
+        product = self._service_product("Suport aplicație la distanță", 1000.0)
+        invoice = self._bill_agreement("AG/00004", partner, [(product, 1, 1000.0, self.env.ref("base.RON"))], lang)
+        # captura nu trebuie sa arate altceva decat descrie fisa
+        self.assertEqual(invoice.fiscal_position_id, position)
+        product_taxes = product.taxes_id.filtered_domain([("company_id", "=", self.env.company.id)])
+        self.assertEqual(invoice.invoice_line_ids.tax_ids, position.map_tax(product_taxes))
+        self.assertNotEqual(invoice.invoice_line_ids.tax_ids, product_taxes)
+        self.assertEqual(invoice.amount_tax, 0.0)
+        return [
+            {
+                "url": (
+                    f"id={partner.id}&action={self.env.ref('account.res_partner_action_customer').id}"
+                    "&model=res.partner&view_type=form"
+                ),
+                "name": "16_pozitie_fiscala_client.png",
+                "wait": ".o_form_view",
+                "click_tab": {"ro_RO": "Vânzări", "en_US": "Sales"},
+                # tabul se randeaza dupa click: asteptam (eval_wait) inainte de evidentiere
+                "eval": "document.activeElement && document.activeElement.blur()",
+                "hide_fields": ["property_product_pricelist"],
+                "highlight": ["div[name='property_account_position_id']"],
+            },
+            {
+                "url": self._invoice_url(invoice),
+                "name": "17_factura_pozitie_fiscala.png",
+                "wait": ".o_form_view",
+                "eval": SHOW_QUANTITY_JS,
+                "highlight": ["div[name='invoice_line_ids'] td[name='tax_ids']"],
+                "full": True,
+            },
+        ]
+
+    def _shots_decimal_prices(self, lang):
+        ron = self.env.ref("base.RON")
+        eur = self.env.ref("base.EUR")
+        eur.active = True
+        self.env["res.currency.rate"].search(
+            [("currency_id", "=", eur.id), ("company_id", "in", [False, self.env.company.id])]
+        ).unlink()
+        self.env["res.currency.rate"].create(
+            {
+                "currency_id": eur.id,
+                "company_id": self.env.company.id,
+                "name": self.period.date_start,
+                "inverse_company_rate": 4.9765,
+            }
+        )
+        invoice = self._bill_agreement(
+            "AG/00005",
+            self.partner_2,
+            [
+                (self._service_product("Procesare documente", 1.001), 1000, 1.001, ron),
+                (self._service_product("Arhivare documente", 1.001), 1000, 1.001, eur),
+            ],
+            lang,
+        )
+        self.assertEqual(sorted(invoice.invoice_line_ids.mapped("price_subtotal")), [1001.0, 4981.48])
+        return [
+            {
+                "url": self._invoice_url(invoice),
+                "name": "18_factura_pret_zecimale.png",
+                "wait": ".o_form_view",
+                "eval": SHOW_QUANTITY_JS,
+                "highlight": [
+                    "div[name='invoice_line_ids'] td[name='quantity']",
+                    "div[name='invoice_line_ids'] td[name='price_unit']",
+                    "div[name='invoice_line_ids'] td[name='price_subtotal']",
+                ],
+                "full": True,
+            },
+        ]
+
+    def _invoice_url(self, invoice):
+        return f"id={invoice.id}&action={self._action('action_service_invoice')}&model=account.move&view_type=form"
+
     def _capture_flow(self, lang):
         kwargs = {"lang": lang} if lang != "ro_RO" else {}
         self.capture_screenshots(self._shots_before(), **kwargs)
@@ -327,6 +483,8 @@ class TestServiceAgreementScreenshots(AccountTestInvoicingCommon, ScreenshotCase
         self.capture_screenshots(self._shots_invoices(invoice), **kwargs)
         # nota contabilă a facturii postate (liniile Dr/Cr)
         self.capture_screenshots([self.account_move_shot(invoice, "15_nota_contabila.png")], **kwargs)
+        self.capture_screenshots(self._shots_fiscal_position(lang), **kwargs)
+        self.capture_screenshots(self._shots_decimal_prices(lang), **kwargs)
 
     def test_capture_fise(self):
         self._capture_flow("ro_RO")

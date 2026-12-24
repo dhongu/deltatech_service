@@ -64,7 +64,7 @@ Modulul nu postează note contabile proprii. Conturile vin din factura de client
 | Cont | Rol |
 |---|---|
 | **4111** Clienți | Debit, totalul facturii |
-| **704** Venituri din servicii prestate (contul de venit al produsului) | Credit, valoarea fără TVA |
+| **704** Venituri din servicii prestate (contul de venit al produsului sau cel de înlocuire din poziția fiscală) | Credit, valoarea fără TVA |
 | **4427** TVA colectată | Credit, TVA-ul liniilor |
 
 Datele minime pentru demonstrație:
@@ -249,7 +249,8 @@ pozitiv facturat pe aceeași linie, dintr-o perioadă anterioară, cu factura po
 cota, contul produsului sau poziția fiscală a clientului. Dacă prețul din consum este cel facturat inițial, linia
 preia și prețul din factura inițială. La o corecție în valută verificați cursul de lângă monedă: trebuie să fie cel al
 facturii inițiale. Dacă schimbați prețul corecției într-o altă monedă, verificați
-cursul: prețul se convertește la data corecției. Contul liniei este cel potrivit pentru stornare; o reducere comercială acordată ulterior o verificați cu contabilul. Dacă nu există o factură inițială, facturarea se oprește cu mesaj. Dacă valoarea netă a documentului
+cursul: prețul se convertește la data corecției. Contabilul stabilește dacă corecția este
+o stornare sau o reducere comercială și dacă trebuie alt cont. Dacă nu există o factură inițială, facturarea se oprește cu mesaj. Dacă valoarea netă a documentului
 e negativă, se emite **notă de credit**.
 
 ### Pasul 12 — Facturile generate
@@ -292,19 +293,27 @@ Dacă totalurile nu par la zi (de exemplu după o modificare directă în baza d
 
 ### Pasul 15 — Factura pentru un client cu poziție fiscală
 
-**Meniu:** Contacte → clientul → tabul Vânzări & Achiziții, apoi Serviciu → Contract → Facturare.
+**Meniu:** Facturare → Clienți → Clienți → clientul → tabul Vânzări & Achiziții, apoi Serviciu → Contract → Facturare.
 
 1. Setați **Poziție fiscală** pe fișa clientului.
-2. Facturați consumurile ca la pasul 11.
-3. Deschideți factura și verificați **Poziție fiscală**, taxa și contul de venit de pe fiecare linie: sunt cele de
-   înlocuire, nu cele de pe produs. O taxă sau un cont fără înlocuire în poziția fiscală rămâne cel de pe produs. O
-   poziție fiscală fără nicio taxă scoate TVA-ul de pe linie.
-4. Dacă taxa produsului este inclusă în preț, verificați valoarea fără taxe: ea rămâne aceeași. Exemplu: 121 lei cu
-   TVA 21% inclus devin 100 lei la un client cu taxă 0%.
-5. Un serviciu fără taxe pe produs se facturează fără taxe. Pentru o operațiune scutită puneți pe produs o taxă 0% de
-   scutire: e-Factura cere o taxă pe fiecare linie.
 
-Modulul aplică poziția fiscală configurată; nu stabilește regimul de TVA al clientului. Regimul îl stabilește contabilul.
+   ![Fișa clientului Agrar Technik GmbH din Germania pe tabul Vânzări & Achiziții; câmpul Poziție fiscală, cu valoarea Schema intracomunitară (TVA), este marcat](../static/description/16_pozitie_fiscala_client.png)
+
+2. Facturați consumurile ca la pasul 11.
+3. Deschideți factura. Verificați **Poziție fiscală** (tabul Alte informații), taxa și contul de venit de pe fiecare
+   linie: sunt cele de înlocuire, nu cele de pe produs. O taxă sau un cont fără înlocuire în poziția fiscală rămâne cel de pe produs. O
+   poziție fiscală fără nicio taxă scoate TVA-ul de pe linie. În captură, taxa de 21% a produsului este înlocuită cu
+   0% EU S, iar contul rămâne 704000, fiindcă poziția fiscală nu are un cont de înlocuire.
+
+   ![Factură în ciornă pentru Agrar Technik GmbH, o linie Suport aplicație la distanță de 1.000 lei pe contul 704000; taxa 0% EU S este marcată, iar TVA-ul este 0 lei](../static/description/17_factura_pozitie_fiscala.png)
+
+4. Dacă taxa produsului este inclusă în preț, verificați valoarea fără taxe: ea rămâne aceeași. Exemplu: 121 lei cu
+   TVA 21% inclus devin 100 lei la un client cu taxă 0%. Acesta este calculul modulului; dacă în contract este
+   convenit totalul de 121 lei, întrebați contabilul înainte de confirmare.
+5. Un serviciu fără taxe pe produs se facturează fără taxe. Întrebați contabilul ce regim și ce taxă se aplică.
+
+Modulul aplică poziția fiscală configurată; nu stabilește regimul de TVA al clientului. Regimul îl stabilește
+contabilul; clientul și poziția fiscală din capturi sunt doar un exemplu.
 
 ### Pasul 16 — Prețuri cu trei zecimale și în altă monedă
 
@@ -315,14 +324,18 @@ Modulul aplică poziția fiscală configurată; nu stabilește regimul de TVA al
 3. Verificați factura: prețul unitar își păstrează zecimalele, iar rotunjirea la moneda facturii se face pe valoarea
    liniei. Exemplu: 1.000 × 1,001 = 1.001,00, nu 1.000,00.
 4. Dacă moneda consumului diferă de moneda facturii, prețul convertit poate avea mai mult de trei zecimale. Exemplu:
-   1,001 EUR la cursul 4,9765 = 4,9814765 lei, iar 1.000 de bucăți = 4.981,48 lei.
+   1,001 EUR la cursul 4,9765 = 4,9814765 lei (pe factură se afișează 4,981477), iar 1.000 de bucăți = 4.981,48 lei.
+
+![Factură în ciornă pentru Transport Rapid SRL cu două linii de câte 1.000 de bucăți: prețul 1,001 cu valoarea 1.001,00 lei și prețul 4,981477, convertit din EUR, cu valoarea 4.981,48 lei; coloanele Cantitate, Preț și Valoare sunt marcate](../static/description/18_factura_pret_zecimale.png)
 
 Facturile emise înainte nu se modifică. Totalul facturii urmează metoda de rotunjire a companiei (Facturare →
 Configurare → Setări): la **Rotunjire per taxă**, totalul poate diferi cu un ban de suma liniilor afișate.
 
 ### Note de monografie și raportare
 
-Modulul nu creează înregistrări contabile proprii; nota rezultă din postarea facturii (fiscalitate: cont de venit și TVA din produs):
+Modulul nu creează înregistrări contabile proprii; nota rezultă din postarea facturii. Contul de venit și taxa vin de pe produs și trec prin
+poziția fiscală a facturii (pasul 15); la o corecție vin de pe linia facturii inițiale (pasul 11). Exemplu pentru un client
+fără înlocuiri în poziția fiscală:
 
 | Cont debitor | Cont creditor | Sumă | Explicație |
 |---|---|---|---|
@@ -401,7 +414,7 @@ se modifică numai din modul dezvoltator sau din import; implicit toate contract
 ## 10. Capturi de ecran
 
 Capturile sunt **generate automat** din `tests/test_screenshots.py` (mixinul `ScreenshotCase` din
-`deltatech_doc_screenshots`, import defensiv), în română, pe planul RO, compania „Servicii IT Demo SRL” în RON. Ordinea corespunde pașilor din secțiunea 6.
+`deltatech_doc_screenshots`, import defensiv), în română, pe planul RO, compania „Servicii IT Demo SRL” în RON. Capturile 01–14 corespund pașilor 1–14 din secțiunea 6; la celelalte, pasul este scris în tabel.
 
 | Fișier | Conținut |
 |---|---|
@@ -419,7 +432,10 @@ Capturile sunt **generate automat** din `tests/test_screenshots.py` (mixinul `Sc
 | `12_facturi_generate.png` | Lista facturilor generate |
 | `13_factura_servicii.png` | Factura de servicii |
 | `14_contract_dupa_facturare.png` | Contractul după facturare |
-| `15_nota_contabila.png` | Nota contabilă a facturii |
+| `15_nota_contabila.png` | Nota contabilă a facturii (Note de monografie) |
+| `16_pozitie_fiscala_client.png` | Poziția fiscală pe fișa clientului (pasul 15) |
+| `17_factura_pozitie_fiscala.png` | Factura cu taxa înlocuită prin poziția fiscală (pasul 15) |
+| `18_factura_pret_zecimale.png` | Factura cu preț de trei zecimale și preț convertit din EUR (pasul 16) |
 
 Regenerare (adăugați `deltatech_doc_screenshots` și `l10n_ro` la instalare):
 
