@@ -20,8 +20,8 @@ linked to the partner, with **Related partner** and **Parent name** filled in.
 ### 2. Add a row from the Action menu
 
 On the partner form, click **⚙ Actions → Add history**, fill in **Name** (required) and **Description**, then
-click **Add**. A row added this way has no **Related partner** and no **Parent name**; to get them, use
-**New** from the **History** button instead. This action exists only on partners.
+click **Add**. The row gets the **Related partner** and the **Parent name** of the partner. This action exists
+only on partners.
 
 ![Add history dialog over the partner form: the Name and Description fields and the Add button are highlighted; Resource Model res.partner and Resource ID Ferma Verde SRL on the right](../static/description/en/02_adaugare_istoric.png)
 

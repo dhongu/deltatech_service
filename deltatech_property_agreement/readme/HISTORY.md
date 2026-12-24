@@ -1,3 +1,8 @@
+## 20.0.1.0.3 (2026-12-24)
+
+- The *Agreement* list on a building offers only agreements in progress and, when a tenant is set,
+  only those of the tenant.
+
 ## 20.0.1.0.2 (2026-12-05)
 
 - Migration to 20.0: the empty access file dropped (the building access comes from

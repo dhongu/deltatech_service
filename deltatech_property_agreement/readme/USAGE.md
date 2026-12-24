@@ -16,10 +16,10 @@ Open the building in **Property → Information → Buildings**. In the **Identi
 
 ### 2. Pick the agreement
 
-The **Agreement** field lists the company's service agreements with their number, partner and date. The
-list is not filtered by tenant: check the partner shown next to the number before you pick it.
+The **Agreement** field lists the agreements *In Progress* with their number, partner and date. When a
+**Tenant** is set, it lists only the agreements of that tenant.
 
-![Agreement drop-down on the building: CTR-2026-014 for Clinica Medica Plus SRL and CTR-2026-021 for Birou Notarial Ionescu](../static/description/en/03_alegere_contract.png)
+![Agreement drop-down on the building: only CTR-2026-014, the agreement of the tenant Clinica Medica Plus SRL](../static/description/en/03_alegere_contract.png)
 
 ### 3. Open the meters
 

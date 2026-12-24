@@ -238,6 +238,12 @@ Usage
 Changelog
 =========
 
+20.0.1.3.1 (2026-12-24)
+-----------------------
+
+- A service order created from a notification gets the address of the
+  notification.
+
 20.0.1.3.0 (2026-12-02)
 -----------------------
 
