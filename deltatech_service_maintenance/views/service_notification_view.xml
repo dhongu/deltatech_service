@@ -79,7 +79,7 @@
                         name="action_cancel_assign"
                         type="object"
                         string="Assign Cancel"
-                        invisible="state not in ('assigned','progress')"
+                        invisible="state!='assigned'"
                     />
                     <button
                         name="action_order"
