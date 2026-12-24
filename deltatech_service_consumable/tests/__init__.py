@@ -9,3 +9,4 @@ from . import test_efficiency_report_company
 from . import test_quantity_context
 from . import test_quantity_uom
 from . import test_returns
+from . import test_type_consumables

@@ -53,11 +53,11 @@ class TestConsumableReturns(TransactionCase):
         self.assertEqual(picking.state, "done")
         return picking
 
-    def _delivery(self, quantity):
+    def _delivery(self, quantity, partner=None, picking_type=None):
         picking = self.env["stock.picking"].create(
             {
-                "picking_type_id": self.service_type.id,
-                "partner_id": self.partner.id,
+                "picking_type_id": (picking_type or self.service_type).id,
+                "partner_id": (partner or self.partner).id,
                 "location_id": self.stock_location.id,
                 "location_dest_id": self.customer_location.id,
                 "agreement_id": self.agreement.id,
@@ -143,3 +143,38 @@ class TestConsumableReturns(TransactionCase):
         )
         self._validate(receipt, 1.0)
         self.assertEqual(self._quantity(), 300.0)
+
+    def test_full_return_then_repeated_recompute(self):
+        self._return(self._delivery(3.0), 3.0)
+        self.assertEqual(self.agreement.total_costs, 0.0)
+        for _i in range(2):
+            self.agreement.compute_costs()
+            self.assertEqual(self.agreement.total_costs, 0.0)
+
+    def test_partial_return_then_repeated_recompute(self):
+        self._return(self._delivery(3.0), 1.0)
+        self.assertEqual(self.agreement.total_costs, -20.0)
+        for _i in range(2):
+            self.agreement.compute_costs()
+            self.assertEqual(self.agreement.total_costs, -20.0)
+
+    def test_recompute_keeps_delivery_to_other_address(self):
+        """The delivery goes to the address of the equipment, which may be any partner."""
+        address = self.env["res.partner"].create({"name": "Test Equipment Site"})
+        delivery = self._delivery(3.0, partner=address)
+        self.assertEqual(self.agreement.total_costs, -30.0)
+        self.agreement.compute_costs()
+        self.assertEqual(self.agreement.total_costs, -30.0)
+        self._return(delivery, 1.0)
+        self.assertEqual(self.agreement.total_costs, -20.0)
+        self.agreement.compute_costs()
+        self.assertEqual(self.agreement.total_costs, -20.0)
+
+    def test_other_operation_type_is_not_a_service_cost(self):
+        """Same scope on validation as on recompute: only service deliveries and their returns."""
+        other_type = self.service_type.copy({"name": "Test Invoiced Delivery", "sequence_code": "TID"})
+        self._delivery(1.0)
+        self._return(self._delivery(3.0, picking_type=other_type), 1.0)
+        self.assertEqual(self.agreement.total_costs, -10.0)
+        self.agreement.compute_costs()
+        self.assertEqual(self.agreement.total_costs, -10.0)

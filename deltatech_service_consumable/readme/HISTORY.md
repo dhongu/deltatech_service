@@ -1,3 +1,16 @@
+## 19.0.1.1.15 (2026-12-24)
+
+- The agreement cost recompute gives the same result as the validation of the deliveries and
+  of their returns. It no longer drops the deliveries sent to an address that is not the
+  customer of the agreement or one of its contacts, and the validation adds only the service
+  deliveries and their returns: a transfer of another operation type linked to the agreement
+  no longer changes the cost (CONSUMABLE-008).
+- A consumable added to an equipment type now also appears on the existing equipment of that
+  type, and a consumable moved to another type follows it. Only that consumable is added or
+  removed: the other consumables of the equipment stay as they are. The consumables added to
+  a type before this version are not added automatically to the existing equipment
+  (CONSUMABLE-009).
+
 ## 19.0.1.1.14 (2026-12-24)
 
 - Returns made with the return wizard are now subtracted. The wizard gives a return the return

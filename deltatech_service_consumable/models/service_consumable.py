@@ -2,7 +2,7 @@
 # See README.rst file on addons root folder for license details
 
 
-from odoo import api, fields, models
+from odoo import Command, api, fields, models
 from odoo.exceptions import RedirectWarning
 from odoo.tools.safe_eval import safe_eval
 
@@ -44,6 +44,42 @@ class ServiceConsumableItem(models.Model):
         digits="Product Unit of Measure",
         help="Maximum Quantity allowed",
     )
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        items = super().create(vals_list)
+        items._add_to_type_equipment()
+        return items
+
+    def write(self, vals):
+        if "type_id" not in vals:
+            return super().write(vals)
+        old_types = {item: item.type_id for item in self}
+        res = super().write(vals)
+        moved = self.filtered(lambda item: item.type_id != old_types[item])
+        for item in moved:
+            item._get_type_equipment(old_types[item]).write({"consumable_item_ids": [Command.unlink(item.id)]})
+        moved._add_to_type_equipment()
+        return res
+
+    def _get_type_equipment(self, equipment_type):
+        equipment = self.env["service.equipment"].sudo()
+        if not equipment_type:
+            return equipment
+        # a pending computation would be replaced by the values written on the equipment
+        equipment.flush_model(["type_id", "consumable_item_ids"])
+        return equipment.search([("type_id", "=", equipment_type.id)])
+
+    def _add_to_type_equipment(self):
+        """Add the items to the existing equipment of their type.
+
+        Only these items are added, the list is not computed again from the type: the
+        consumables added or removed directly on an equipment stay as they are.
+        """
+        for equipment_type, items in self.grouped("type_id").items():
+            self._get_type_equipment(equipment_type).write(
+                {"consumable_item_ids": [Command.link(item.id) for item in items]}
+            )
 
     @api.depends_context("equipment_id")
     def _compute_equipment_id_view(self):

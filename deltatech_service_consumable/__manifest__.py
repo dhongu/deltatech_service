@@ -5,7 +5,7 @@
 {
     "name": "Services Consumable",
     "summary": "Consumables per equipment, delivery costs per agreement and the service efficiency report",
-    "version": "19.0.1.1.14",
+    "version": "19.0.1.1.15",
     "consultant_sheet": "simple",
     "author": "Terrabit, Dorin Hongu",
     "website": "https://www.terrabit.ro",
