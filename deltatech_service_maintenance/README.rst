@@ -238,6 +238,13 @@ Usage
 Changelog
 =========
 
+19.0.1.3.3 (2026-12-24)
+-----------------------
+
+- *Assign Cancel* is offered only on an assigned notification. On a
+  notification in progress it raised "Notification is not assigned.";
+  once the work is started, the assignment is no longer cancelled.
+
 19.0.1.3.2 (2026-12-23)
 -----------------------
 
