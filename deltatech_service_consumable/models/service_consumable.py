@@ -69,12 +69,8 @@ class ServiceConsumableItem(models.Model):
             pickings = (
                 self.env["stock.picking"]
                 .sudo()
-                .search(
-                    [
-                        ("equipment_id", "=", equipment_id),
-                        ("picking_type_id", "=", picking_type_id),
-                        ("state", "=", "done"),
-                    ]
+                ._search_service_pickings(
+                    picking_type_id, [("equipment_id", "=", equipment_id), ("state", "=", "done")]
                 )
             )
 
