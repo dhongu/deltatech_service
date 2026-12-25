@@ -272,6 +272,7 @@ Factura este una standard. În plus apare butonul **Consum**, care deschide cons
 La postare, contractul reține **Ultima factură** și își recalculează **Data următoarei facturi** și totalurile.
 Anularea sau ștergerea facturii readuce consumurile în starea *Fără factură*: la **Anulează** (butonul standard al
 facturii) consumurile se dezleagă de factură, pot fi facturate din nou, iar totalul facturat al contractului se recalculează.
+**Ultima factură** și **Data următoarei facturi** revin la ultima factură rămasă postată (sau la data contractului, dacă nu mai este niciuna).
 Dacă readuceți în ciornă o factură anulată (**Resetare la Ciornă**), ea își reia consumurile. Dacă acestea au între timp altă factură,
 redeschiderea se oprește cu mesaj, ca serviciul să nu fie facturat de două ori. La fel se întâmplă dacă ați șters consumurile
 eliberate: perioada lor se pregătește și se facturează din nou, iar factura veche rămâne anulată.
@@ -401,7 +402,7 @@ se modifică numai din modul dezvoltator sau din import; implicit toate contract
 - [ ] După postare, contractul afișează **Ultima factură** și o nouă **Data următoarei facturi**.
 - [ ] Corecția (cantitate negativă) trimite la factura inițială și folosește TVA-ul acesteia.
 - [ ] Facturarea nu amestecă clienți diferiți pe aceeași factură.
-- [ ] După anularea unei facturi postate, consumurile ei sunt din nou *Fără factură*, iar **Facturat** de pe contract scade cu valoarea ei.
+- [ ] După anularea unei facturi postate, consumurile ei sunt din nou *Fără factură*, iar **Facturat** de pe contract scade cu valoarea ei; **Ultima factură** este cea postată anterior.
 - [ ] O factură anulată și readusă în ciornă își reia consumurile (*Cu factură*); dacă ele au altă factură sau au fost șterse, apare mesajul de oprire.
 - [ ] Facturile automate în ciornă sunt postate înainte de scadența următoare.
 - [ ] Pentru un contract cu facturi în valută, **Facturat** este exprimat în moneda companiei și se potrivește cu valoarea fără TVA din notele contabile (suma liniilor de venit 704 din tabul Elemente jurnal, minus notele de credit).

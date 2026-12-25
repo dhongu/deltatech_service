@@ -1,6 +1,6 @@
 ## 20.0.2.0.21 (2026-12-25)
 
-Port of 19.0.2.0.17, 19.0.2.0.22 and 19.0.2.0.25:
+Port of 19.0.2.0.17, 19.0.2.0.22, 19.0.2.0.23 and 19.0.2.0.25:
 
 - **Fixed** (#241): the lines of the service invoice took the tax and the income account of the product without
   the fiscal position of the customer. Both now go through the fiscal position of the invoice, in the billing
@@ -10,6 +10,8 @@ Port of 19.0.2.0.17, 19.0.2.0.22 and 19.0.2.0.25:
   decimals, the rounding is done on the line total, and "Group by service" merges only equal prices.
 - **Fixed** (AGREEMENT-014): canceling an invoice with the native button releases its consumptions. The method
   was on `action_cancel`, which does not exist on invoices.
+  The canceled invoice is no longer the "Last invoice" of the agreement: the last invoice and the next invoice
+  date come from the last invoice still posted, or from the agreement date if there is none.
 - A canceled invoice that is reset to draft takes its consumptions back; if they are already on another invoice,
   the reset is refused, so the service is not invoiced twice. The reset is also refused if the released
   consumptions were deleted, because their period can be prepared and invoiced again.
