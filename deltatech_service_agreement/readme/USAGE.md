@@ -114,6 +114,9 @@ Progress* with billing automation set to *Auto* that are due and have no consump
 It needs exactly one service period for the current month and a sales journal for each company. The *Billing
 automation* setting is not shown on the agreement form; by default agreements are *Manual*.
 
+Post the draft invoices in time: while an agreement has an unposted invoice for the current due date, the action does
+not create another one.
+
 ## Limitations
 
 - Users without a service role can only read agreements and consumptions; service users cannot create

@@ -166,4 +166,7 @@ class ServiceConsumption(models.Model):
                 cycles_free = item.agreement_line_id.cycles_free + 1
                 item.agreement_line_id.write({"cycles_free": cycles_free})
 
+        # sudo: consumul il sterge si un utilizator fara drepturi de contabilitate; perioada se poate
+        # factura din nou, deci factura anulata nu se mai redeschide
+        self.sudo().canceled_invoice_ids.write({"service_consumption_deleted": True})
         return super().unlink()

@@ -319,6 +319,8 @@ service</strong> adds up only consumptions with exactly the same unit price.</p>
 Progress</em> with billing automation set to <em>Auto</em> that are due and have no consumption yet in the current month.
 It needs exactly one service period for the current month and a sales journal for each company. The <em>Billing
 automation</em> setting is not shown on the agreement form; by default agreements are <em>Manual</em>.</p>
+<p>Post the draft invoices in time: while an agreement has an unposted invoice for the current due date, the action does
+not create another one.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitations</span></h2>
 <ul>
 <li>Users without a service role can only read agreements and consumptions; service users cannot create
@@ -341,12 +343,13 @@ automation</em> setting is not shown on the agreement form; by default agreement
 <li><strong>Fixed</strong> (AGREEMENT-014): canceling an invoice with the native button releases its consumptions. The method
   was on <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">action_cancel</code>, which does not exist on invoices.</li>
 <li>A canceled invoice that is reset to draft takes its consumptions back; if they are already on another invoice,
-  the reset is refused, so the service is not invoiced twice.</li>
+  the reset is refused, so the service is not invoiced twice. The reset is also refused if the released
+  consumptions were deleted, because their period can be prepared and invoiced again.</li>
 <li><strong>Fixed</strong> (AGREEMENT-002): "Group by service" no longer adds quantities with different units of measure,
   accounts or taxes on the same line.</li>
 <li><strong>Fixed</strong> (AGREEMENT-004): automatic billing also takes the overdue agreements, not only those due today; an
   agreement that already has a consumption in the current period, or one for the same due date (invoice still in
-  draft), is skipped. <strong>After the update, the next
+  draft), is skipped. An invoice in draft also stops the next one when its date was moved before the due date. <strong>After the update, the next
   run of the job invoices the open agreements with automatic billing whose next invoice date has passed.</strong></li>
 <li><strong>Fixed</strong> (AGREEMENT-008): without a sale journal, automatic billing skips the agreement before preparing its
   consumptions, so it is billed once the journal is set.</li>

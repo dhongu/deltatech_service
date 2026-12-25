@@ -273,7 +273,8 @@ La postare, contractul reține **Ultima factură** și își recalculează **Dat
 Anularea sau ștergerea facturii readuce consumurile în starea *Fără factură*: la **Anulează** (butonul standard al
 facturii) consumurile se dezleagă de factură, pot fi facturate din nou, iar totalul facturat al contractului se recalculează.
 Dacă readuceți în ciornă o factură anulată (**Resetare la Ciornă**), ea își reia consumurile. Dacă acestea au între timp altă factură,
-redeschiderea se oprește cu mesaj, ca serviciul să nu fie facturat de două ori.
+redeschiderea se oprește cu mesaj, ca serviciul să nu fie facturat de două ori. La fel se întâmplă dacă ați șters consumurile
+eliberate: perioada lor se pregătește și se facturează din nou, iar factura veche rămâne anulată.
 Folosiți **Anulează** numai pentru o factură netransmisă în e-Factura. O factură transmisă se stornează cu notă de credit;
 după stornare consumurile rămân *Cu factură*, legate de factura inițială, iar pentru refacturare pregătiți un consum nou (sau o corecție).
 
@@ -369,7 +370,7 @@ La o notă de credit rezultată din corecții, înregistrarea se inversează (Dr
   al cărui jurnal de vânzări lipsește (nici pe tipul de contract, nici pe companie) este sărit, cu un avertisment în
   jurnalul serverului (îl verifică administratorul), și **nu primește consumuri**; după ce configurați jurnalul, acțiunea îl preia
   la următoarea rulare zilnică. Cât timp scadența are deja un consum (de exemplu factura ei este încă în ciornă), automatizarea nu
-  emite alta, nici în lunile următoare: **Data următoarei facturi** avansează abia la postare. Postați deci facturile în ciornă la timp.
+  emite alta, nici în lunile următoare, chiar dacă ați mutat data consumului înaintea scadenței: **Data următoarei facturi** avansează abia la postare. Postați deci facturile în ciornă la timp.
   La un contract restant, factura are data scadenței din contract, iar consumul are perioada lunii curente. Automatizarea emite cel mult
   o factură pe lună pentru un contract; perioadele restante mai vechi se facturează manual. Verificați data facturilor
   restante înainte de postare: luna în care se declară TVA o stabilește contabilul.
@@ -401,7 +402,7 @@ se modifică numai din modul dezvoltator sau din import; implicit toate contract
 - [ ] Corecția (cantitate negativă) trimite la factura inițială și folosește TVA-ul acesteia.
 - [ ] Facturarea nu amestecă clienți diferiți pe aceeași factură.
 - [ ] După anularea unei facturi postate, consumurile ei sunt din nou *Fără factură*, iar **Facturat** de pe contract scade cu valoarea ei.
-- [ ] O factură anulată și readusă în ciornă își reia consumurile (*Cu factură*); dacă ele au altă factură, apare mesajul de oprire.
+- [ ] O factură anulată și readusă în ciornă își reia consumurile (*Cu factură*); dacă ele au altă factură sau au fost șterse, apare mesajul de oprire.
 - [ ] Facturile automate în ciornă sunt postate înainte de scadența următoare.
 - [ ] Pentru un contract cu facturi în valută, **Facturat** este exprimat în moneda companiei și se potrivește cu valoarea fără TVA din notele contabile (suma liniilor de venit 704 din tabul Elemente jurnal, minus notele de credit).
 
@@ -419,6 +420,9 @@ se modifică numai din modul dezvoltator sau din import; implicit toate contract
 | Nu puteți șterge un consum de servicii care este facturat. | Consumul are factură | Anulați mai întâi factura |
 | Avertisment în jurnalul serverului: „no sale journal for company … agreements … skipped” | Automatizarea nu găsește jurnal de vânzări pentru contract; nu s-au creat consumuri | Setați jurnalul pe tipul de contract sau un jurnal de vânzări pe companie |
 | Consumurile facturii anulate sunt deja pe altă factură (…). Factura anulată nu poate fi readusă în ciornă. | Consumurile eliberate la anulare au fost facturate din nou | Folosiți factura nouă; cea veche rămâne anulată |
+| Consumurile de servicii ale facturii anulate … au fost șterse, deci factura nu poate fi readusă în ciornă. … | După anulare, consumurile eliberate au fost șterse | Pregătiți din nou facturarea perioadei și creați o factură nouă sau folosiți factura deja creată |
+| Unele dintre facturile anulate selectate au aceleași consumuri de servicii. … | Ați selectat împreună facturi anulate succesiv pentru aceleași consumuri | Readuceți în ciornă numai factura pe care o păstrați |
+| Avertisment în jurnalul serverului: „agreements … skipped, invoices … are still in draft” | Contractul are o factură de servicii în ciornă, cu data înaintea scadenței | Postați factura în ciornă; acțiunea facturează din nou contractul la scadența următoare |
 | Nu există consumuri! | Modificarea de preț nu găsește consumuri nefacturate cu produsul ales | Alegeți produsul corect sau consumuri nefacturate |
 
 ## 10. Capturi de ecran

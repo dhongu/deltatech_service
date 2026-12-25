@@ -399,6 +399,23 @@ class ServiceAgreement(models.Model):
             agreements -= consumptions.filtered(
                 lambda c: c.date_invoice and c.date_invoice >= c.agreement_id.next_date_invoice
             ).agreement_id
+            # data consumului poate fi mutata inaintea scadentei: factura in ciorna, care nu a avansat
+            # inca data urmatoarei facturi, opreste si ea facturarea (ultima factura a avansat-o deja)
+            pending = consumptions.filtered(
+                lambda c: (
+                    c.agreement_id in agreements
+                    and c.invoice_id.state == "draft"
+                    and c.invoice_id.move_type == "out_invoice"
+                    and c.invoice_id != c.agreement_id.last_invoice_id
+                )
+            )
+            if pending:
+                _logger.warning(
+                    "Billing automation: agreements %s skipped, invoices %s are still in draft.",
+                    pending.agreement_id.mapped("name"),
+                    pending.invoice_id.ids,
+                )
+                agreements -= pending.agreement_id
 
         # pregatirea si facturarea se fac explicit pe companie si pe jurnal: cron-ul
         # ruleaza ca superuser, iar valorile implicite ale wizard-urilor (perioada,
