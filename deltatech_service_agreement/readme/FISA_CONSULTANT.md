@@ -368,7 +368,9 @@ La o notă de credit rezultată din corecții, înregistrarea se inversează (Dr
   și un jurnal de vânzări (de pe tipul de contract sau, în lipsă, al companiei); contractele cu o corecție fără factură inițială sunt sărite: consumurile lor rămân *Fără factură* și acțiunea nu le mai reia, deci se facturează manual după ce postați factura inițială.
   Cât timp scadența are deja un consum *Fără factură* sau o factură în ciornă, automatizarea nu emite alta, nici în lunile următoare,
   chiar dacă ați mutat data consumului înaintea scadenței: **Data următoarei facturi** avansează abia la postare. Contractul sărit apare
-  într-un avertisment în jurnalul serverului. Postați deci facturile în ciornă la timp. Un contract
+  într-un avertisment în jurnalul serverului. Postați deci facturile în ciornă la timp.
+  Nu opresc facturarea: consumul sub cantitatea gratuită (*Nu se aplică*), nota de credit și factura în ciornă care nu este mai nouă
+  decât ultima factură postată. Un contract
   al cărui jurnal de vânzări lipsește (nici pe tipul de contract, nici pe companie) este sărit, cu un avertisment în
   jurnalul serverului (îl verifică administratorul), și **nu primește consumuri**; după ce configurați jurnalul, acțiunea îl preia
   la următoarea rulare zilnică.
