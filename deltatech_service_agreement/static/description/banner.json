@@ -7,5 +7,6 @@
     "Contracts with currency and recurrence",
     "Periodic invoice generation",
     "Actual consumption before billing"
-  ]
+  ],
+  "screenshot": "abstract"
 }
