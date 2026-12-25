@@ -377,6 +377,50 @@ class ServiceAgreement(models.Model):
             )
         return journal
 
+    def _get_agreements_waiting_invoice(self):
+        """Contractele a caror scadenta are deja un consum nefacturat sau o factura inca in ciorna.
+
+        Data urmatoarei facturi avanseaza abia la postare: pana atunci aceeasi scadenta s-ar
+        factura din nou in fiecare luna. Nu opresc contractul, fiindca data nu mai avanseaza din ele:
+        consumurile fara factura necesara (cantitate gratuita), notele de credit si facturile postate;
+        nici facturile in ciorna mai vechi decat ultima factura postata (uitate, alta scadenta).
+        """
+        if not self:
+            return self
+        consumptions = self.env["service.consumption"].search([("agreement_id", "in", self.ids)])
+        not_invoiced = consumptions.filtered(
+            lambda c: (
+                c.state == "draft"
+                and not c.invoice_id
+                and c.date_invoice
+                and c.date_invoice >= c.agreement_id.next_date_invoice
+            )
+        )
+        # data consumului poate fi mutata inaintea scadentei, deci se compara cu ultima factura;
+        # ultima factura readusa in ciorna a avansat deja data urmatoarei facturi
+        in_draft = consumptions.filtered(
+            lambda c: (
+                c.invoice_id.state == "draft"
+                and c.invoice_id.move_type == "out_invoice"
+                and c.invoice_id != c.agreement_id.last_invoice_id
+                and (
+                    not c.date_invoice
+                    or not c.agreement_id.last_date_invoice
+                    or c.date_invoice > c.agreement_id.last_date_invoice
+                )
+            )
+        )
+        waiting = (not_invoiced | in_draft).agreement_id
+        if waiting:
+            _logger.warning(
+                "Billing automation: agreements %s skipped, their due date already has consumptions without "
+                "invoice %s or draft invoices %s.",
+                waiting.mapped("name"),
+                not_invoiced.ids,
+                in_draft.invoice_id.ids,
+            )
+        return waiting
+
     @api.model
     def make_billing_automation(self):
         agreements = self.get_agreements_auto_billing()
@@ -392,6 +436,7 @@ class ServiceAgreement(models.Model):
         consumptions = self.env["service.consumption"].search(domain)
         # contractele care au deja consum in perioada curenta nu se mai pregatesc
         agreements -= consumptions.agreement_id
+        agreements -= agreements._get_agreements_waiting_invoice()
 
         # pregatirea si facturarea se fac explicit pe companie si pe jurnal: cron-ul
         # ruleaza ca superuser, iar valorile implicite ale wizard-urilor (perioada,

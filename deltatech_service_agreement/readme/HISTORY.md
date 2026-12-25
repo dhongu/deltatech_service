@@ -1,3 +1,17 @@
+## 19.0.2.0.26 (2026-12-25)
+
+- **Fixed** (#335): the same service could be invoiced twice.
+  - A canceled invoice that is reset to draft takes its consumptions back. The reset is refused if they are already
+    on another invoice, if they were deleted after the cancel, or if two canceled invoices of the same consumptions
+    are reset together.
+  - Automatic billing skips an agreement while its due date already has a consumption without invoice or a draft
+    invoice, also when the date of the consumption was moved before the due date. The skipped agreements are written
+    in the server log.
+- **Changed**: an agreement with automatic billing no longer gets a new draft invoice every month while the previous
+  one is not posted. Post the draft invoice, or invoice or delete the waiting consumption, and the next run continues.
+  Consumptions within the free quantity, credit notes and draft invoices older than the last posted invoice do not
+  stop the billing.
+
 ## 19.0.2.0.25 (2026-12-24)
 
 - **Fixed** (#241): the invoice generated from an agreement had the fiscal position of the customer, but its lines

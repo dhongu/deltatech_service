@@ -3,10 +3,16 @@
 
 
 from odoo import fields, models
+from odoo.exceptions import UserError
 
 
 class AccountInvoice(models.Model):
     _inherit = "account.move"
+
+    # un consum eliberat la anulare a fost sters: perioada lui se pregateste si se factureaza din nou
+    service_consumption_deleted = fields.Boolean(
+        string="Service Consumption Deleted After Cancel", readonly=True, copy=False
+    )
 
     def _get_service_consumptions(self):
         # sudo: anularea/stergerea unei facturi sau a unei plati o poate face si un utilizator
@@ -25,8 +31,52 @@ class AccountInvoice(models.Model):
         agreements.mapped("next_date_invoice")
         consumptions = self._get_service_consumptions()
         if consumptions:
+            for consumption in consumptions:
+                consumption.canceled_invoice_ids |= consumption.invoice_id
             consumptions.write({"state": "draft", "invoice_id": False})
             consumptions.agreement_id.compute_totals()
+        return res
+
+    def button_draft(self):
+        # o factura anulata si redeschisa isi reia consumurile eliberate la anulare; daca ele au
+        # intre timp alta factura, redeschiderea ar factura serviciul de doua ori
+        canceled = self.filtered(lambda move: move.state == "cancel")
+        without_consumption = canceled.filtered("service_consumption_deleted")
+        if without_consumption:
+            raise UserError(
+                self.env._(
+                    "The service consumptions of the canceled invoice %(invoices)s were deleted, so it cannot be "
+                    "reset to draft. Prepare the billing of the period again and create a new invoice, or use the "
+                    "invoice already created for it.",
+                    invoices=", ".join(without_consumption.mapped("display_name")),
+                )
+            )
+        consumptions = (
+            self.env["service.consumption"].sudo().search([("canceled_invoice_ids", "in", canceled.ids)])
+            if canceled
+            else self.env["service.consumption"]
+        )
+        billed_again = consumptions.filtered("invoice_id")
+        if billed_again:
+            raise UserError(
+                self.env._(
+                    "The consumptions of the canceled invoice are already on another invoice (%(invoices)s). "
+                    "The canceled invoice cannot be reset to draft.",
+                    invoices=", ".join(billed_again.invoice_id.mapped("display_name")),
+                )
+            )
+        if any(len(consumption.canceled_invoice_ids & canceled) > 1 for consumption in consumptions):
+            raise UserError(
+                self.env._(
+                    "Some of the selected canceled invoices have the same service consumptions. "
+                    "Reset to draft only the invoice you want to keep."
+                )
+            )
+        res = super().button_draft()
+        for move in canceled:
+            released = consumptions.filtered(lambda c, m=move: m in c.canceled_invoice_ids and not c.invoice_id)
+            released.write({"state": "done", "invoice_id": move.id})
+        consumptions.agreement_id.compute_totals()
         return res
 
     def unlink(self):

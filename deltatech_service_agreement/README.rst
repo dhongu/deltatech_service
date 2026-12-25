@@ -238,6 +238,11 @@ month. It needs exactly one service period for the current month and a
 sales journal for each company. The *Billing automation* setting is not
 shown on the agreement form; by default agreements are *Manual*.
 
+Post the draft invoices in time: while the current due date of an
+agreement has an unposted invoice or a consumption *Without invoice*,
+the action does not create another invoice. The skipped agreement is
+written in the server log.
+
 Limitations
 -----------
 
@@ -246,7 +251,8 @@ Limitations
 - An agreement can be deleted only in Draft, and an invoiced consumption
   cannot be deleted.
 - Cancelling or deleting an invoice puts its consumptions back *Without
-  invoice*.
+  invoice*. A canceled invoice reset to draft takes them back; the reset
+  is refused if they are already on another invoice or were deleted.
 
 .. |Sales journal form with the Service Invoice box ticked under Sequence Prefix; the box is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_agreement/static/description/en/05_jurnal_facturi_servicii.png
 .. |List of service agreement types with a single row, Abonamente servicii IT| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/19.0/deltatech_service_agreement/static/description/en/04_tip_contract.png
@@ -269,6 +275,27 @@ Limitations
 
 Changelog
 =========
+
+19.0.2.0.26 (2026-12-25)
+------------------------
+
+- **Fixed** (#335): the same service could be invoiced twice.
+
+  - A canceled invoice that is reset to draft takes its consumptions
+    back. The reset is refused if they are already on another invoice,
+    if they were deleted after the cancel, or if two canceled invoices
+    of the same consumptions are reset together.
+  - Automatic billing skips an agreement while its due date already has
+    a consumption without invoice or a draft invoice, also when the date
+    of the consumption was moved before the due date. The skipped
+    agreements are written in the server log.
+
+- **Changed**: an agreement with automatic billing no longer gets a new
+  draft invoice every month while the previous one is not posted. Post
+  the draft invoice, or invoice or delete the waiting consumption, and
+  the next run continues. Consumptions within the free quantity, credit
+  notes and draft invoices older than the last posted invoice do not
+  stop the billing.
 
 19.0.2.0.25 (2026-12-24)
 ------------------------
