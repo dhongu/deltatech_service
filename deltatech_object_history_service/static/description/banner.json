@@ -3,5 +3,6 @@
   "summary": "Change history for agreements and equipment",
   "icon": "clipboard",
   "lang": "en",
-  "features": ["History on service agreements", "History on service equipment", "Built on Object History"]
+  "features": ["History on service agreements", "History on service equipment", "Built on Object History"],
+  "screenshot": "abstract"
 }
