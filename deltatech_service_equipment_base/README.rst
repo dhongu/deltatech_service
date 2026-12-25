@@ -55,6 +55,23 @@ An equipment cannot have two meters with the same unit of measure.
 Changelog
 =========
 
+20.0.1.2.13 (2026-12-25)
+------------------------
+
+Port of 19.0.1.2.12:
+
+- Several readings of the same meter on the same day are chained in
+  entry order: an earlier reading no longer takes a later one as its
+  previous value (negative differences).
+- A collector meter sums the totals of its counters, also when a counter
+  has no readings yet, and is updated when a counter reading is added,
+  changed or deleted.
+- The *Enter Readings* wizard proposes today's date (in the user's time
+  zone) instead of the date the server was started.
+- Service users can read equipment models, parts, checks and
+  measurements and tick the operation lines on the equipment form; until
+  now only service managers could.
+
 20.0.1.2.12 (2026-11-11)
 ------------------------
 
