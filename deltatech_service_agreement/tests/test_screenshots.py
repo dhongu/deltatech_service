@@ -384,7 +384,6 @@ class TestServiceAgreementScreenshots(AccountTestInvoicingCommon, ScreenshotCase
             .create(
                 {
                     "name": "Agrar Technik GmbH",
-                    "is_company": True,
                     "country_id": self.env.ref("base.de").id,
                     "vat": "DE123456788",
                     "property_account_position_id": position.id,
