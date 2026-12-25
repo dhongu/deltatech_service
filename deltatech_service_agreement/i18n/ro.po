@@ -1158,3 +1158,47 @@ msgstr "facturat"
 #: model_terms:ir.ui.view,arch_db:deltatech_service_agreement.view_service_price_change_form
 msgid "or"
 msgstr "sau"
+
+#. module: deltatech_service_agreement
+#: model:ir.model.fields,field_description:deltatech_service_agreement.field_service_consumption__canceled_invoice_ids
+msgid "Canceled Invoices"
+msgstr "Facturi anulate"
+
+#. module: deltatech_service_agreement
+#. odoo-python
+#: code:addons/deltatech_service_agreement/models/account_move.py:0
+msgid ""
+"The consumptions of the canceled invoice are already on another invoice "
+"(%(invoices)s). The canceled invoice cannot be reset to draft."
+msgstr ""
+"Consumurile facturii anulate sunt deja pe altă factură (%(invoices)s). "
+"Factura anulată nu poate fi readusă în ciornă."
+
+#. module: deltatech_service_agreement
+#: model:ir.model.fields,field_description:deltatech_service_agreement.field_account_bank_statement_line__service_consumption_deleted
+#: model:ir.model.fields,field_description:deltatech_service_agreement.field_account_move__service_consumption_deleted
+msgid "Service Consumption Deleted After Cancel"
+msgstr "Consum de servicii șters după anulare"
+
+#. module: deltatech_service_agreement
+#. odoo-python
+#: code:addons/deltatech_service_agreement/models/account_move.py:0
+msgid ""
+"The service consumptions of the canceled invoice %(invoices)s were deleted, "
+"so it cannot be reset to draft. Prepare the billing of the period again and "
+"create a new invoice, or use the invoice already created for it."
+msgstr ""
+"Consumurile de servicii ale facturii anulate %(invoices)s au fost șterse, "
+"deci factura nu poate fi readusă în ciornă. Pregătiți din nou facturarea "
+"perioadei și creați o factură nouă sau folosiți factura deja creată pentru "
+"ea."
+
+#. module: deltatech_service_agreement
+#. odoo-python
+#: code:addons/deltatech_service_agreement/models/account_move.py:0
+msgid ""
+"Some of the selected canceled invoices have the same service consumptions. "
+"Reset to draft only the invoice you want to keep."
+msgstr ""
+"Unele dintre facturile anulate selectate au aceleași consumuri de servicii. "
+"Readuceți în ciornă numai factura pe care o păstrați."

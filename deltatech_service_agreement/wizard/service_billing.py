@@ -6,6 +6,10 @@ from odoo import api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import float_compare, format_date
 
+# preturile egale se compara fara zgomotul de virgula mobila, dar fara a pierde zecimale
+# reale: doua preturi diferite nu se aduna pe aceeasi linie
+GROUP_PRICE_DIGITS = 10
+
 
 class ServiceBilling(models.TransientModel):
     _name = "service.billing"
@@ -119,6 +123,63 @@ class ServiceBilling(models.TransientModel):
             return ("agreement", cons.agreement_id.id)
         return ("partner", cons.partner_id.id)
 
+    def _get_invoice_fiscal_position(self, cons):
+        """Pozitia fiscala pe care o va primi factura consumului.
+
+        Se citeste de pe o factura virtuala, ca sa treaca prin acelasi calcul ca factura
+        reala, inclusiv extensiile din alte module (ex. TVA la incasare, dupa data facturii).
+        """
+        self.ensure_one()
+        move = (
+            self.env["account.move"]
+            .with_company(self.company_id)
+            .new(
+                {
+                    "move_type": "out_invoice",
+                    "partner_id": cons.partner_id.id,
+                    "company_id": self.company_id.id,
+                    "journal_id": self.journal_id.id,
+                    "currency_id": self._get_invoice_currency().id,
+                    "invoice_date": cons.date_invoice,
+                }
+            )
+        )
+        return self.env["account.fiscal.position"].browse(move.fiscal_position_id.ids)
+
+    @api.model
+    def _adapt_price_to_taxes(self, cons, price_unit, product_taxes, taxes):
+        """Pretul cu taxa inclusa isi pastreaza baza cand pozitia fiscala schimba taxa (ca in vanzari)."""
+        return cons.product_id._get_tax_included_unit_price_from_price(
+            price_unit, product_taxes, product_taxes_after_fp=taxes
+        )
+
+    def _get_correction_price(self, cons, corrected_invoice, original_lines, price_unit, product_taxes):
+        """Pretul corectiei: cel de pe linia initiala, daca pretul din contract e acelasi.
+
+        Asa corectia nu depaseste valoarea facturata, chiar daca intre timp s-a schimbat cota
+        inclusa in pret, cursul valutar sau rotunjirea pretului.
+        """
+        original_line = original_lines[:1]
+        original_cons = self.env["service.consumption"].search(
+            [
+                ("invoice_id", "=", corrected_invoice.id),
+                ("agreement_line_id", "=", cons.agreement_line_id.id),
+                ("quantity", ">", 0),
+            ],
+            limit=1,
+        )
+        if (
+            len(original_lines) == 1
+            and original_cons.currency_id == cons.currency_id
+            and original_cons.price_unit == cons.price_unit
+            and corrected_invoice.currency_id == self._get_invoice_currency()
+        ):
+            return original_line.price_unit
+        # pret schimbat: se adapteaza doar daca si cel initial a fost adaptat prin pozitia fiscala
+        if original_line.tax_ids == corrected_invoice.fiscal_position_id.map_tax(product_taxes):
+            return self._adapt_price_to_taxes(cons, price_unit, product_taxes, original_line.tax_ids)
+        return price_unit
+
     def add_invoice_line(self, cons, pre_invoice, price_unit, name, key):
         # nu mai exista get_invoice_line_account  in V14
         # account_id = self.env["account.move.line"].get_invoice_line_account(
@@ -127,14 +188,24 @@ class ServiceBilling(models.TransientModel):
 
         # contul si taxele se iau pentru compania facturii, nu pentru compania implicita a utilizatorului
         company = self.company_id
-        accounts = cons.product_id.product_tmpl_id.with_company(company).get_product_accounts()
+        # si trec prin pozitia fiscala a facturii, ca la o factura introdusa manual
+        existing_invoice = pre_invoice[cons.date_invoice].get(key)
+        if existing_invoice:
+            fiscal_position = existing_invoice["fiscal_position"]
+        else:
+            fiscal_position = self._get_invoice_fiscal_position(cons)
+        accounts = cons.product_id.product_tmpl_id.with_company(company).get_product_accounts(
+            fiscal_pos=fiscal_position
+        )
         account_id = accounts["income"]
-        taxes = cons.product_id.taxes_id._filter_taxes_by_company(company)
+        product_taxes = cons.product_id.taxes_id._filter_taxes_by_company(company)
+        taxes = fiscal_position.map_tax(product_taxes)
+        invoice_price_unit = self._adapt_price_to_taxes(cons, price_unit, product_taxes, taxes)
 
         invoice_line = {
             "product_id": cons.product_id.id,
             "quantity": self._get_billed_quantity(cons),
-            "price_unit": price_unit,
+            "price_unit": invoice_price_unit,
             "product_uom_id": cons.agreement_line_id.uom_id.id,
             # in 20.0 `name` contine doar descrierea suplimentara, textul complet
             # (produs + referinta consum) este in `label` (inverse -> `name`)
@@ -147,7 +218,8 @@ class ServiceBilling(models.TransientModel):
         }
 
         # corectie: referinta la factura initiala (art. 319 alin. (20) lit. r) CF) si
-        # taxele liniei din factura initiala (cota operatiunii de baza)
+        # taxele si contul liniei din factura initiala (cota operatiunii de baza), fara
+        # maparea pozitiei fiscale curente
         corrected_invoice = self.env["account.move"]
         warning = False
         if cons.quantity < 0:
@@ -177,6 +249,10 @@ class ServiceBilling(models.TransientModel):
             original_line = (same_agreement_line or original_lines)[:1]
             if original_line:
                 invoice_line["tax_ids"] = [(6, 0, original_line.tax_ids.ids)]
+                invoice_line["account_id"] = original_line.account_id.id
+                invoice_line["price_unit"] = self._get_correction_price(
+                    cons, corrected_invoice, same_agreement_line or original_lines, price_unit, product_taxes
+                )
             else:
                 warning = self.env._(
                     "The line of product %(product)s was not found on the corrected invoice %(invoice)s: "
@@ -204,11 +280,14 @@ class ServiceBilling(models.TransientModel):
                 for line in pre_invoice[cons.date_invoice][key]["lines"]:
                     if (
                         line["product_id"] == cons.product_id.id
+                        and line["product_uom_id"] == invoice_line["product_uom_id"]
+                        and line["account_id"] == invoice_line["account_id"]
+                        and line["tax_ids"] == invoice_line["tax_ids"]
                         and line["quantity"] >= 0
                         and float_compare(
                             line["price_unit"],
                             invoice_line["price_unit"],
-                            precision_digits=2,
+                            precision_digits=GROUP_PRICE_DIGITS,
                         )
                         == 0
                     ):
@@ -224,6 +303,7 @@ class ServiceBilling(models.TransientModel):
                 "lines": [invoice_line],
                 "cons": cons,
                 "partner_id": cons.partner_id.id,
+                "fiscal_position": fiscal_position,
                 "corrected_invoices": corrected_invoice,
                 "warnings": [warning] if warning else [],
                 # todo: dterminare cont
@@ -255,7 +335,8 @@ class ServiceBilling(models.TransientModel):
         for cons in self.consumption_ids:
             # convertire pret in moneda facturii, la cursul companiei de facturare
             date = cons.date_invoice or fields.Date.context_today(self)
-            price_unit = cons.currency_id._convert(cons.price_unit, to_currency, company, date)
+            # pretul unitar nu se rotunjeste la moneda: rotunjirea se face pe totalul liniei
+            price_unit = cons.currency_id._convert(cons.price_unit, to_currency, company, date, round=False)
             name = cons.product_id.name
 
             if cons.name and (cons.agreement_id.invoice_mode == "detail" or not self.group_service):

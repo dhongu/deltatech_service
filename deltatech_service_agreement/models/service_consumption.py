@@ -96,6 +96,17 @@ class ServiceConsumption(models.Model):
         index=True,
     )
 
+    # facturile anulate care au continut consumul: la redeschiderea lor consumul se leaga la loc
+    canceled_invoice_ids = fields.Many2many(
+        "account.move",
+        "service_consumption_canceled_invoice_rel",
+        "consumption_id",
+        "invoice_id",
+        string="Canceled Invoices",
+        readonly=True,
+        copy=False,
+    )
+
     uom_id = fields.Many2one(
         "uom.uom",
         string="Unit of Measure",
@@ -155,4 +166,7 @@ class ServiceConsumption(models.Model):
                 cycles_free = item.agreement_line_id.cycles_free + 1
                 item.agreement_line_id.write({"cycles_free": cycles_free})
 
+        # sudo: consumul il sterge si un utilizator fara drepturi de contabilitate; perioada se poate
+        # factura din nou, deci factura anulata nu se mai redeschide
+        self.sudo().canceled_invoice_ids.write({"service_consumption_deleted": True})
         return super().unlink()

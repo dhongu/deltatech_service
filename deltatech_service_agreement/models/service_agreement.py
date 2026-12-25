@@ -225,11 +225,18 @@ class ServiceAgreement(models.Model):
                 if consumption.state == "done":
                     total_consumption += consumption.revenues
                     invoices |= consumption.invoice_id
+            # notele de credit de stornare ale facturilor contractului se scad din total
+            invoices |= self.env["account.move"].search(
+                [("reversed_entry_id", "in", invoices.ids), ("move_type", "=", "out_refund")]
+            )
+            agreement_lines = agreement.with_context(active_test=False).agreement_line
             for invoice in invoices:
                 if invoice.state == "posted":
+                    # total_invoiced e in moneda companiei: se ia valoarea inregistrata in contabilitate
+                    # (balance, cu semn: negativ pe venit), nu o reconversie la cursul zilei
                     for line in invoice.invoice_line_ids:
-                        if line.agreement_line_id in agreement.with_context(test_active=False).agreement_line:
-                            total_invoiced += line.price_subtotal
+                        if line.display_type == "product" and line.agreement_line_id in agreement_lines:
+                            total_invoiced -= line.balance
             agreement.write(
                 {
                     "total_invoiced": total_invoiced,
@@ -238,7 +245,15 @@ class ServiceAgreement(models.Model):
             )
 
     # TODO: de legat acest contract la un cont analitic ...
-    @api.depends("last_invoice_id")
+    @api.depends(
+        "last_invoice_id",
+        "last_invoice_id.invoice_date",
+        "date_agreement",
+        "cycle_id",
+        "cycle_id.value",
+        "cycle_id.unit",
+        "invoice_day",
+    )
     def _compute_next_date_invoice(self):
         # query = """
         #     select distinct *
@@ -278,6 +293,8 @@ class ServiceAgreement(models.Model):
                     next_date += relativedelta(day=agreement.invoice_day, months=0)
 
                 agreement.next_date_invoice = next_date  # fields.Date.to_string(next_date)
+            else:
+                agreement.next_date_invoice = False
 
     @api.depends("name", "date_agreement", "partner_id.name")
     @api.depends_context("formatted_display_name", "uid")
@@ -328,8 +345,9 @@ class ServiceAgreement(models.Model):
     def get_agreements_auto_billing(self):
         agreements = self.search([("billing_automation", "=", "auto"), ("state", "=", "open")])
         for agreement in agreements:
-            # check billing prepare date
-            if agreement.next_date_invoice != fields.Date.context_today(self):
+            # contractele scadente azi si cele restante (ex. cron-ul nu a rulat in ziua scadentei);
+            # dublarea in aceeasi perioada e evitata in make_billing_automation (consum existent)
+            if not agreement.next_date_invoice or agreement.next_date_invoice > fields.Date.context_today(self):
                 agreements = agreements - agreement
         return agreements
 
@@ -374,12 +392,48 @@ class ServiceAgreement(models.Model):
         consumptions = self.env["service.consumption"].search(domain)
         # contractele care au deja consum in perioada curenta nu se mai pregatesc
         agreements -= consumptions.agreement_id
+        # data urmatoarei facturi avanseaza abia la postare: daca scadenta are deja consum
+        # (factura inca in ciorna, dintr-o luna anterioara), nu se factureaza a doua oara
+        if agreements:
+            consumptions = self.env["service.consumption"].search([("agreement_id", "in", agreements.ids)])
+            agreements -= consumptions.filtered(
+                lambda c: c.date_invoice and c.date_invoice >= c.agreement_id.next_date_invoice
+            ).agreement_id
+            # data consumului poate fi mutata inaintea scadentei: factura in ciorna, care nu a avansat
+            # inca data urmatoarei facturi, opreste si ea facturarea (ultima factura a avansat-o deja)
+            pending = consumptions.filtered(
+                lambda c: (
+                    c.agreement_id in agreements
+                    and c.invoice_id.state == "draft"
+                    and c.invoice_id.move_type == "out_invoice"
+                    and c.invoice_id != c.agreement_id.last_invoice_id
+                )
+            )
+            if pending:
+                _logger.warning(
+                    "Billing automation: agreements %s skipped, invoices %s are still in draft.",
+                    pending.agreement_id.mapped("name"),
+                    pending.invoice_id.ids,
+                )
+                agreements -= pending.agreement_id
 
         # pregatirea si facturarea se fac explicit pe companie si pe jurnal: cron-ul
         # ruleaza ca superuser, iar valorile implicite ale wizard-urilor (perioada,
         # compania utilizatorului, jurnalul ultimului consum) nu sunt un contract stabil
         for company in agreements.company_id:
             company_agreements = agreements.filtered(lambda a, c=company: a.company_id == c)
+            # fara jurnal nu se pregatesc consumurile: contractul ar iesi din selectie
+            # (consum deja in perioada) si nu ar mai fi reluat de automatizare
+            no_journal = company_agreements.filtered(lambda a: not self._get_auto_billing_journal(a))
+            if no_journal:
+                _logger.warning(
+                    "Billing automation: no sale journal for company %s, agreements %s skipped.",
+                    company.name,
+                    no_journal.mapped("name"),
+                )
+                company_agreements -= no_journal
+            if not company_agreements:
+                continue
             preparation = (
                 self.env["service.billing.preparation"]
                 .with_company(company)
@@ -531,7 +585,10 @@ class ServiceAgreementLine(models.Model):
             product_price_currency = self.product_id.currency_id
             product_price = self.product_id.lst_price
             date = fields.Date.context_today(self)
-            price_unit = product_price_currency._convert(product_price, self.currency_id, self.env.company, date)
+            # fara rotunjire la moneda: pretul consumului pastreaza zecimalele "Service Price"
+            price_unit = product_price_currency._convert(
+                product_price, self.currency_id, self.env.company, date, round=False
+            )
         else:
             price_unit = self.price_unit
         quantity = self.quantity

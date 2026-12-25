@@ -8,10 +8,7 @@ from odoo.tests import new_test_user, tagged
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
 
 
-@tagged("post_install", "-at_install")
-class TestAgreementMultiCompany(AccountTestInvoicingCommon):
-    """AGREEMENT-001 (billing currency/company) and AGREEMENT-006 (agreement line company rules)."""
-
+class AgreementMultiCompanyCommon(AccountTestInvoicingCommon):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -126,6 +123,11 @@ class TestAgreementMultiCompany(AccountTestInvoicingCommon):
         action = wizard.do_billing()
         return self.env["account.move"].search(action["domain"])
 
+
+@tagged("post_install", "-at_install")
+class TestAgreementMultiCompany(AgreementMultiCompanyCommon):
+    """AGREEMENT-001 (billing currency/company) and AGREEMENT-006 (agreement line company rules)."""
+
     # ------------------------------------------------------------------
     # AGREEMENT-001
     # ------------------------------------------------------------------
@@ -155,6 +157,17 @@ class TestAgreementMultiCompany(AccountTestInvoicingCommon):
         self.assertEqual(invoice.invoice_line_ids.price_unit, 200.0)
         self.assertEqual(invoice.amount_untaxed_signed, 100.0)
         self.assertEqual(consumption.revenues, 100.0)
+
+    def test_total_invoiced_converted_to_company_currency(self):
+        """AGREEMENT-013: total_invoiced se aduna in moneda companiei, nu in moneda facturii."""
+        journal_eur = self.journal_a.copy({"name": "Sales EUR", "code": "SEUR2", "currency_id": self.eur.id})
+        consumption = self._create_consumption(self.agreement_a)
+        invoice = self._bill(consumption, self.company_a, journal_eur)
+        invoice.action_post()
+        self.assertEqual(invoice.currency_id, self.eur)
+        self.assertEqual(invoice.amount_untaxed, 200.0)
+        self.assertEqual(self.agreement_a.total_invoiced, invoice.amount_untaxed_signed)
+        self.assertEqual(self.agreement_a.total_invoiced, 100.0)
 
     def test_billing_rejects_consumption_of_other_company(self):
         consumption = self._create_consumption(self.agreement_a)
