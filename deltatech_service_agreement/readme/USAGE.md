@@ -103,7 +103,8 @@ service** adds up only consumptions with exactly the same unit price.
 
 ![Draft invoice for Transport Rapid SRL with two lines of 1,000 units: price 1.001 with amount 1,001.00 lei, and price 4.981477, converted from EUR, with amount 4,981.48 lei; the quantity, price and amount columns are highlighted](../static/description/en/18_factura_pret_zecimale.png)
 
-On posting, the agreement stores the **Last Invoice** and recomputes the **Next Invoice Date** and its totals.
+On posting, also from the invoice list, the agreement stores the **Last Invoice** (the one with the latest date) and
+recomputes the **Next Invoice Date** and its totals. An invoice dated in the future moves the date when it is posted.
 
 ![Agreement AG/00001 after billing: Last Invoice INV/2026/00001, Next Invoice Date next month and the Invoiced button showing 2,700 lei; these fields and the button are highlighted](../static/description/en/14_contract_dupa_facturare.png)
 

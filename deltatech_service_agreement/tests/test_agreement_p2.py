@@ -1,6 +1,8 @@
 # ©  2026 Deltatech
 # See README.rst file on addons root folder for license details
 
+from unittest.mock import patch
+
 from dateutil.relativedelta import relativedelta
 from freezegun import freeze_time
 
@@ -490,6 +492,131 @@ class TestAgreementOverdueAutoBilling(AgreementP2Common):
             self._run_automation_next_month(agreement)
         self.assertIn("OVERDUE-10", "".join(logs.output))
         self.assertEqual(self.env["service.consumption"].search(domain), consumption)
+
+
+@tagged("post_install", "-at_install")
+class TestAgreementMassPosting(AgreementP2Common):
+    """Postarea care nu trece prin action_post (lista de facturi, asistent, postare automata) avanseaza scadenta."""
+
+    def _draft_invoice(self, agreement, date_invoice=None, quantity=1, period=None):
+        consumption = self._consumption(agreement, quantity)
+        consumption.write({"date_invoice": date_invoice or self.today, "service_period_id": (period or self.period).id})
+        self.env.flush_all()
+        self.env["service.billing"].with_context(active_ids=consumption.ids).create(
+            {"company_id": self.env.company.id, "journal_id": self.journal.id}
+        ).do_billing()
+        self.assertEqual(consumption.invoice_id.state, "draft")
+        return consumption.invoice_id
+
+    def _previous_period(self):
+        return self.env["service.date.range"].create(
+            {
+                "name": "P2 mass previous",
+                "date_start": self.period.date_start - relativedelta(months=1),
+                "date_end": self.period.date_start - relativedelta(days=1),
+            }
+        )
+
+    def _assert_billed(self, agreement, move):
+        self.assertEqual(move.state, "posted")
+        self.assertEqual(agreement.last_invoice_id, move)
+        self.assertEqual(agreement.last_date_invoice, move.invoice_date)
+        self.assertEqual(agreement.next_date_invoice, move.invoice_date + self.cycle.get_cycle())
+
+    def _confirm_with_wizard(self, moves):
+        self.env["validate.account.move"].create({"move_ids": [(6, 0, moves.ids)]}).validate_move()
+
+    def test_list_posting_updates_every_agreement(self):
+        agreements = self._create_agreement("MASS-1", price=10.0) | self._create_agreement("MASS-2", price=20.0)
+        moves = self.env["account.move"]
+        for agreement in agreements:
+            moves |= self._draft_invoice(agreement)
+        moves.action_validate_moves_with_confirmation()
+        for agreement, move, total in zip(agreements, moves, (10.0, 20.0), strict=True):
+            self._assert_billed(agreement, move)
+            self.assertEqual(agreement.total_invoiced, total)
+
+    def test_wizard_posting_updates_every_agreement(self):
+        agreements = self._create_agreement("MASS-3") | self._create_agreement("MASS-4")
+        moves = self.env["account.move"]
+        for agreement in agreements:
+            moves |= self._draft_invoice(agreement)
+        self._confirm_with_wizard(moves)
+        for agreement, move in zip(agreements, moves, strict=True):
+            self._assert_billed(agreement, move)
+
+    def test_list_posted_invoice_is_not_billed_again(self):
+        """Scadenta facturii postate din lista nu se factureaza din nou luna urmatoare."""
+        agreement = self._create_agreement("MASS-5", automation="auto")
+        agreement.date_agreement = self.today - self.cycle.get_cycle()
+        due_date = agreement.next_date_invoice
+        self.env["service.agreement"].make_billing_automation()
+        move = self.env["service.consumption"].search([("agreement_id", "=", agreement.id)]).invoice_id
+        self.assertEqual(move.invoice_date, due_date)
+        move.action_validate_moves_with_confirmation()
+        self._assert_billed(agreement, move)
+        with freeze_time(due_date + self.cycle.get_cycle() - relativedelta(days=1)):
+            self.assertNotIn(agreement, self.env["service.agreement"].get_agreements_auto_billing())
+
+    def test_invoices_of_an_agreement_posted_together_keep_the_latest(self):
+        """Lista e ordonata descrescator dupa data: ramane cea mai noua factura, nu ultima din selectie."""
+        agreement = self._create_agreement("MASS-6")
+        older = self._draft_invoice(agreement, self.today - self.cycle.get_cycle(), period=self._previous_period())
+        newer = self._draft_invoice(agreement)
+        (newer + older).action_validate_moves_with_confirmation()
+        self.assertEqual(older.state, "posted")
+        self._assert_billed(agreement, newer)
+
+    def test_older_invoice_posted_later_does_not_move_the_date_back(self):
+        agreement = self._create_agreement("MASS-7")
+        older = self._draft_invoice(agreement, self.today - self.cycle.get_cycle(), period=self._previous_period())
+        newer = self._draft_invoice(agreement)
+        newer.action_post()
+        older.action_post()
+        self._assert_billed(agreement, newer)
+
+    def test_deferred_posting_moves_the_date_only_when_posted(self):
+        """soft=True lasa factura viitoare in ciorna: scadenta avanseaza abia la postarea reala."""
+        future = self._create_agreement("MASS-8")
+        current = self._create_agreement("MASS-9")
+        next_date = future.next_date_invoice
+        future_date = self.today + relativedelta(days=10)
+        future_move = self._draft_invoice(future, future_date)
+        current_move = self._draft_invoice(current)
+        self._confirm_with_wizard(future_move + current_move)
+        self._assert_billed(current, current_move)
+        self.assertEqual(future_move.state, "draft")
+        self.assertFalse(future.last_invoice_id)
+        self.assertEqual(future.next_date_invoice, next_date)
+        with freeze_time(future_date):
+            future_move._post()
+        self._assert_billed(future, future_move)
+
+    def test_mass_posted_credit_note_updates_only_the_total(self):
+        agreement = self._create_agreement("MASS-10", price=10.0)
+        move = self._draft_invoice(agreement, quantity=2)
+        move.action_post()
+        self.assertEqual(agreement.total_invoiced, 20.0)
+        reversal = (
+            self.env["account.move.reversal"]
+            .with_context(active_model="account.move", active_ids=move.ids)
+            .create({"journal_id": move.journal_id.id})
+        )
+        credit_note = self.env["account.move"].browse(reversal.refund_moves()["res_id"])
+        credit_note.action_validate_moves_with_confirmation()
+        self.assertEqual(credit_note.state, "posted")
+        self._assert_billed(agreement, move)
+        self.assertEqual(agreement.total_invoiced, 0.0)
+
+    def test_action_post_updates_the_agreement_once(self):
+        agreement = self._create_agreement("MASS-11", price=10.0)
+        move = self._draft_invoice(agreement)
+        cls = self.env.registry["service.agreement"]
+        with patch.object(cls, "compute_totals", autospec=True, side_effect=cls.compute_totals) as compute_totals:
+            move.action_post()
+        self.assertEqual(compute_totals.call_count, 1)
+        self._assert_billed(agreement, move)
+        self.assertEqual(agreement.total_invoiced, 10.0)
 
 
 @tagged("post_install", "-at_install")

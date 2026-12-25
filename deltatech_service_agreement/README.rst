@@ -221,8 +221,10 @@ price 1.001 with amount 1,001.00 lei, and price 4.981477, converted from
 EUR, with amount 4,981.48 lei; the quantity, price and amount columns
 are highlighted|
 
-On posting, the agreement stores the **Last Invoice** and recomputes the
-**Next Invoice Date** and its totals.
+On posting, also from the invoice list, the agreement stores the **Last
+Invoice** (the one with the latest date) and recomputes the **Next
+Invoice Date** and its totals. An invoice dated in the future moves the
+date when it is posted.
 
 |Agreement AG/00001 after billing: Last Invoice INV/2026/00001, Next
 Invoice Date next month and the Invoiced button showing 2,700 lei; these
@@ -289,6 +291,14 @@ Changelog
     a consumption without invoice or a draft invoice, also when the date
     of the consumption was moved before the due date. The skipped
     agreements are written in the server log.
+  - An invoice posted from the invoice list, from the confirmation
+    wizard or by the automatic posting now updates the last invoice, the
+    next invoice date and the total of its agreements. Before, only the
+    **Confirm** button of the invoice did, so the same due date was
+    invoiced again. An invoice dated in the future moves the date when
+    it is really posted.
+  - The last invoice is the one with the latest date. Posting an older
+    invoice no longer moves the next invoice date back.
 
 - **Changed**: an agreement with automatic billing no longer gets a new
   draft invoice every month while the previous one is not posted. Post

@@ -303,7 +303,8 @@ service</strong> adds up only consumptions with exactly the same unit price.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Draft invoice for Transport Rapid SRL with two lines of 1,000 units: price 1.001 with amount 1,001.00 lei, and price 4.981477, converted from EUR, with amount 4,981.48 lei; the quantity, price and amount columns are highlighted</span>
   </div>
 </div>
-<p>On posting, the agreement stores the <strong>Last Invoice</strong> and recomputes the <strong>Next Invoice Date</strong> and its totals.</p>
+<p>On posting, also from the invoice list, the agreement stores the <strong>Last Invoice</strong> (the one with the latest date) and
+recomputes the <strong>Next Invoice Date</strong> and its totals. An invoice dated in the future moves the date when it is posted.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Agreement AG/00001 after billing: Last Invoice INV/2026/00001, Next Invoice Date next month and the Invoiced button showing 2,700 lei; these fields and the button are highlighted" src="en/14_contract_dupa_facturare.png"/>
@@ -341,6 +342,12 @@ are reset together.</li>
 <li>Automatic billing skips an agreement while its due date already has a consumption without invoice or a draft
 invoice, also when the date of the consumption was moved before the due date. The skipped agreements are written
 in the server log.</li>
+<li>An invoice posted from the invoice list, from the confirmation wizard or by the automatic posting now updates the
+last invoice, the next invoice date and the total of its agreements. Before, only the <strong>Confirm</strong> button of the
+invoice did, so the same due date was invoiced again. An invoice dated in the future moves the date when it is
+really posted.</li>
+<li>The last invoice is the one with the latest date. Posting an older invoice no longer moves the next invoice date
+back.</li>
 </ul>
 </li>
 <li><strong>Changed</strong>: an agreement with automatic billing no longer gets a new draft invoice every month while the previous

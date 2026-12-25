@@ -268,7 +268,8 @@ al meniului: se afișează doar jurnalele marcate „Factură servicii”.
 
 Factura este una standard. În plus apare butonul **Consum**, care deschide consumurile asociate. Verificați liniile
 (serviciu, cont de venit, taxe, valoare), nota „Conform contractului …” și totalurile, apoi **Confirmă** (postează) factura.
-La postare, contractul reține **Ultima factură** și își recalculează **Data următoarei facturi** și totalurile.
+La postare, contractul reține **Ultima factură** (cea cu data cea mai nouă) și își recalculează **Data următoarei facturi** și totalurile.
+Efectul este același dacă postați mai multe facturi deodată, din lista de facturi. O factură cu dată viitoare avansează data abia când este postată efectiv.
 Anularea sau ștergerea facturii readuce consumurile în starea *Fără factură*: la **Anulează** (butonul standard al
 facturii) consumurile se dezleagă de factură, pot fi facturate din nou, iar totalul facturat al contractului se recalculează.
 Dacă readuceți în ciornă o factură anulată (**Resetare la Ciornă**), ea își reia consumurile. Dacă acestea au între timp altă

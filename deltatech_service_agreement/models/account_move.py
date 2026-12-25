@@ -86,19 +86,30 @@ class AccountInvoice(models.Model):
             consumptions.agreement_id.compute_totals()
         return super().unlink()
 
-    def action_post(self):
-        res = super().action_post()
+    def _post(self, soft=True):
+        # toate caile de postare ajung aici: butonul (action_post), lista de facturi, asistentul de
+        # confirmare si postarea automata; cu soft=True facturile viitoare raman in ciorna si nu
+        # sunt in rezultat, deci scadenta lor avanseaza abia la postarea reala
+        posted = super()._post(soft=soft)
         # sudo: postarea o poate face si un utilizator fara drepturi pe contracte
         agreements = self.env["service.agreement"].sudo()
-        for invoice in self.sudo():
+        last_invoices = {}
+        for invoice in posted.sudo():
             if invoice.move_type in ("out_invoice", "out_refund"):
                 invoice_agreements = invoice.invoice_line_ids.agreement_line_id.agreement_id
                 if invoice.move_type == "out_invoice":
-                    invoice_agreements.write({"last_invoice_id": invoice.id})
+                    for agreement in invoice_agreements:
+                        last_invoices.setdefault(agreement, self.env["account.move"].sudo())
+                        last_invoices[agreement] |= invoice
                 agreements |= invoice_agreements
 
+        for agreement, invoices in last_invoices.items():
+            # ultima factura este cea mai noua dupa data, nu ultima postata: o factura mai veche
+            # postata ulterior ar da inapoi data urmatoarei facturi
+            invoices |= agreement.last_invoice_id.filtered(lambda move: move.state == "posted")
+            agreement.last_invoice_id = invoices.sorted(lambda move: (move.invoice_date, move.id))[-1]
         agreements.compute_totals()
-        return res
+        return posted
 
 
 class AccountInvoiceLine(models.Model):

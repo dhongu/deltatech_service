@@ -7,6 +7,12 @@
   - Automatic billing skips an agreement while its due date already has a consumption without invoice or a draft
     invoice, also when the date of the consumption was moved before the due date. The skipped agreements are written
     in the server log.
+  - An invoice posted from the invoice list, from the confirmation wizard or by the automatic posting now updates the
+    last invoice, the next invoice date and the total of its agreements. Before, only the **Confirm** button of the
+    invoice did, so the same due date was invoiced again. An invoice dated in the future moves the date when it is
+    really posted.
+  - The last invoice is the one with the latest date. Posting an older invoice no longer moves the next invoice date
+    back.
 - **Changed**: an agreement with automatic billing no longer gets a new draft invoice every month while the previous
   one is not posted. Post the draft invoice, or invoice or delete the waiting consumption, and the next run continues.
   Consumptions within the free quantity, credit notes and draft invoices older than the last posted invoice do not
