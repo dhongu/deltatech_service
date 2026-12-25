@@ -3,6 +3,7 @@
 
 
 from odoo import fields, models
+from odoo.exceptions import UserError
 
 
 class AccountInvoice(models.Model):
@@ -19,8 +20,35 @@ class AccountInvoice(models.Model):
         res = super().button_cancel()
         consumptions = self._get_service_consumptions()
         if consumptions:
+            for consumption in consumptions:
+                consumption.canceled_invoice_ids |= consumption.invoice_id
             consumptions.write({"state": "draft", "invoice_id": False})
             consumptions.agreement_id.compute_totals()
+        return res
+
+    def button_draft(self):
+        # o factura anulata si redeschisa isi reia consumurile eliberate la anulare; daca ele au
+        # intre timp alta factura, redeschiderea ar factura serviciul de doua ori
+        canceled = self.filtered(lambda move: move.state == "cancel")
+        consumptions = (
+            self.env["service.consumption"].sudo().search([("canceled_invoice_ids", "in", canceled.ids)])
+            if canceled
+            else self.env["service.consumption"]
+        )
+        billed_again = consumptions.filtered("invoice_id")
+        if billed_again:
+            raise UserError(
+                self.env._(
+                    "The consumptions of the canceled invoice are already on another invoice (%(invoices)s). "
+                    "The canceled invoice cannot be reset to draft.",
+                    invoices=", ".join(billed_again.invoice_id.mapped("display_name")),
+                )
+            )
+        res = super().button_draft()
+        for move in canceled:
+            released = consumptions.filtered(lambda c, m=move: m in c.canceled_invoice_ids and not c.invoice_id)
+            released.write({"state": "done", "invoice_id": move.id})
+        consumptions.agreement_id.compute_totals()
         return res
 
     def unlink(self):
@@ -35,10 +63,10 @@ class AccountInvoice(models.Model):
         # sudo: postarea o poate face si un utilizator fara drepturi pe contracte
         agreements = self.env["service.agreement"].sudo()
         for invoice in self.sudo():
-            if invoice.move_type == "out_invoice":
+            if invoice.move_type in ("out_invoice", "out_refund"):
                 invoice_agreements = invoice.invoice_line_ids.agreement_line_id.agreement_id
-
-                invoice_agreements.write({"last_invoice_id": invoice.id})
+                if invoice.move_type == "out_invoice":
+                    invoice_agreements.write({"last_invoice_id": invoice.id})
                 agreements |= invoice_agreements
 
         agreements.compute_totals()

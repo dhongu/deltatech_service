@@ -96,6 +96,17 @@ class ServiceConsumption(models.Model):
         index=True,
     )
 
+    # facturile anulate care au continut consumul: la redeschiderea lor consumul se leaga la loc
+    canceled_invoice_ids = fields.Many2many(
+        "account.move",
+        "service_consumption_canceled_invoice_rel",
+        "consumption_id",
+        "invoice_id",
+        string="Canceled Invoices",
+        readonly=True,
+        copy=False,
+    )
+
     uom_id = fields.Many2one(
         "uom.uom",
         string="Unit of Measure",

@@ -10,10 +10,13 @@ Port of 19.0.2.0.17, 19.0.2.0.22 and 19.0.2.0.25:
   decimals, the rounding is done on the line total, and "Group by service" merges only equal prices.
 - **Fixed** (AGREEMENT-014): canceling an invoice with the native button releases its consumptions. The method
   was on `action_cancel`, which does not exist on invoices.
+- A canceled invoice that is reset to draft takes its consumptions back; if they are already on another invoice,
+  the reset is refused, so the service is not invoiced twice.
 - **Fixed** (AGREEMENT-002): "Group by service" no longer adds quantities with different units of measure,
   accounts or taxes on the same line.
 - **Fixed** (AGREEMENT-004): automatic billing also takes the overdue agreements, not only those due today; an
-  agreement that already has a consumption in the current period is still skipped. **After the update, the next
+  agreement that already has a consumption in the current period, or one for the same due date (invoice still in
+  draft), is skipped. **After the update, the next
   run of the job invoices the open agreements with automatic billing whose next invoice date has passed.**
 - **Fixed** (AGREEMENT-008): without a sale journal, automatic billing skips the agreement before preparing its
   consumptions, so it is billed once the journal is set.
@@ -22,7 +25,8 @@ Port of 19.0.2.0.17, 19.0.2.0.22 and 19.0.2.0.25:
 - **Fixed** (AGREEMENT-007, 012): the distribution wizard keeps the existing value (quantity x price) and accepts
   consumptions without a reference.
 - **Fixed** (AGREEMENT-010, 011): the preparation and price change wizards use the active company.
-- **Fixed** (AGREEMENT-013): the invoiced total of the agreement is computed in the company currency.
+- **Fixed** (AGREEMENT-013): the invoiced total of the agreement is the amount posted in the accounts, in the company
+  currency; the credit notes that reverse the invoices of the agreement are subtracted when they are posted.
 
 ## 20.0.2.0.20 (2026-12-24)
 

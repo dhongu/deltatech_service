@@ -2,8 +2,10 @@
 # See README.rst file on addons root folder for license details
 
 from dateutil.relativedelta import relativedelta
+from freezegun import freeze_time
 
 from odoo import fields
+from odoo.exceptions import UserError
 from odoo.tests import Form, new_test_user, tagged
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
@@ -73,6 +75,63 @@ class TestAgreementConsumptionFlows(AgreementP2Common):
         self.assertEqual(move.state, "cancel")
         self.assertEqual(consumption.state, "draft")
         self.assertFalse(consumption.invoice_id)
+        self.assertEqual(agreement.total_invoiced, 0.0)
+
+    def _bill_and_post(self, consumption):
+        wizard = (
+            self.env["service.billing"]
+            .with_context(active_ids=consumption.ids)
+            .create({"company_id": self.env.company.id, "journal_id": self.journal.id})
+        )
+        move = self.env["account.move"].search(wizard.do_billing()["domain"])
+        move.action_post()
+        return move
+
+    def test_reopened_invoice_takes_its_consumptions_back(self):
+        """Factura anulata si redeschisa isi reia consumurile: nu mai pot fi facturate a doua oara."""
+        agreement = self._create_agreement("REOP-1", price=10.0)
+        consumption = self._consumption(agreement, 1, price_unit=10.0)
+        move = self._bill_and_post(consumption)
+        move.button_cancel()
+        move.button_draft()
+        self.assertEqual(consumption.state, "done")
+        self.assertEqual(consumption.invoice_id, move)
+        move.action_post()
+        self.assertEqual(agreement.total_invoiced, 10.0)
+
+    def test_canceled_invoice_billed_again_cannot_be_reopened(self):
+        """Daca intre timp consumurile au alta factura, cea anulata nu se mai redeschide."""
+        agreement = self._create_agreement("REOP-2", price=10.0)
+        consumption = self._consumption(agreement, 1, price_unit=10.0)
+        move = self._bill_and_post(consumption)
+        move.button_cancel()
+        new_move = self._bill_and_post(consumption)
+        with self.assertRaises(UserError):
+            move.button_draft()
+        self.assertEqual(consumption.invoice_id, new_move)
+        # factura curenta se redeschide normal
+        new_move.button_draft()
+        self.assertEqual(consumption.invoice_id, new_move)
+
+    def test_total_invoiced_subtracts_credit_note(self):
+        """AGREEMENT-013: nota de credit de stornare scade din total (valoarea inregistrata, cu semn)."""
+        agreement = self._create_agreement("CN-1", price=10.0)
+        consumption = self._consumption(agreement, 2, price_unit=10.0)
+        wizard = (
+            self.env["service.billing"]
+            .with_context(active_ids=consumption.ids)
+            .create({"company_id": self.env.company.id, "journal_id": self.journal.id})
+        )
+        move = self.env["account.move"].search(wizard.do_billing()["domain"])
+        move.action_post()
+        self.assertEqual(agreement.total_invoiced, 20.0)
+        reversal = (
+            self.env["account.move.reversal"]
+            .with_context(active_model="account.move", active_ids=move.ids)
+            .create({"journal_id": move.journal_id.id})
+        )
+        credit_note = self.env["account.move"].browse(reversal.refund_moves()["res_id"])
+        credit_note.action_post()
         self.assertEqual(agreement.total_invoiced, 0.0)
 
     def test_cron_without_journal_does_not_prepare_consumptions(self):
@@ -204,6 +263,28 @@ class TestAgreementOverdueAutoBilling(AgreementP2Common):
         consumption = self.env["service.consumption"].search([("agreement_id", "=", overdue.id)])
         self.assertEqual(len(consumption), 1)
         self.assertTrue(consumption.invoice_id)
+
+    def test_unposted_invoice_is_not_billed_again_next_month(self):
+        """Cat timp factura scadentei e in ciorna, data urmatoare nu avanseaza: nu se emite alta."""
+        agreement = self._create_agreement("OVERDUE-3", automation="auto")
+        agreement.date_agreement = self.today - relativedelta(days=1) - self.cycle.get_cycle()
+        self.assertLess(agreement.next_date_invoice, self.today + relativedelta(days=1))
+        self.env["service.agreement"].make_billing_automation()
+        domain = [("agreement_id", "=", agreement.id)]
+        consumption = self.env["service.consumption"].search(domain)
+        self.assertEqual(consumption.invoice_id.state, "draft")
+        next_month = self.today + relativedelta(months=1, day=1)
+        next_month_end = next_month + relativedelta(day=31)
+        period_domain = [("date_start", "=", next_month), ("date_end", "=", next_month_end)]
+        if not self.env["service.date.range"].search(period_domain):
+            self.env["service.date.range"].create(
+                {"name": "P2 next month", "date_start": next_month, "date_end": next_month_end}
+            )
+        with freeze_time(next_month):
+            self.assertIn(agreement, self.env["service.agreement"].get_agreements_auto_billing())
+            self.assertTrue(self.env["service.agreement"]._get_auto_billing_period())
+            self.env["service.agreement"].make_billing_automation()
+        self.assertEqual(self.env["service.consumption"].search(domain), consumption)
 
 
 @tagged("post_install", "-at_install")

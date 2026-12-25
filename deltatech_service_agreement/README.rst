@@ -171,13 +171,6 @@ Applicable*. A consumption with a negative quantity is invoiced as a
 correction that refers to the original invoice; if the net amount of the
 document is negative, a credit note is created.
 
-The tax and the income account of each line go through the **Fiscal
-Position** of the customer. A correction keeps the tax and the account
-of the original invoice line, and also its price if the agreed price is
-the same. The unit price keeps its decimals, also after a currency
-conversion; only the line amount is rounded. **Group by service** adds
-up only consumptions with exactly the same unit price.
-
 |Billing window with journal Sales, group by agreement, Group by service
 unticked and the list of the three consumptions; the journal and
 grouping fields are highlighted|
@@ -201,6 +194,32 @@ service lines at 21% VAT and the Consumption button highlighted|
 |Journal Items tab of the posted invoice: 411100 Customers debit 3,267
 lei, 704000 credit 1,500 and 1,200 lei and 442700 VAT collected credit
 567 lei|
+
+The tax and the income account of each line go through the **Fiscal
+Position** of the customer (**Sales & Purchase** tab of the contact). A
+tax or an account without a replacement stays as set on the product. A
+correction keeps the tax and the account of the original invoice line,
+and also its price if the agreed price is the same.
+
+|Customer form of Agrar Technik GmbH, Germany, on the Sales & Purchase
+tab; the Fiscal Position field, set to Intra-Community Scheme (VAT), is
+highlighted|
+
+|Draft invoice for Agrar Technik GmbH with one service line of 1,000 lei
+on account 704000; the replaced tax 0% EU S is highlighted and the VAT
+is 0 lei|
+
+The customer and the fiscal position above are only an example: your
+accountant decides which VAT treatment applies.
+
+The unit price keeps its decimals, also after a currency conversion;
+only the line amount is rounded. **Group by service** adds up only
+consumptions with exactly the same unit price.
+
+|Draft invoice for Transport Rapid SRL with two lines of 1,000 units:
+price 1.001 with amount 1,001.00 lei, and price 4.981477, converted from
+EUR, with amount 4,981.48 lei; the quantity, price and amount columns
+are highlighted|
 
 On posting, the agreement stores the **Last Invoice** and recomputes the
 **Next Invoice Date** and its totals.
@@ -243,6 +262,9 @@ Limitations
 .. |List of service invoices: one posted invoice for Ferma Verde SRL and one draft for Transport Rapid SRL, both dated Nov 30| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_agreement/static/description/en/12_facturi_generate.png
 .. |Posted customer invoice INV/2026/00001 for Ferma Verde SRL with two service lines at 21% VAT and the Consumption button highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_agreement/static/description/en/13_factura_servicii.png
 .. |Journal Items tab of the posted invoice: 411100 Customers debit 3,267 lei, 704000 credit 1,500 and 1,200 lei and 442700 VAT collected credit 567 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_agreement/static/description/en/15_nota_contabila.png
+.. |Customer form of Agrar Technik GmbH, Germany, on the Sales & Purchase tab; the Fiscal Position field, set to Intra-Community Scheme (VAT), is highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_agreement/static/description/en/16_pozitie_fiscala_client.png
+.. |Draft invoice for Agrar Technik GmbH with one service line of 1,000 lei on account 704000; the replaced tax 0% EU S is highlighted and the VAT is 0 lei| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_agreement/static/description/en/17_factura_pozitie_fiscala.png
+.. |Draft invoice for Transport Rapid SRL with two lines of 1,000 units: price 1.001 with amount 1,001.00 lei, and price 4.981477, converted from EUR, with amount 4,981.48 lei; the quantity, price and amount columns are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_agreement/static/description/en/18_factura_pret_zecimale.png
 .. |Agreement AG/00001 after billing: Last Invoice INV/2026/00001, Next Invoice Date next month and the Invoiced button showing 2,700 lei; these fields and the button are highlighted| image:: https://raw.githubusercontent.com/dhongu/deltatech_service/20.0/deltatech_service_agreement/static/description/en/14_contract_dupa_facturare.png
 
 Changelog
@@ -265,14 +287,18 @@ Port of 19.0.2.0.17, 19.0.2.0.22 and 19.0.2.0.25:
 - **Fixed** (AGREEMENT-014): canceling an invoice with the native button
   releases its consumptions. The method was on ``action_cancel``, which
   does not exist on invoices.
+- A canceled invoice that is reset to draft takes its consumptions back;
+  if they are already on another invoice, the reset is refused, so the
+  service is not invoiced twice.
 - **Fixed** (AGREEMENT-002): "Group by service" no longer adds
   quantities with different units of measure, accounts or taxes on the
   same line.
 - **Fixed** (AGREEMENT-004): automatic billing also takes the overdue
   agreements, not only those due today; an agreement that already has a
-  consumption in the current period is still skipped. **After the
-  update, the next run of the job invoices the open agreements with
-  automatic billing whose next invoice date has passed.**
+  consumption in the current period, or one for the same due date
+  (invoice still in draft), is skipped. **After the update, the next run
+  of the job invoices the open agreements with automatic billing whose
+  next invoice date has passed.**
 - **Fixed** (AGREEMENT-008): without a sale journal, automatic billing
   skips the agreement before preparing its consumptions, so it is billed
   once the journal is set.
@@ -283,8 +309,10 @@ Port of 19.0.2.0.17, 19.0.2.0.22 and 19.0.2.0.25:
   reference.
 - **Fixed** (AGREEMENT-010, 011): the preparation and price change
   wizards use the active company.
-- **Fixed** (AGREEMENT-013): the invoiced total of the agreement is
-  computed in the company currency.
+- **Fixed** (AGREEMENT-013): the invoiced total of the agreement is the
+  amount posted in the accounts, in the company currency; the credit
+  notes that reverse the invoices of the agreement are subtracted when
+  they are posted.
 
 20.0.2.0.20 (2026-12-24)
 ------------------------
