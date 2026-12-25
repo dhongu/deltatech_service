@@ -303,7 +303,8 @@ service</strong> adds up only consumptions with exactly the same unit price.</p>
     <span style="font-size:14px;line-height:1.4;color:#3d4752;">Draft invoice for Transport Rapid SRL with two lines of 1,000 units: price 1.001 with amount 1,001.00 lei, and price 4.981477, converted from EUR, with amount 4,981.48 lei; the quantity, price and amount columns are highlighted</span>
   </div>
 </div>
-<p>On posting, the agreement stores the <strong>Last Invoice</strong> and recomputes the <strong>Next Invoice Date</strong> and its totals.</p>
+<p>On posting, also from the invoice list, the agreement stores the <strong>Last Invoice</strong> (the one with the latest date) and
+recomputes the <strong>Next Invoice Date</strong> and its totals. An invoice dated in the future moves the date when it is posted.</p>
 <div class="border rounded-4 shadow-sm my-4" style="background-color:#ffffff;">
   <div class="p-2 rounded-top-4" style="background-color:#f4f8f4;">
     <img class="img-fluid d-block mx-auto rounded-3" style="max-width:100%;height:auto;" alt="Agreement AG/00001 after billing: Last Invoice INV/2026/00001, Next Invoice Date next month and the Invoiced button showing 2,700 lei; these fields and the button are highlighted" src="en/14_contract_dupa_facturare.png"/>
@@ -319,16 +320,41 @@ service</strong> adds up only consumptions with exactly the same unit price.</p>
 Progress</em> with billing automation set to <em>Auto</em> that are due and have no consumption yet in the current month.
 It needs exactly one service period for the current month and a sales journal for each company. The <em>Billing
 automation</em> setting is not shown on the agreement form; by default agreements are <em>Manual</em>.</p>
+<p>Post the draft invoices in time: while the current due date of an agreement has an unposted invoice or a consumption
+<em>Without invoice</em>, the action does not create another invoice. The skipped agreement is written in the server log.</p>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;"><span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">Limitations</span></h2>
 <ul>
 <li>Users without a service role can only read agreements and consumptions; service users cannot create
   agreements (managers can).</li>
 <li>An agreement can be deleted only in Draft, and an invoiced consumption cannot be deleted.</li>
-<li>Cancelling or deleting an invoice puts its consumptions back <em>Without invoice</em>.</li>
+<li>Cancelling or deleting an invoice puts its consumptions back <em>Without invoice</em>. A canceled invoice reset to draft
+  takes them back; the reset is refused if they are already on another invoice or were deleted.</li>
 </ul>
 </div>
 <div class="tab-pane fade py-2" id="tb-panel-versions" style="font-size:16px;line-height:1.65;color:#212529;font-weight:400;">
 <div class="mb-2"><span class="d-inline-block rounded-pill fw-bold text-uppercase" style="background-color:#DEF1DD;color:#006F42;padding:5px 14px;font-size:12px;letter-spacing:0.14em;"><span class="fa fa-history" style="margin-right:6px;" aria-hidden="true"></span>Versions</span></div>
+<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.26 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-25)</span></h2>
+<ul>
+<li><strong>Fixed</strong> (#335): the same service could be invoiced twice.<ul>
+<li>A canceled invoice that is reset to draft takes its consumptions back. The reset is refused if they are already
+on another invoice, if they were deleted after the cancel, or if two canceled invoices of the same consumptions
+are reset together.</li>
+<li>Automatic billing skips an agreement while its due date already has a consumption without invoice or a draft
+invoice, also when the date of the consumption was moved before the due date. The skipped agreements are written
+in the server log.</li>
+<li>An invoice posted from the invoice list, from the confirmation wizard or by the automatic posting now updates the
+last invoice, the next invoice date and the total of its agreements. Before, only the <strong>Confirm</strong> button of the
+invoice did, so the same due date was invoiced again. An invoice dated in the future moves the date when it is
+really posted.</li>
+<li>The last invoice is the one with the latest date. Posting an older invoice no longer moves the next invoice date
+back.</li>
+</ul>
+</li>
+<li><strong>Changed</strong>: an agreement with automatic billing no longer gets a new draft invoice every month while the previous
+  one is not posted. Post the draft invoice, or invoice or delete the waiting consumption, and the next run continues.
+  Consumptions within the free quantity, credit notes and draft invoices older than the last posted invoice do not
+  stop the billing.</li>
+</ul>
 <h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.25 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-12-24)</span></h2>
 <ul>
 <li><strong>Fixed</strong> (#241): the invoice generated from an agreement had the fiscal position of the customer, but its lines
@@ -414,27 +440,6 @@ automation</em> setting is not shown on the agreement form; by default agreement
 <li><strong>Fixed</strong> (AGREEMENT-010, AGREEMENT-011): the price change wizard and the billing preparation default
   used the user's default company instead of the active company (and, for the product sale price, the
   product company), so prices were converted with the wrong currency.</li>
-</ul>
-<h2 class="mt-5 mb-3" style="border:none;font-family:'Caveat',Georgia,'Times New Roman',serif;font-weight:700;color:#006F42;font-size:36px;line-height:1.1;letter-spacing:0;">19.0.2.0.16 <span style="display:inline-block;padding:0 6px;white-space:nowrap;background-image:url(https://apps.odoo.com/openerp_website/static/src/img/highlights/green_highlight_03.svg);background-position:center 75%;background-repeat:no-repeat;background-size:100% 60%;">(2026-10-09)</span></h2>
-<ul>
-<li><strong>Fixed</strong> (AGREEMENT-005): the billing cron created the preparation wizard without the period it had
-  found and then read a <code class="border rounded px-2" style="font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;">consumption_ids</code> key that the preparation never returned, so automatic billing
-  failed before any invoice. The cron now passes the period, company and agreements explicitly, collects
-  the consumptions generated for all agreements (manual preparation also kept only the last agreement's
-  consumptions in its result) and bills them per company and sale journal. Without exactly one service
-  period for the current month the cron logs a warning and does nothing.</li>
-<li><strong>Fixed</strong> (AGREEMENT-009): negative consumptions (corrections of a previous period) were capped at the
-  positive quantity of the same product on the new invoice, so a lone correction became 0 while the
-  consumption was still marked as billed, and the stored billed quantity differed from the invoice line.
-  Corrections are now billed in full and the billed quantity is the same on the line and on the
-  consumption. <strong>Behavior change</strong>: when the net value is negative a credit note is created instead of an
-  invoice; a partial correction stays a negative line on the invoice.
-  Each correction now references the invoice it corrects: the line description says "Correction of
-  invoice <number> from <date>", the document reference lists the corrected invoices, and a credit note
-  correcting a single invoice is linked to it. The correction line uses the taxes of the original invoice
-  line (VAT rate of the original operation); if that line cannot be identified, a warning is posted in the
-  document chatter. A correction without a posted original invoice is refused in manual billing and its
-  agreement is skipped (with a log entry) by automatic billing.</li>
 </ul>
 <p><em>Older releases are listed in the module's HISTORY file.</em></p>
 </div>

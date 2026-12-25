@@ -103,7 +103,8 @@ service** adds up only consumptions with exactly the same unit price.
 
 ![Draft invoice for Transport Rapid SRL with two lines of 1,000 units: price 1.001 with amount 1,001.00 lei, and price 4.981477, converted from EUR, with amount 4,981.48 lei; the quantity, price and amount columns are highlighted](../static/description/en/18_factura_pret_zecimale.png)
 
-On posting, the agreement stores the **Last Invoice** and recomputes the **Next Invoice Date** and its totals.
+On posting, also from the invoice list, the agreement stores the **Last Invoice** (the one with the latest date) and
+recomputes the **Next Invoice Date** and its totals. An invoice dated in the future moves the date when it is posted.
 
 ![Agreement AG/00001 after billing: Last Invoice INV/2026/00001, Next Invoice Date next month and the Invoiced button showing 2,700 lei; these fields and the button are highlighted](../static/description/en/14_contract_dupa_facturare.png)
 
@@ -114,9 +115,13 @@ Progress* with billing automation set to *Auto* that are due and have no consump
 It needs exactly one service period for the current month and a sales journal for each company. The *Billing
 automation* setting is not shown on the agreement form; by default agreements are *Manual*.
 
+Post the draft invoices in time: while the current due date of an agreement has an unposted invoice or a consumption
+*Without invoice*, the action does not create another invoice. The skipped agreement is written in the server log.
+
 ## Limitations
 
 - Users without a service role can only read agreements and consumptions; service users cannot create
   agreements (managers can).
 - An agreement can be deleted only in Draft, and an invoiced consumption cannot be deleted.
-- Cancelling or deleting an invoice puts its consumptions back *Without invoice*.
+- Cancelling or deleting an invoice puts its consumptions back *Without invoice*. A canceled invoice reset to draft
+  takes them back; the reset is refused if they are already on another invoice or were deleted.
