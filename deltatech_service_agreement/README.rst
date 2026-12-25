@@ -171,6 +171,13 @@ Applicable*. A consumption with a negative quantity is invoiced as a
 correction that refers to the original invoice; if the net amount of the
 document is negative, a credit note is created.
 
+The tax and the income account of each line go through the **Fiscal
+Position** of the customer. A correction keeps the tax and the account
+of the original invoice line, and also its price if the agreed price is
+the same. The unit price keeps its decimals, also after a currency
+conversion; only the line amount is rounded. **Group by service** adds
+up only consumptions with exactly the same unit price.
+
 |Billing window with journal Sales, group by agreement, Group by service
 unticked and the list of the three consumptions; the journal and
 grouping fields are highlighted|
@@ -240,6 +247,44 @@ Limitations
 
 Changelog
 =========
+
+20.0.2.0.21 (2026-12-25)
+------------------------
+
+Port of 19.0.2.0.17, 19.0.2.0.22 and 19.0.2.0.25:
+
+- **Fixed** (#241): the lines of the service invoice took the tax and
+  the income account of the product without the fiscal position of the
+  customer. Both now go through the fiscal position of the invoice, in
+  the billing company; a tax-included price keeps its untaxed amount. A
+  correction keeps the tax, the account and, at the same agreed price,
+  the unit price of the original invoice line.
+- **Fixed** (#240): the unit price was rounded to the invoice currency
+  (1.004 became 1.00). It now keeps its decimals, the rounding is done
+  on the line total, and "Group by service" merges only equal prices.
+- **Fixed** (AGREEMENT-014): canceling an invoice with the native button
+  releases its consumptions. The method was on ``action_cancel``, which
+  does not exist on invoices.
+- **Fixed** (AGREEMENT-002): "Group by service" no longer adds
+  quantities with different units of measure, accounts or taxes on the
+  same line.
+- **Fixed** (AGREEMENT-004): automatic billing also takes the overdue
+  agreements, not only those due today; an agreement that already has a
+  consumption in the current period is still skipped. **After the
+  update, the next run of the job invoices the open agreements with
+  automatic billing whose next invoice date has passed.**
+- **Fixed** (AGREEMENT-008): without a sale journal, automatic billing
+  skips the agreement before preparing its consumptions, so it is billed
+  once the journal is set.
+- **Fixed** (AGREEMENT-003): the next invoice date follows the changes
+  of the agreement date, cycle, invoice day and invoice date.
+- **Fixed** (AGREEMENT-007, 012): the distribution wizard keeps the
+  existing value (quantity x price) and accepts consumptions without a
+  reference.
+- **Fixed** (AGREEMENT-010, 011): the preparation and price change
+  wizards use the active company.
+- **Fixed** (AGREEMENT-013): the invoiced total of the agreement is
+  computed in the company currency.
 
 20.0.2.0.20 (2026-12-24)
 ------------------------
