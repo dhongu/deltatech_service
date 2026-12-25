@@ -47,21 +47,20 @@ utilizatorului:
 
 | Rol | Ce face | Drept Odoo |
 |---|---|---|
-| Responsabil service | configurează tipurile, categoriile, piesele; întreține echipamentele | **Serviciu / Manager** |
-| Tehnician / dispecer | creează locuri, contoare și citiri; echipamente doar fără *Tip* | **Serviciu / Utilizator** |
-| Alți utilizatori interni | consultă listele; fișa unui echipament cu piese le dă eroare | **Serviciu / Client** (orice utilizator intern are citire) |
+| Responsabil service | configurează tipurile, piesele, verificările, măsurătorile și șabloanele lor; întreține echipamentele | **Serviciu / Manager** |
+| Tehnician / dispecer | creează locuri, echipamente (cu *Tip*), contoare și citiri; completează piesele, verificările și măsurătorile echipamentului | **Serviciu / Utilizator** |
+| Alți utilizatori interni | consultă listele; fișa unui echipament cu piese, verificări sau măsurători le dă eroare | **Serviciu / Client** (orice utilizator intern are citire) |
 
 Meniul **Configurare** e vizibil doar grupului **Manager**.
 
-**Atenție:** piesele, verificările și măsurătorile (ale echipamentului și ale tipului) au drepturi
-doar pentru **Manager**. În practică, un **Utilizator**:
-- poate crea locuri, contoare și citiri;
-- poate crea un echipament doar **fără Tip**: alegerea *Tipului* dă imediat eroare de acces, pentru
-  că încarcă șabloanele de piese;
-- primește eroare la deschiderea unui echipament care are piese, verificări sau măsurători. Fișa unui
-  echipament fără ele se deschide.
+De la versiunea 20.0.1.2.13, un **Utilizator** lucrează pe toată fișa echipamentului:
+- alege *Tipul*; piesele, verificările și măsurătorile se completează din șabloanele tipului;
+- adaugă, modifică și șterge piesele, verificările și măsurătorile **echipamentului**;
+- consultă, fără să modifice, *Modelul*, nomenclatoarele de piese, verificări și măsurători și șabloanele
+  tipului. Pe acestea le întreține un **Manager**.
 
-Cine lucrează pe fișele echipamentelor are nevoie de **Manager** (vezi limitările).
+Un utilizator intern fără rol de service (**Client**) vede modelul, dar nu are drepturi pe piese,
+verificări și măsurători.
 
 Roluri recomandate la testare: un utilizator **Manager** pentru tot fluxul și un **Utilizator**
 pentru citiri.
@@ -170,14 +169,12 @@ Din tab-ul *Contoare* al echipamentului sau din *Serviciu → Date de bază → 
 inițială** — indexul de la punerea în funcțiune. Codul `M00001` se dă automat.
 
 Un **colector** nu se citește: în formularul lui alegeți contoarele pe care le adună. *Valoarea
-totală* a colectorului e suma ultimelor citiri ale acestora **în momentul în care salvați lista de
-contoare adunate**: nu urmărește citirile introduse ulterior (vezi limitările). Consumul pe perioadă
-al colectorului se calculează însă din citirile contoarelor, deci e corect. *Valoarea estimată* a
-colectorului e egală cu *Valoarea totală*: estimarea se face pe fiecare contor.
+totală* a colectorului este suma valorilor totale ale acestora și se actualizează singură când adăugați,
+modificați sau ștergeți o citire. Un contor fără citiri contează 0, deci îl puteți adăuga în colector
+de la început. *Valoarea estimată* a colectorului e egală cu *Valoarea totală*: estimarea se face pe
+fiecare contor.
 
 ![Contorul colector](screenshots/09_contor_colector.png)
-
-Adăugați contoarele într-un colector **doar după ce au cel puțin o citire** (vezi limitările).
 
 ### Pasul 4 — Citirile
 
@@ -185,6 +182,9 @@ Adăugați contoarele într-un colector **doar după ce au cel puțin o citire**
 contorului (echipamentul și contorul se completează). Completați *Data*, *Valoare contor* și
 *Citită de*. *Valoare anterioară* și *Diferență* se calculează din citirea precedentă (sau din
 *Valoarea inițială*, la prima citire). *Estimată* marchează o valoare necitită efectiv.
+
+Mai multe citiri ale aceluiași contor **în aceeași zi** se înlănțuie în ordinea introducerii. Exemplu:
+100, apoi 120 în aceeași zi dau diferențele 100 și 20. *Valoare totală contor* este ultima introdusă.
 
 ![Lista citirilor](screenshots/10_citiri_contoare.png)
 
@@ -218,7 +218,7 @@ valorile estimate (de exemplu în asistentul deschis de butonul **Adaugă citiri
   - butonul **Creează contoare** creează contoarele din șabloanele **categoriei** alese pe tipul
     echipamentului (nu din cele de pe tip);
   - butonul **Adaugă citiri** deschide asistentul *Introducere citiri contoare*. Asistentul propune
-    valoarea estimată la data aleasă și avertizează când valoarea e mai mică decât ultima citire sau
+    valoarea estimată la data aleasă (implicit data de azi, în fusul orar al utilizatorului) și avertizează când valoarea e mai mică decât ultima citire sau
     când există citiri ulterioare;
   - leagă echipamentele de contractele de service și de facturare.
 - **`deltatech_service_agreement`** — contractele de service și facturarea lor. Nu depinde de acest
@@ -229,15 +229,18 @@ valorile estimate (de exemplu în asistentul deschis de butonul **Adaugă citiri
 
 ## 8. Verificări pentru consultant
 
-- [ ] Utilizatorii care deschid fișele echipamentelor au grupul **Serviciu / Manager** (vezi
-      limitările).
+- [ ] Un **Serviciu / Utilizator** deschide fișa unui echipament cu piese, verificări și măsurători,
+      le modifică și alege *Tipul* pe un echipament nou, fără eroare de acces.
 - [ ] Fiecare contor al unui echipament are altă unitate de măsură.
 - [ ] Alegerea *Tipului* pe un echipament nou îi completează piesele, verificările și măsurătorile.
 - [ ] Alegerea *Locului funcțional* completează clientul, contactul și responsabilul.
 - [ ] Prima citire are *Valoare anterioară* = *Valoarea inițială* a contorului; pe demo, M00001:
       12.000 → 14.800, diferență 2.800.
-- [ ] *Valoare totală contor* = ultima citire (28.150 pe M00001). Colectorul M00003, creat după
-      citiri, arată 37.170; după o citire nouă pe M00001, totalul colectorului nu se schimbă.
+- [ ] *Valoare totală contor* = ultima citire (28.150 pe M00001). Colectorul M00003 arată 37.170; după o
+      citire nouă pe M00001, totalul colectorului crește cu diferența ei.
+- [ ] Două citiri ale aceluiași contor în aceeași zi au *Valoare anterioară* și *Diferență* corecte, fără
+      diferențe negative.
+- [ ] Asistentul *Introducere citiri contoare* (cu `deltatech_service_equipment`) propune data de azi.
 - [ ] După **Calculează estimarea**, *Valoare estimată* depășește ultima citire (pe demo, M00001:
       30.229,90 la data generării capturilor).
 - [ ] O citire cu dată intercalată, urmată de **Recalculează valorile**, dă diferențe corecte pe
@@ -247,11 +250,9 @@ valorile estimate (de exemplu în asistentul deschis de butonul **Adaugă citiri
 
 | Mesaj / simptom | Cauză probabilă | Remediere |
 |---|---|---|
-| Eroare de acces la deschiderea unui echipament, pentru un *Utilizator* de service | Piesele, verificările și măsurătorile echipamentului au drepturi doar pentru *Manager* | Dați grupul **Serviciu / Manager** celor care lucrează pe fișa echipamentului |
-| Eroare de acces la alegerea *Tipului* pe un echipament | Tipul încarcă șabloanele de piese, verificări și măsurători, accesibile doar pentru *Manager* | Echipamentul se creează de un **Manager** sau fără *Tip* |
+| Eroare de acces la deschiderea unui echipament cu piese, verificări sau măsurători | Utilizatorul are doar rolul *Client* | Dați grupul **Serviciu / Utilizator** celor care lucrează pe fișa echipamentului |
+| Eroare de acces la modificarea unei piese din nomenclator sau a unui șablon al tipului | Nomenclatoarele și șabloanele se întrețin doar de *Manager* | Modificarea o face un **Manager** |
 | „Operațiunea nu poate fi finalizată: Un echipament nu poate avea două contoare cu aceeași unitate de măsură.” | Echipamentul are deja un contor cu aceeași unitate de măsură | Folosiți o unitate de măsură proprie contorului (secțiunea 4) |
-| Totalul colectorului a rămas în urmă față de contoarele lui | Totalul se calculează doar la salvarea listei de contoare adunate | În colector, scoateți un contor și salvați, apoi adăugați-l la loc și salvați din nou (două salvări separate); consumul pe perioadă nu e afectat |
-| „tuple index out of range” la salvarea sau deschiderea unui colector | Unul dintre contoarele adunate nu are încă nicio citire | Introduceți întâi o citire pe fiecare contor, apoi adăugați-l în colector |
 | Consum lunar prea mare după o citire introdusă cu dată în trecut | Citirea următoare a rămas cu valoarea anterioară veche | **Recalculează valorile** pe contor |
 | *Valoare estimată* egală cu ultima citire | Coeficienții de estimare nu au fost calculați | **Calculează estimarea** pe contor |
 | Meniul *Configurare* lipsește | Utilizatorul nu are grupul *Manager* | Comportament voit |
@@ -286,7 +287,7 @@ Regenerare:
 ## 11. Observații pentru manual
 
 Păstrați ordinea de lucru:
-1. grupurile (*Manager* pentru cine lucrează pe fișele echipamentelor);
+1. grupurile (*Utilizator* pentru cine lucrează pe fișele echipamentelor, *Manager* pentru configurare);
 2. unitățile de măsură și categoriile de contoare;
 3. piesele, verificările, măsurătorile și tipurile de echipament;
 4. locurile funcționale ale clientului;
@@ -300,17 +301,13 @@ calculează consumul primei luni.
 
 ### Limitări cunoscute
 
-- **Fișa unui echipament cu piese, verificări sau măsurători și alegerea Tipului cer grupul
-  „Manager”**: aceste date au drepturi numai pentru el. *Utilizator* și *Client* primesc eroare de
-  acces.
+- **Fișa unui echipament cu piese, verificări sau măsurători cere cel puțin grupul „Utilizator”**: un
+  utilizator intern cu rolul *Client* primește eroare de acces.
 - **O citire cu dată în trecut nu actualizează citirea următoare**, care își păstrează valoarea
   anterioară și diferența veche. Consumul pe perioadă iese umflat (pe un exemplu verificat: 1.400
   în loc de 1.100) până la **Recalculează valorile**.
 - **Estimarea nu se recalculează la o citire nouă**, doar la modificarea datei unei citiri sau la
   **Calculează estimarea**.
-- **Un colector care adună un contor fără citiri dă eroare** („tuple index out of range”).
-- **Totalul colectorului nu urmărește citirile noi** ale contoarelor adunate: rămâne valoarea de la
-  ultima salvare a listei lor. Consumul pe perioadă al colectorului e corect.
 - **„Ultima citire” din formularul contorului** apare ca număr brut (ex. „28150.0”), spre deosebire
   de *Valoare totală contor*.
 - **Locurile funcționale și echipamentele au același prefix de numerotare** (`E`), iar numerotarea

@@ -6,7 +6,7 @@ Scope: Static review and isolated method checks. Full database integration tests
 
 ## [P2] Meter-reading wizard defaults to the server startup date
 
-**Status:** Open — documented, not fixed.
+**Status:** Fixed in 20.0.1.2.13.
 
 **Location:** `wizard/enter_readings.py:12`. Line numbers refer to the reviewed source and may change.
 
@@ -32,7 +32,7 @@ The field default expression was inspected. No overnight live-worker test was pe
 
 ## [P2] A collector crashes when a child meter has no readings
 
-**Status:** Open — documented, not fixed.
+**Status:** Fixed in 20.0.1.2.13.
 
 **Location:** `models/service_meter.py:123–140`. Line numbers refer to the reviewed source.
 
@@ -58,7 +58,7 @@ Confirmed with real ORM meters and categories: computation raised IndexError. Th
 
 ## [P1] Collector totals are not recomputed when child readings change
 
-**Status:** Open — documented, not fixed.
+**Status:** Fixed in 20.0.1.2.13.
 
 **Location:** `models/service_meter.py:123–140`. Line numbers refer to the reviewed source.
 
@@ -84,7 +84,7 @@ Confirmed with real ORM records: before 10, after child update 10, manual recomp
 
 ## [P2] Removing the final reading leaves the old last-reading date
 
-**Status:** Open — documented, not fixed.
+**Status:** Fixed in 20.0.1.2.13.
 
 **Location:** `models/service_meter.py:123–140`. Line numbers refer to the reviewed source.
 
