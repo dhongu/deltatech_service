@@ -113,6 +113,14 @@ class TestAgreementConsumptionFlows(AgreementP2Common):
         new_move.button_draft()
         self.assertEqual(consumption.invoice_id, new_move)
 
+    def test_total_invoiced_keeps_archived_lines(self):
+        """Facturile unei linii de contract arhivate raman in totalul facturat."""
+        agreement = self._create_agreement("ARH-1", price=10.0)
+        self._bill_and_post(self._consumption(agreement, 1, price_unit=10.0))
+        agreement.agreement_line.active = False
+        agreement.compute_totals()
+        self.assertEqual(agreement.total_invoiced, 10.0)
+
     def test_total_invoiced_subtracts_credit_note(self):
         """AGREEMENT-013: nota de credit de stornare scade din total (valoarea inregistrata, cu semn)."""
         agreement = self._create_agreement("CN-1", price=10.0)

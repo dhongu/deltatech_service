@@ -229,7 +229,7 @@ class ServiceAgreement(models.Model):
             invoices |= self.env["account.move"].search(
                 [("reversed_entry_id", "in", invoices.ids), ("move_type", "=", "out_refund")]
             )
-            agreement_lines = agreement.with_context(test_active=False).agreement_line
+            agreement_lines = agreement.with_context(active_test=False).agreement_line
             for invoice in invoices:
                 if invoice.state == "posted":
                     # total_invoiced e in moneda companiei: se ia valoarea inregistrata in contabilitate

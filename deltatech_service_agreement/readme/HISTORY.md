@@ -27,6 +27,7 @@ Port of 19.0.2.0.17, 19.0.2.0.22 and 19.0.2.0.25:
 - **Fixed** (AGREEMENT-010, 011): the preparation and price change wizards use the active company.
 - **Fixed** (AGREEMENT-013): the invoiced total of the agreement is the amount posted in the accounts, in the company
   currency; the credit notes that reverse the invoices of the agreement are subtracted when they are posted.
+  Archived agreement lines are included.
 
 ## 20.0.2.0.20 (2026-12-24)
 
