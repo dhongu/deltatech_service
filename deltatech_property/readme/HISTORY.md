@@ -1,3 +1,21 @@
+## 20.0.1.0.8 (2026-12-26)
+
+Forward-port of 19.0 (19.0.1.0.8 and 19.0.1.0.9):
+
+- Following a land or a building now gives access to it: its followers are copied to the
+  maintenance equipment, which the access rules read. Existing followers are copied at upgrade.
+- The usage type chosen on a room (*Room usage type*) now drives the area totals of the building.
+  The usage type has a new *Category* field; the room *Room usage* is computed from it and can
+  still be set by hand when the type has no category.
+- A room without a usage category no longer counts as *Bedroom*; it adds to no usage total until its
+  usage type gets a *Category*. Existing rooms keep their value.
+- The *Room Usage* menu opens the usage types used by rooms (it opened another, unused model).
+- *Common surface* is now computed (meeting room + lobby + staircase + kitchen + sanitary + access).
+- The main menus moved from the `base` namespace to the module (migration script), so their
+  translations are exported.
+- New configuration menus *Land Category* and *Building Category*. The *Parent* field is shown
+  only for building purposes.
+
 ## 20.0.1.0.7 (2026-12-05)
 
 - Migration to 20.0: the access rules move to `security/ir.access.csv`; `_check_inherits_access = False`
