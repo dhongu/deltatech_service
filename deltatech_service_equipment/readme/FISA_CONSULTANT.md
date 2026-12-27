@@ -44,9 +44,10 @@ Modulul nu decide contul: contul de venit vine de pe **produsul-serviciu** (sec�
 fiecare serviciu contul potrivit operațiunii (704 pentru service pe pagină, 706 pentru chirie), nu 701
 (produse finite) sau 707 (mărfuri).
 
-**Taxa** vine din taxele produsului, cu cota standard de 21 % în 2026. **Facturarea din consumuri nu
-aplică poziția fiscală a clientului** (vezi limitările): pentru clienți din UE sau din afara UE,
-corectați manual taxa și contul pe factura în ciornă.
+**Taxa** vine din taxele produsului, cu cota standard de 21 % în 2026. **Facturarea din consumuri aplică
+poziția fiscală a clientului**: taxa și contul de venit de pe factură sunt cele mapate de poziția fiscală.
+Pentru clienți din UE sau din afara UE, verificați că poziția fiscală este configurată și mapează taxa
+și contul potrivite.
 
 Prestările facturate lunar pe citiri sunt **prestări cu decontări succesive**: se consideră efectuate
 la data citirii (art. 281 alin. (7) din Legea 227/2015), iar factura se emite cel târziu pe 15 a
@@ -104,8 +105,9 @@ Al doilea multifuncțional, **MF-0232**, e *Disponibil* și servește la capturi
 ## 5. Configurare inițială
 
 1. **Categorie contor** (*Serviciu → Configurare → Categorie contor*): pe lângă unitatea de măsură a
-   citirii, completați **Unitate de măsură pentru facturare**. Folosiți **aceeași unitate** ca la
-   citire (vezi limitările: conversia între unități e greșită).
+   citirii, completați **Unitate de măsură pentru facturare**. Poate fi
+   aceeași ca la citire sau un multiplu al ei: la unitatea de facturare „1.000 pagini”, 12.000 de
+   pagini citite se facturează ca 12 unități. Prețul de pe contract este pe unitatea de facturare.
 
 ![Categoria de contor, cu unitatea de facturare](screenshots/02_categorie_contor.png)
 
@@ -292,11 +294,12 @@ echipamentului arată operațiile: instalare, adăugare în contract, dezinstala
 ## 8. Verificări pentru consultant
 
 - [ ] Categoria echipamentului are șabloane de contoare cu serviciu, categorie de contor și monedă.
-- [ ] Categoria de contor are *Unitatea de măsură pentru facturare* **egală** cu unitatea citirii.
+- [ ] Categoria de contor are *Unitatea de măsură pentru facturare* egală cu unitatea citirii sau un
+      multiplu al ei, iar prețul de pe contract este pe unitatea de facturare.
 - [ ] Produsul-serviciu are contul de venit potrivit (704 service pe pagină, 706 chirie) și taxa
       corectă.
-- [ ] La un client cu poziție fiscală (UE, export), factura în ciornă se corectează manual: taxa și
-      contul nu se mapează.
+- [ ] La un client cu poziție fiscală (UE, export), factura în ciornă are taxa și contul de venit mapate
+      de poziția fiscală.
 - [ ] *Valoare inițială* a fiecărui contor = indexul de la instalare, iar în **Adaugă la contract**
       s-a introdus indexul curent, nu 0. Pe demo, prima factură are
       „Index vechi: 12000.0, Index nou: 17600.0” și 5.600 pagini, nu 17.600.
@@ -318,8 +321,8 @@ echipamentului arată operațiile: instalare, adăugare în contract, dezinstala
 | Prima factură are toată valoarea contorului („Index vechi: 0.0”) | *Valoare inițială* a contorului e 0, iar citirea de la instalare intră în consum cu diferența ei | Completați *Valoare inițială* = indexul de la instalare **înainte** de prima pregătire a facturării |
 | Consum 0 deși există citiri | *Data instalării* (ziua în care s-a apăsat **Instalare** sau **Adaugă la contract**) sau *Data contractului* e după citiri | Corectați *Data instalării* (după ambele operații) și *Data contractului* |
 | Diferență negativă mare după **Adaugă la contract**, apoi o factură cu tot indexul | În asistent s-a lăsat valoarea propusă 0 la *Citiri* | Ștergeți citirea 0 (dacă a intrat deja într-un consum, ștergeți întâi consumul, cât timp nu e facturat) și apăsați **Recalculează valorile** pe contor |
-| TVA 21 % pe factura unui client UE / export | Facturarea din consumuri nu aplică poziția fiscală | Corectați taxa și contul pe factura în ciornă |
-| Cantitate facturată de 1.000.000 de ori mai mare (sau mai mică) | Unitatea de facturare a contorului diferă de unitatea citirii; conversia e inversată | Folosiți aceeași unitate la citire și la facturare |
+| TVA 21 % pe factura unui client UE / export | Clientul nu are poziție fiscală sau poziția fiscală nu mapează taxa produsului | Corectați poziția fiscală, apoi taxa de pe factura în ciornă |
+| Cantitate facturată de 1.000 de ori mai mare sau mai mică decât cea așteptată | Raportul dintre unitatea citirii și unitatea de facturare e greșit configurat | Verificați unitățile de măsură din categoria contorului și de pe linia de contract |
 | „Contractul … nu are citirile de contor efectuate.” | Tipul de contract cere citiri, iar *Citiri efectuate* nu e bifat | Introduceți citirile și bifați *Citiri efectuate*, sau grupul *Poate factura fără citiri de contor* |
 | „Trebuie să facturați consumul înainte de dezinstalare” | Citirea de dezinstalare nu a intrat în consumul perioadei (ex. data ei e după sfârșitul perioadei alese) | Alegeți perioada care conține data dezinstalării |
 | „Există deja o linie de contract în această perioadă!” la dezinstalare | Perioada aleasă a fost deja pregătită pentru facturare | Alegeți perioada următoare, încă nepregătită |
@@ -362,7 +365,7 @@ Regenerare:
 ## 11. Observații pentru manual
 
 Păstrați ordinea de lucru:
-1. categoria de contor (unitate de facturare = unitatea citirii);
+1. categoria de contor (unitatea citirii și unitatea de facturare);
 2. produsul-serviciu (cont 704 sau 706, taxă);
 3. categoria de echipament cu șabloanele de contoare, apoi tipul de echipament;
 4. tipul de contract (jurnal, citiri obligatorii);
@@ -378,17 +381,12 @@ sau introdusă cu dată în trecut ajunge direct pe factură.
 
 ### Limitări cunoscute
 
-- **Conversia între unitatea citirii și unitatea de facturare e inversată** în Odoo 19: la o unitate
-  de facturare „1.000 pagini”, 12.000 de pagini citite devin 12.000.000 de unități facturate, în loc
-  de 12. Folosiți aceeași unitate la citire și la facturare.
 - **Citirea de la instalare e facturată cu diferența ei față de *Valoare inițială***: cu valoarea
   inițială 0, prima factură ia tot indexul contorului.
 - **Data instalării e ziua curentă**, nu data din asistent, atât la **Instalare**, cât și la **Adaugă
   la contract**. Citirile dinainte de ea nu mai intră în facturare.
 - **Asistentul „Adaugă la contract” propune indexul 0** la *Citiri* și, lăsat așa, creează o citire 0.
   Diferențele următoare pornesc de la 0, iar anexa XLS arată indexul vechi 0.
-- **Facturarea din consumuri nu aplică poziția fiscală**: taxa vine din produs și contul din
-  categoria lui, fără mapare pentru clienți UE / export.
 - **Data implicită a facturii** vine din *Data următoarei facturi client* și poate fi înaintea
   citirilor facturate; se corectează cu **Schimbă data facturii** pe consumuri.
 - **Liniile de contract create de „Adaugă la contract” au prețul 1**.
