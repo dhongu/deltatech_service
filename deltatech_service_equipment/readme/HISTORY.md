@@ -1,3 +1,10 @@
+## 19.0.1.1.23 (2026-12-27)
+
+- Consultant sheet: two limitations that no longer exist are removed. The meter readings are converted
+  correctly to the billing unit of measure (12,000 pages are billed as 12 units of 1,000 pages), and the
+  invoice lines take the tax and the income account through the fiscal position of the customer. No change
+  in behavior.
+
 ## 19.0.1.1.22 (2026-12-24)
 
 - The consumables cost of the equipment now includes the returns made with the return wizard.
