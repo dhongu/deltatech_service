@@ -123,6 +123,23 @@ class TestPropertySecurity(TransactionCase):
                 with self.assertRaises(AccessError):
                     record.with_user(user).read(["building_id"])
 
+    def test_following_the_property_gives_access(self):
+        """#283: followers of a land or a building, not only of its equipment, have access."""
+        user = self.internal_user
+        partner = user.partner_id
+        land = self.env["property.land"].create({"name": "Land A", "company_id": self.company_a.id})
+        for record in (land, self.building):
+            with self.subTest(model=record._name):
+                Model = self.env[record._name].with_user(user)
+                self.assertFalse(Model.search([("id", "=", record.id)]))
+                record.message_subscribe(partner_ids=partner.ids)
+                self.assertEqual(Model.search([("id", "=", record.id)]), record)
+                self.assertIn(partner, record.base_equipment_id.message_partner_ids)
+        self.assertEqual(self.room.with_user(user).read(["name"])[0]["name"], "R1")
+        self.building.with_user(user).message_unsubscribe(partner_ids=partner.ids)
+        self.assertNotIn(partner, self.building.base_equipment_id.message_partner_ids)
+        self.assertFalse(self.env["property.building"].with_user(user).search([("id", "=", self.building.id)]))
+
     def test_equipment_manager_full_access(self):
         user = self.manager_a
         building = self.building.with_user(user)
