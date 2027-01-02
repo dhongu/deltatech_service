@@ -6,6 +6,10 @@ from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 from odoo.tools import float_compare
 
+# preturile egale se compara fara zgomotul de virgula mobila, dar fara a pierde zecimale
+# reale: doua preturi diferite nu se aduna pe aceeasi linie
+GROUP_PRICE_DIGITS = 10
+
 
 class ServiceBilling(models.TransientModel):
     _name = "service.billing"
@@ -67,14 +71,56 @@ class ServiceBilling(models.TransientModel):
         defaults["consumption_ids"] = [(6, 0, [rec.id for rec in res])]
         return defaults
 
+    def _get_invoice_fiscal_position(self, cons):
+        """Pozitia fiscala pe care o va primi factura consumului.
+
+        Se citeste de pe o factura virtuala, ca sa treaca prin acelasi calcul ca factura
+        reala, inclusiv extensiile din alte module (ex. TVA la incasare, dupa data facturii).
+        """
+        self.ensure_one()
+        move = (
+            self.env["account.move"]
+            .with_company(self.company_id)
+            .new(
+                {
+                    "move_type": "out_invoice",
+                    "partner_id": cons.partner_id.id,
+                    "company_id": self.company_id.id,
+                    "journal_id": self.journal_id.id,
+                    "invoice_date": cons.date_invoice,
+                }
+            )
+        )
+        return self.env["account.fiscal.position"].browse(move.fiscal_position_id.ids)
+
+    @api.model
+    def _adapt_price_to_taxes(self, cons, price_unit, product_taxes, taxes):
+        """Pretul cu taxa inclusa isi pastreaza baza cand pozitia fiscala schimba taxa (ca in vanzari)."""
+        return cons.product_id._get_tax_included_unit_price_from_price(
+            price_unit, product_taxes, product_taxes_after_fp=taxes
+        )
+
     def add_invoice_line(self, cons, pre_invoice, price_unit, name, key):
         # nu mai exista get_invoice_line_account  in V14
         # account_id = self.env["account.move.line"].get_invoice_line_account(
         #     "out_invoice", cons.product_id, "", self.env.user.company_id
         # )
 
-        accounts = cons.product_id.product_tmpl_id.get_product_accounts()
+        # contul si taxele se iau pentru compania facturii si trec prin pozitia fiscala a facturii,
+        # ca la o factura introdusa manual
+        company = self.company_id
+        existing_invoice = pre_invoice[cons.date_invoice].get(key)
+        if existing_invoice:
+            fiscal_position = existing_invoice["fiscal_position"]
+        else:
+            fiscal_position = self._get_invoice_fiscal_position(cons)
+        accounts = cons.product_id.product_tmpl_id.with_company(company).get_product_accounts(
+            fiscal_pos=fiscal_position
+        )
         account_id = accounts["income"]
+        product_taxes = cons.product_id.taxes_id._filter_taxes_by_company(company)
+        taxes = fiscal_position.map_tax(product_taxes)
+        price_unit = self._adapt_price_to_taxes(cons, price_unit, product_taxes, taxes)
 
         invoice_line = {
             "product_id": cons.product_id.id,
@@ -84,7 +130,7 @@ class ServiceBilling(models.TransientModel):
             "name": name,
             # todo: de determinat contul
             "account_id": account_id.id,
-            "tax_ids": [(6, 0, ([rec.id for rec in cons.product_id.taxes_id]))],
+            "tax_ids": [(6, 0, taxes.ids)],
             "agreement_line_id": cons.agreement_line_id.id,
             # "analytic_account_id": cons.analytic_account_id.id,  # nu mai e in 16.0
         }
@@ -104,7 +150,7 @@ class ServiceBilling(models.TransientModel):
                         and float_compare(
                             line["price_unit"],
                             invoice_line["price_unit"],
-                            precision_digits=2,
+                            precision_digits=GROUP_PRICE_DIGITS,
                         )
                         == 0
                     ):
@@ -120,6 +166,7 @@ class ServiceBilling(models.TransientModel):
                 "lines": [invoice_line],
                 "cons": cons,
                 "partner_id": cons.partner_id.id,
+                "fiscal_position": fiscal_position,
                 # todo: dterminare cont
                 # 'account_id':cons.partner_id.property_account_receivable.id,
             }
@@ -131,9 +178,10 @@ class ServiceBilling(models.TransientModel):
             # convertire pret in moneda companeie
             date = cons.date_invoice or fields.Date.context_today(self)
             currency = cons.currency_id.with_context(date=cons.date_invoice or fields.Date.context_today(self))
-            to_currency = self.env.user.company_id.currency_id
-            company = self.env.user.company_id
-            price_unit = currency._convert(cons.price_unit, to_currency, company, date)
+            company = self.company_id
+            to_currency = company.currency_id
+            # pretul unitar nu se rotunjeste la moneda: rotunjirea se face pe totalul liniei
+            price_unit = currency._convert(cons.price_unit, to_currency, company, date, round=False)
             name = cons.product_id.name
 
             if cons.name and (cons.agreement_id.invoice_mode == "detail" or not self.group_service):
