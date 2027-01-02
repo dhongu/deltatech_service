@@ -18,12 +18,12 @@
     "deltatech_property": {
       "coverage": 95.0,
       "lines": 299,
-      "tests": 19
+      "tests": 24
     },
     "deltatech_property_agreement": {
       "coverage": 100.0,
       "lines": 13,
-      "tests": 3
+      "tests": 4
     },
     "deltatech_service": {
       "tests": 1
@@ -31,22 +31,22 @@
     "deltatech_service_agreement": {
       "coverage": 83.9,
       "lines": 666,
-      "tests": 41
+      "tests": 90
     },
     "deltatech_service_base": {
       "coverage": 92.7,
       "lines": 41,
-      "tests": 5
+      "tests": 10
     },
     "deltatech_service_consumable": {
       "coverage": 71.9,
       "lines": 270,
-      "tests": 14
+      "tests": 38
     },
     "deltatech_service_equipment": {
       "coverage": 66.6,
       "lines": 569,
-      "tests": 23
+      "tests": 27
     },
     "deltatech_service_equipment_base": {
       "coverage": 87.7,
@@ -56,12 +56,12 @@
     "deltatech_service_maintenance": {
       "coverage": 72.4,
       "lines": 887,
-      "tests": 46
+      "tests": 61
     },
     "deltatech_service_maintenance_agreement": {
       "coverage": 97.1,
       "lines": 35,
-      "tests": 7
+      "tests": 8
     },
     "deltatech_service_task": {
       "coverage": 91.8,
@@ -71,6 +71,6 @@
   },
   "branch": "19.0",
   "commit": "813cacbb29ad1f3b44f7a5e7a95ee6cbcf52a89a",
-  "generated": "2026-12-08",
+  "generated": "2027-01-02",
   "source": "codecov:dhongu/deltatech_service"
 }
